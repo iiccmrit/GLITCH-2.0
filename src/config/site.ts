@@ -1,9 +1,5 @@
 /**
  * Centralized site & domain configuration for GLITCH 2.0.
- *
- * Update `NEXT_PUBLIC_SITE_URL` in Vercel (or the fallback below) if the
- * canonical domain changes. Canonical URLs, metadataBase, Open Graph tags,
- * sitemap.xml, robots.txt, and Schema.org JSON-LD all derive from this file.
  */
 
 const RAW_SITE_URL =
@@ -15,26 +11,30 @@ export const SITE_CONFIG = {
   url: SITE_URL,
   name: "GLITCH 2.0",
   shortName: "GLITCH 2.0",
-  editionLabel: "Second Edition",
-  tagline: "Break the default.",
-  title: "GLITCH 2.0 — Second Edition Hackathon | Institute Innovation Council",
+  editionLabel: "Edition 02",
+  tagline: "Hack Till Dawn.",
+  title: "GLITCH 2.0 — 24-Hour Hackathon | IIC CMRIT Hyderabad",
   description:
-    "GLITCH 2.0 is the second edition of an innovation hackathon organized by the Institute Innovation Council (IIC). Break the default. Event dates, venue, tracks, and registration details are Announcing Soon.",
+    "GLITCH 2.0 is the second edition of the 24-hour innovation hackathon presented by the Institute Innovation Council (IIC), CMR Institute of Technology, Hyderabad. Planned for January 2027.",
   shortDescription:
-    "Second edition innovation hackathon by the Institute Innovation Council (IIC). Break the default.",
+    "24-hour innovation hackathon by IIC, CMR Institute of Technology, Hyderabad. Planned for January 2027.",
   locale: "en_IN",
   language: "en",
-  themeColor: "#F7F6F2",
-  backgroundColor: "#F7F6F2",
-  organizerName: "Institute Innovation Council",
-  organizerShortName: "IIC",
+  themeColor: "#f3ecd2",
+  backgroundColor: "#f3ecd2",
+  organizerName: "Institute Innovation Council, CMRIT",
+  organizerShortName: "IIC CMRIT",
+  instagramHandle: "@iic_cmrithyd",
+  instagramUrl: "https://www.instagram.com/iic_cmrithyd/",
   keywords: [
     "GLITCH 2.0",
-    "GLITCH 2.0 hackathon",
-    "GLITCH second edition",
+    "GLITCH hackathon",
+    "CMRIT hackathon",
+    "CMR Institute of Technology",
     "Institute Innovation Council",
-    "IIC hackathon",
-    "innovation hackathon",
+    "IIC CMRIT",
+    "24 hour hackathon Hyderabad",
+    "Hack Till Dawn",
   ],
 } as const;
 

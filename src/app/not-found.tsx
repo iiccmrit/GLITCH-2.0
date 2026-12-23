@@ -1,30 +1,26 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
-import BrandMark from "@/components/ui/BrandMark";
 
 export default function NotFound() {
   return (
-    <main className="min-h-screen bg-paper bg-paper-dots text-ink flex items-center justify-center px-6 py-20">
-      <div className="max-w-md w-full rounded-[28px] border border-rule bg-chalk p-10 text-center sketch-card">
-        <div className="flex justify-center mb-6">
-          <BrandMark size="md" tone="light" />
+    <main className="min-h-screen bg-cream bg-poster-checker text-ink flex items-center justify-center px-6 py-20">
+      <div className="max-w-md w-full rounded-[28px] border-[3px] border-orange bg-white p-10 text-center brutal-shadow">
+        <div className="inline-block px-3 py-1 rounded-full bg-ink text-white font-mono text-[11px] font-bold uppercase tracking-[0.18em] mb-4">
+          Platform Not Found
         </div>
-        <div className="font-mono text-[11px] uppercase tracking-[0.18em] text-cyan-accent mb-2">
-          Page not found
-        </div>
-        <h1 className="glitch-title-accent font-display font-extrabold text-6xl sm:text-7xl tracking-[-0.04em] leading-none text-ink">
+        <h1 className="font-display text-7xl text-ink leading-none hero-title-outline">
           404
         </h1>
-        <p className="mt-4 text-ink-soft text-base leading-relaxed">
-          That route does not exist on GLITCH 2.0. Head back to the main page
-          for verified updates from the Institute Innovation Council (IIC).
+        <p className="mt-5 text-ink/80 text-base leading-relaxed font-medium">
+          This route jumped off the GLITCH 2.0 track. Head back to the main page
+          for CMRIT IIC updates.
         </p>
         <Link
           href="/"
-          className="mt-8 inline-flex items-center gap-2 px-6 py-3 rounded-full bg-ink hover:bg-violet-accent text-on-dark text-sm font-semibold transition-colors"
+          className="mt-8 inline-flex items-center gap-2 px-7 py-3.5 rounded-xl bg-ink border-2 border-ink text-cream font-bold text-sm uppercase tracking-wider hover:bg-orange hover:border-ink transition-colors brutal-shadow-sm"
         >
           <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-          <span>Back to home</span>
+          <span>Back to Main</span>
         </Link>
       </div>
     </main>

@@ -1,32 +1,40 @@
 import type { Metadata, Viewport } from "next";
 import {
-  Bricolage_Grotesque,
-  Manrope,
-  IBM_Plex_Mono,
+  Caprasimo,
+  Outfit,
+  Space_Grotesk,
+  Silkscreen,
 } from "next/font/google";
 import MotionProvider from "@/components/MotionProvider";
 import { SITE_CONFIG, absoluteUrl } from "@/config/site";
 import { EVENT_CONFIG } from "@/config/event";
 import "./globals.css";
 
-const bricolageGrotesque = Bricolage_Grotesque({
-  variable: "--font-bricolage-grotesque",
+const caprasimo = Caprasimo({
+  variable: "--font-caprasimo",
   subsets: ["latin"],
-  weight: ["600", "700", "800"],
+  weight: ["400"],
   display: "swap",
 });
 
-const manrope = Manrope({
-  variable: "--font-manrope",
+const outfit = Outfit({
+  variable: "--font-outfit",
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700", "800", "900"],
+  display: "swap",
+});
+
+const spaceGrotesk = Space_Grotesk({
+  variable: "--font-space-grotesk",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const ibmPlexMono = IBM_Plex_Mono({
-  variable: "--font-ibm-plex-mono",
+const silkscreen = Silkscreen({
+  variable: "--font-silkscreen",
   subsets: ["latin"],
-  weight: ["400", "500", "600"],
+  weight: ["400", "700"],
   display: "swap",
 });
 
@@ -53,13 +61,6 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
   },
   openGraph: {
     title: SITE_CONFIG.title,
@@ -81,58 +82,6 @@ function buildStructuredData() {
   const websiteId = `${SITE_CONFIG.url}/#website`;
   const eventId = `${SITE_CONFIG.url}/#event`;
 
-  const organizationNode: Record<string, unknown> = {
-    "@type": "Organization",
-    "@id": organizationId,
-    name: EVENT_CONFIG.organizer.name,
-    alternateName: EVENT_CONFIG.organizer.shortName,
-    url: absoluteUrl("/"),
-  };
-  if (EVENT_CONFIG.contact.generalEmail) {
-    organizationNode.email = EVENT_CONFIG.contact.generalEmail;
-  }
-
-  const eventNode: Record<string, unknown> = {
-    "@type": "Event",
-    "@id": eventId,
-    name: EVENT_CONFIG.name,
-    description: SITE_CONFIG.shortDescription,
-    organizer: { "@id": organizationId },
-    url: EVENT_CONFIG.participation.registrationUrl || absoluteUrl("/"),
-  };
-  if (EVENT_CONFIG.dates.startIso) {
-    eventNode.startDate = EVENT_CONFIG.dates.startIso;
-    eventNode.eventStatus = "https://schema.org/EventScheduled";
-  }
-  if (EVENT_CONFIG.dates.endIso) {
-    eventNode.endDate = EVENT_CONFIG.dates.endIso;
-  }
-  if (EVENT_CONFIG.venue.name) {
-    eventNode.eventAttendanceMode = "https://schema.org/OfflineEventAttendanceMode";
-    eventNode.location = {
-      "@type": "Place",
-      name: EVENT_CONFIG.venue.name,
-      ...(EVENT_CONFIG.venue.city ||
-      EVENT_CONFIG.venue.region ||
-      EVENT_CONFIG.venue.country
-        ? {
-            address: {
-              "@type": "PostalAddress",
-              ...(EVENT_CONFIG.venue.city
-                ? { addressLocality: EVENT_CONFIG.venue.city }
-                : {}),
-              ...(EVENT_CONFIG.venue.region
-                ? { addressRegion: EVENT_CONFIG.venue.region }
-                : {}),
-              ...(EVENT_CONFIG.venue.country
-                ? { addressCountry: EVENT_CONFIG.venue.country }
-                : {}),
-            },
-          }
-        : {}),
-    };
-  }
-
   return {
     "@context": "https://schema.org",
     "@graph": [
@@ -143,10 +92,33 @@ function buildStructuredData() {
         name: SITE_CONFIG.name,
         description: SITE_CONFIG.description,
         publisher: { "@id": organizationId },
-        inLanguage: SITE_CONFIG.locale.replace("_", "-"),
+        inLanguage: "en-IN",
       },
-      organizationNode,
-      eventNode,
+      {
+        "@type": "Organization",
+        "@id": organizationId,
+        name: `${EVENT_CONFIG.organizer.name}, ${EVENT_CONFIG.organizer.institution}`,
+        alternateName: "IIC CMRIT",
+        url: absoluteUrl("/"),
+      },
+      {
+        "@type": "Event",
+        "@id": eventId,
+        name: EVENT_CONFIG.name,
+        description: SITE_CONFIG.shortDescription,
+        organizer: { "@id": organizationId },
+        url: absoluteUrl("/"),
+        location: {
+          "@type": "Place",
+          name: EVENT_CONFIG.venue.name,
+          address: {
+            "@type": "PostalAddress",
+            addressLocality: EVENT_CONFIG.venue.city,
+            addressRegion: EVENT_CONFIG.venue.region,
+            addressCountry: EVENT_CONFIG.venue.country,
+          },
+        },
+      },
     ],
   };
 }
@@ -161,9 +133,9 @@ export default function RootLayout({
   return (
     <html
       lang={SITE_CONFIG.language}
-      className={`${bricolageGrotesque.variable} ${manrope.variable} ${ibmPlexMono.variable} h-full antialiased`}
+      className={`${caprasimo.variable} ${outfit.variable} ${spaceGrotesk.variable} ${silkscreen.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-paper text-ink selection:bg-violet-accent selection:text-on-dark">
+      <body className="min-h-full flex flex-col font-sans bg-cream text-ink selection:bg-orange selection:text-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

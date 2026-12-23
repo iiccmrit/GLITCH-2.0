@@ -1,0 +1,208 @@
+"use client";
+
+import React, { useEffect, useMemo, useState } from "react";
+import { motion, AnimatePresence } from "framer-motion";
+import { Download, Search, X } from "lucide-react";
+import { EDITION_1_ARCHIVE, EVENT_CONFIG } from "@/config/event";
+
+interface ArchiveModalProps {
+  open: boolean;
+  onClose: () => void;
+}
+
+/**
+ * Matches dsudevhack3.tech's Shortlisted Teams Modal:
+ * blurred dark backdrop, sharp-cornered dialog, orange border,
+ * thick solid orange hard offset shadow (8px 8px 0), dark header bar,
+ * live search bar, download action, and Escape dismissal.
+ */
+export default function ArchiveModal({ open, onClose }: ArchiveModalProps) {
+  const [query, setQuery] = useState("");
+
+  useEffect(() => {
+    if (!open) return;
+    document.body.style.overflow = "hidden";
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => {
+      document.body.style.overflow = "";
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open, onClose]);
+
+  const filtered = useMemo(() => {
+    const q = query.trim().toLowerCase();
+    if (!q) return EDITION_1_ARCHIVE.archiveRecords;
+    return EDITION_1_ARCHIVE.archiveRecords.filter(
+      (r) =>
+        r.title.toLowerCase().includes(q) ||
+        r.meta.toLowerCase().includes(q) ||
+        r.tag.toLowerCase().includes(q) ||
+        r.code.toLowerCase().includes(q)
+    );
+  }, [query]);
+
+  const handleDownloadBrief = () => {
+    const text = [
+      `${EVENT_CONFIG.name} — ${EVENT_CONFIG.subtitlePixel} (${EVENT_CONFIG.formatLabel})`,
+      `Organizer: ${EVENT_CONFIG.organizer.name}, ${EVENT_CONFIG.organizer.institution}`,
+      `Handle: ${EVENT_CONFIG.organizer.handle}`,
+      `Target Window: ${EVENT_CONFIG.dates.displayLabel}`,
+      `Venue: ${EVENT_CONFIG.organizer.addressLines.join(", ")}`,
+      "",
+      "--- EDITION 1.0 ARCHIVE ---",
+      `Dates: ${EDITION_1_ARCHIVE.dates}`,
+      `Prize Pool (1.0): ${EDITION_1_ARCHIVE.prizeHighlight}`,
+      `Past Sponsors: ${EDITION_1_ARCHIVE.pastSponsors.join(", ")}`,
+      "",
+      "Registrations, official tracks, and GLITCH 2.0 prize pool will be announced soon.",
+    ].join("\n");
+
+    const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "GLITCH-2.0-Event-Brief.txt";
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  return (
+    <AnimatePresence>
+      {open && (
+        <motion.div
+          role="dialog"
+          aria-modal="true"
+          aria-label="GLITCH 1.0 Archive and 2.0 Event Brief"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 0.2 }}
+          onClick={onClose}
+          className="fixed inset-0 z-[70] flex items-center justify-center bg-black/70 backdrop-blur-md p-4 sm:p-6"
+        >
+          <motion.div
+            initial={{ opacity: 0, scale: 0.94, y: 18 }}
+            animate={{ opacity: 1, scale: 1, y: 0 }}
+            exit={{ opacity: 0, scale: 0.95, y: 12 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-3xl bg-cream border-2 border-orange brutal-shadow-orange-lg overflow-hidden max-h-[86vh] flex flex-col"
+          >
+            {/* Dark Header Bar */}
+            <div className="bg-ink text-white px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-3 border-b-2 border-orange">
+              <div className="min-w-0">
+                <h3 className="font-display text-xl sm:text-2xl uppercase tracking-wide leading-none text-white">
+                  EDITION 1.0 &amp; BRIEF
+                </h3>
+                <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-yellow-bright mt-1">
+                  GLITCH 2.0 Planning · January 2027
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2 ml-auto">
+                <div className="relative">
+                  <Search
+                    className="w-3.5 h-3.5 text-white/60 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none"
+                    aria-hidden="true"
+                  />
+                  <input
+                    type="text"
+                    value={query}
+                    onChange={(e) => setQuery(e.target.value)}
+                    placeholder="Search record..."
+                    className="w-36 sm:w-48 pl-8 pr-3 py-2 bg-charcoal-soft border border-white/25 text-white text-xs placeholder:text-white/50 focus:outline-none focus:border-orange"
+                  />
+                </div>
+
+                <button
+                  type="button"
+                  onClick={handleDownloadBrief}
+                  title="Download Event Brief"
+                  className="w-9 h-9 flex items-center justify-center bg-orange text-ink border border-ink hover:bg-yellow-bright transition-colors cursor-pointer"
+                  aria-label="Download event brief"
+                >
+                  <Download className="w-4 h-4" />
+                </button>
+
+                <button
+                  type="button"
+                  onClick={onClose}
+                  title="Close modal"
+                  className="w-9 h-9 flex items-center justify-center bg-white text-ink border border-ink hover:bg-orange hover:text-white transition-colors cursor-pointer"
+                  aria-label="Close modal"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            {/* Scrollable Content */}
+            <div className="p-4 sm:p-6 overflow-y-auto flex-1 space-y-4">
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                {EDITION_1_ARCHIVE.highlights.map((item) => (
+                  <div
+                    key={item.label}
+                    className="bg-white border-2 border-ink p-3 brutal-shadow-sm"
+                  >
+                    <div className="font-mono text-[10px] uppercase tracking-[0.16em] text-orange font-bold">
+                      {item.label}
+                    </div>
+                    <div className="font-display text-sm sm:text-base text-ink mt-1 leading-tight">
+                      {item.value}
+                    </div>
+                    <div className="text-[11px] text-ink/65 mt-1 leading-snug">
+                      {item.note}
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              <div className="border-2 border-ink bg-white overflow-hidden">
+                <div className="bg-tab-ice px-4 py-2 border-b-2 border-ink flex items-center justify-between font-mono text-[11px] font-bold uppercase tracking-[0.15em] text-ink">
+                  <span>Archive Ledger ({filtered.length})</span>
+                  <span className="text-orange">CMRIT · IIC</span>
+                </div>
+                <div className="divide-y divide-ink/15">
+                  {filtered.length === 0 ? (
+                    <div className="p-6 text-center text-sm text-ink/60 font-medium">
+                      No matching archive entries for &ldquo;{query}&rdquo;.
+                    </div>
+                  ) : (
+                    filtered.map((rec) => (
+                      <div
+                        key={rec.code}
+                        className="px-4 py-3 flex flex-wrap items-center justify-between gap-2 hover:bg-cream-light transition-colors"
+                      >
+                        <div className="flex items-center gap-3 min-w-0">
+                          <span className="font-mono text-[11px] font-bold px-2 py-0.5 bg-ink text-cream">
+                            {rec.code}
+                          </span>
+                          <div className="min-w-0">
+                            <div className="font-bold text-sm text-ink leading-tight">
+                              {rec.title}
+                            </div>
+                            <div className="text-xs text-ink/65">{rec.meta}</div>
+                          </div>
+                        </div>
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] px-2.5 py-1 border border-ink bg-cream text-ink">
+                          {rec.tag}
+                        </span>
+                      </div>
+                    ))
+                  )}
+                </div>
+              </div>
+
+              <p className="text-xs text-ink/70 font-medium">
+                Note: Shortlisted teams PDF for GLITCH 2.0 will replace this archive view as soon as registrations open and shortlisting concludes.
+              </p>
+            </div>
+          </motion.div>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

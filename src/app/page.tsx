@@ -1,42 +1,40 @@
 import React from "react";
 import Navbar from "@/components/Navbar";
 import Hero from "@/components/Hero";
-import EventFacts from "@/components/EventFacts";
-import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Tracks from "@/components/Tracks";
-import Timeline from "@/components/Timeline";
-import Rewards from "@/components/Rewards";
-import Sponsors from "@/components/Sponsors";
-import Team from "@/components/Team";
-import Registration from "@/components/Registration";
-import FAQ from "@/components/FAQ";
+import MemoriesWall from "@/components/MemoriesWall";
+import WinnersHighlight from "@/components/WinnersHighlight";
+import ThemesSection from "@/components/ThemesSection";
+import PrizesSection from "@/components/PrizesSection";
+import RailwayTimeline from "@/components/RailwayTimeline";
+import SponsorsSection from "@/components/SponsorsSection";
+import TeamSection from "@/components/TeamSection";
+import RunbookSection from "@/components/RunbookSection";
+import FAQSection from "@/components/FAQSection";
 import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-paper text-ink overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-cream text-ink overflow-x-clip">
       <a
-        href="#main-content"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:px-4 focus:py-2 focus:rounded-full focus:bg-ink focus:text-on-dark focus:text-sm focus:font-semibold"
+        href="#hero"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-12 focus:left-4 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-full focus:bg-ink focus:text-cream focus:border-2 focus:border-orange focus:text-sm focus:font-bold"
       >
         Skip to main content
       </a>
 
       <Navbar />
 
-      <main id="main-content" className="flex-1">
+      <main className="flex-1">
         <Hero />
-        <EventFacts />
-        <About />
-        <Experience />
-        <Tracks />
-        <Timeline />
-        <Rewards />
-        <Sponsors />
-        <Team />
-        <Registration />
-        <FAQ />
+        <MemoriesWall />
+        <WinnersHighlight />
+        <ThemesSection />
+        <PrizesSection />
+        <RailwayTimeline />
+        <SponsorsSection />
+        <TeamSection />
+        <RunbookSection />
+        <FAQSection />
       </main>
 
       <Footer />
