@@ -1,0 +1,325 @@
+@import "tailwindcss";
+
+@theme {
+  /* Typography */
+  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  /* GLITCH 2.0 Core Palette */
+  --color-void: #06070A;
+  --color-canvas: #0B0D12;
+  --color-surface: #111520;
+  --color-elevated: #171D2C;
+  --color-plate: #131722;
+
+  --color-ink: #F5F6FA;
+  --color-muted: #9BA3B4;
+  --color-dim: #667085;
+
+  --color-line: #1F2638;
+  --color-line-strong: #2F3A55;
+
+  --color-signal: #536DFF;
+  --color-signal-hover: #6B82FF;
+  --color-prism: #8B5CF6;
+  --color-prism-soft: #A78BFA;
+  --color-ice: #EEF0F6;
+}
+
+:root {
+  --background: #0B0D12;
+  --foreground: #F5F6FA;
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+section[id] {
+  scroll-margin-top: 6rem;
+}
+
+/* Subtle architectural backgrounds (zero noisy neon soup) */
+.bg-glitch-grid {
+  background-image:
+    linear-gradient(to right, rgba(245, 246, 250, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(245, 246, 250, 0.035) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+.bg-glitch-grid-fine {
+  background-image:
+    linear-gradient(to right, rgba(83, 109, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(83, 109, 255, 0.06) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+.bg-glitch-dots {
+  background-image: radial-gradient(rgba(245, 246, 250, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+/* Restrained isometric diamond lattice inspired by structural drafting plates */
+.bg-glitch-iso {
+  background-image:
+    linear-gradient(30deg, rgba(139, 92, 246, 0.055) 1px, transparent 1px),
+    linear-gradient(150deg, rgba(83, 109, 255, 0.055) 1px, transparent 1px);
+  background-size: 48px 83px;
+}
+
+/* Fine film grain texture */
+.bg-grain {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");
+}
+
+/* Controlled chromatic slice accent (used sparingly on primary GLITCH 2.0 wordmark) */
+.glitch-wordmark {
+  position: relative;
+  display: inline-block;
+}
+
+.glitch-wordmark::before,
+.glitch-wordmark::after {
+  content: attr(data-text);
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, clip-path, opacity;
+}
+
+.glitch-wordmark::before {
+  color: #536DFF;
+  transform: translate3d(-3px, 0, 0);
+}
+
+.glitch-wordmark::after {
+  color: #8B5CF6;
+  transform: translate3d(3px, 0, 0);
+}
+
+.glitch-wordmark:hover::before,
+.glitch-wordmark:hover::after,
+.glitch-wordmark[data-active="true"]::before,
+.glitch-wordmark[data-active="true"]::after {
+  opacity: 0.72;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .glitch-wordmark[data-ambient="true"]::before {
+    animation: glitchSliceA 7s infinite steps(1, end);
+  }
+  .glitch-wordmark[data-ambient="true"]::after {
+    animation: glitchSliceB 7s infinite steps(1, end);
+  }
+  .glitch-wordmark:hover::before {
+    animation: glitchSliceHoverA 0.45s steps(2, end) infinite;
+  }
+  .glitch-wordmark:hover::after {
+    animation: glitchSliceHoverB 0.45s steps(2, end) infinite;
+  }
+}
+
+@keyframes glitchSliceA {
+  0%, 91%, 100% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 0, 0);
+  }
+  92% {
+    opacity: 0.7;
+    clip-path: inset(12% 0 64% 0);
+    transform: translate3d(-4px, 0, 0);
+  }
+  93.5% {
+    opacity: 0.6;
+    clip-path: inset(58% 0 18% 0);
+    transform: translate3d(3px, 0, 0);
+  }
+  95% {
+    opacity: 0.45;
+    clip-path: inset(34% 0 46% 0);
+    transform: translate3d(-2px, 0, 0);
+  }
+  96.5% {
+    opacity: 0;
+    clip-path: inset(0 0 100% 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes glitchSliceB {
+  0%, 91.5%, 100% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+  92.5% {
+    opacity: 0.65;
+    clip-path: inset(64% 0 12% 0);
+    transform: translate3d(4px, 0, 0);
+  }
+  94% {
+    opacity: 0.55;
+    clip-path: inset(18% 0 60% 0);
+    transform: translate3d(-3px, 0, 0);
+  }
+  95.5% {
+    opacity: 0.4;
+    clip-path: inset(44% 0 38% 0);
+    transform: translate3d(2px, 0, 0);
+  }
+  97% {
+    opacity: 0;
+    clip-path: inset(100% 0 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes glitchSliceHoverA {
+  0% { clip-path: inset(8% 0 68% 0); transform: translate3d(-4px, 0, 0); }
+  50% { clip-path: inset(54% 0 22% 0); transform: translate3d(-2px, 1px, 0); }
+  100% { clip-path: inset(28% 0 50% 0); transform: translate3d(3px, 0, 0); }
+}
+
+@keyframes glitchSliceHoverB {
+  0% { clip-path: inset(66% 0 10% 0); transform: translate3d(4px, 0, 0); }
+  50% { clip-path: inset(16% 0 58% 0); transform: translate3d(2px, -1px, 0); }
+  100% { clip-path: inset(46% 0 32% 0); transform: translate3d(-3px, 0, 0); }
+}
+
+/* Signal marquee animation */
+@keyframes signalMarquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.signal-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: signalMarquee 36s linear infinite;
+}
+
+.signal-marquee:hover .signal-marquee-track,
+.signal-marquee:focus-within .signal-marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .signal-marquee-track {
+    animation: none;
+  }
+}
+
+/* Vault decode shimmer */
+@keyframes vaultShimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+.vault-mask-shimmer {
+  background-image: linear-gradient(
+    90deg,
+    rgba(245, 246, 250, 0.62) 0%,
+    rgba(130, 152, 255, 0.95) 35%,
+    rgba(245, 246, 250, 1) 50%,
+    rgba(182, 150, 255, 0.95) 65%,
+    rgba(245, 246, 250, 0.62) 100%
+  );
+  background-size: 220% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: vaultShimmer 4.5s linear infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vault-mask-shimmer {
+    animation: none;
+    background-image: none;
+    color: #F5F6FA;
+  }
+}
+
+/* Crisp custom scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #06070A;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #232B3F;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3B496B;
+}
+
+/* Subtle top rim gradient used on modular obsidian plates */
+.plate-rim {
+  position: relative;
+}
+
+.plate-rim::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 10%;
+  right: 10%;
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(83, 109, 255, 0.65) 35%,
+    rgba(139, 92, 246, 0.65) 65%,
+    transparent 100%
+  );
+  pointer-events: none;
+}
+
+/* 3D card perspective helpers */
+.perspective-1200 {
+  perspective: 1200px;
+}
+
+.preserve-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
