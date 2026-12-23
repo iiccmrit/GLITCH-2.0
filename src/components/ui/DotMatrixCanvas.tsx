@@ -83,7 +83,7 @@ export default function DotMatrixCanvas({ className = "" }: { className?: string
       // Soft warm spotlight halo behind warped dots
       const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, lensRadius * 1.15);
       glow.addColorStop(0, "rgba(255, 252, 236, 0.72)");
-      glow.addColorStop(0.5, "rgba(249, 112, 40, 0.06)");
+      glow.addColorStop(0.5, "rgba(191, 166, 195, 0.14)");
       glow.addColorStop(1, "rgba(243, 236, 210, 0)");
       ctx.fillStyle = glow;
       ctx.fillRect(0, 0, width, height);
@@ -115,12 +115,12 @@ export default function DotMatrixCanvas({ className = "" }: { className?: string
             alpha = 0.2 + eased * 0.28;
           }
 
-          // Tint dots closest to the bulge slightly warmer orange-brown
+          // Tint dots closest to the bulge softly lavender
           if (dist < lensRadius * 0.65) {
             const mix = 1 - dist / (lensRadius * 0.65);
-            const red = Math.round(26 + mix * 210);
-            const green = Math.round(26 + mix * 84);
-            const blue = Math.round(26 + mix * 14);
+            const red = Math.round(26 + mix * 145);
+            const green = Math.round(26 + mix * 116);
+            const blue = Math.round(26 + mix * 155);
             ctx.fillStyle = `rgba(${red}, ${green}, ${blue}, ${alpha})`;
           } else {
             ctx.fillStyle = `rgba(26, 26, 26, ${alpha})`;

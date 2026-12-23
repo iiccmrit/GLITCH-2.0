@@ -24,7 +24,7 @@ const ACCENT_MAP: Record<
     text: "text-orange",
     border: "border-orange",
     pill: "bg-orange",
-    dot: "#f97028",
+    dot: "#bfa6c3",
   },
   pink: {
     bg: "bg-pink",
@@ -332,7 +332,7 @@ export default function RailwayTimeline() {
                   width: `${activeIndex * 332 + 154}px`,
                 }}
                 transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute left-0 top-1/2 -translate-y-1/2 h-[6px] rounded-full bg-orange shadow-[0_0_16px_rgba(249,112,40,0.75)]"
+                className="absolute left-0 top-1/2 -translate-y-1/2 h-[6px] rounded-full bg-orange shadow-[0_0_16px_rgba(191,166,195,0.85)]"
                 aria-hidden="true"
               />
 

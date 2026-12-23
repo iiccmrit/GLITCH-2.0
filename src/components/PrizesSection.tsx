@@ -10,7 +10,7 @@ function TrophyGraphic({ tier }: { tier: "silver" | "gold" | "bronze" | "blue" }
   const styles = {
     gold: {
       bg: "from-[#fde047] via-[#f59e0b] to-[#b45309]",
-      ring: "border-yellow-bright shadow-[0_0_32px_rgba(251,191,36,0.45)]",
+      ring: "border-orange shadow-[0_0_32px_rgba(191,166,195,0.48)]",
       size: "w-28 h-28 sm:w-32 sm:h-32",
       Icon: Trophy,
     },
@@ -57,7 +57,7 @@ function FlipRewardCard({ card }: { card: RewardFlipCard }) {
       ? "bg-pink"
       : card.accent === "orange"
       ? "bg-orange"
-      : "bg-yellow-bright";
+      : "bg-orange-soft";
 
   return (
     <div
@@ -80,12 +80,12 @@ function FlipRewardCard({ card }: { card: RewardFlipCard }) {
         }`}
       >
         {/* Front Face (Polaroid Style) */}
-        <div className="absolute inset-0 backface-hidden rounded-xl bg-cream p-3 border-2 border-ink/80 flex flex-col justify-between shadow-[4px_4px_0_rgba(249,112,40,0.65)] group-hover:-translate-y-1 transition-transform">
+        <div className="absolute inset-0 backface-hidden rounded-xl bg-cream p-3 border-2 border-ink/80 flex flex-col justify-between shadow-[4px_4px_0_rgba(191,166,195,0.75)] group-hover:-translate-y-1 transition-transform">
           <div className="flex-1 rounded-md bg-black flex flex-col items-center justify-center px-3 text-center">
             <span className="font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-white/65">
               {card.brand}
             </span>
-            <span className="font-display text-3xl sm:text-4xl text-yellow-bright glow-yellow-text mt-2">
+            <span className="font-display text-3xl sm:text-4xl text-orange-soft glow-yellow-text mt-2">
               {card.valueLabel}
             </span>
           </div>
@@ -101,7 +101,7 @@ function FlipRewardCard({ card }: { card: RewardFlipCard }) {
         </div>
 
         {/* Back Face (Amber/Accent Trim Reward Details) */}
-        <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-xl bg-cream border-2 border-ink overflow-hidden flex flex-col justify-between shadow-[4px_4px_0_#f97028]">
+        <div className="absolute inset-0 backface-hidden rotate-y-180 rounded-xl bg-cream border-2 border-ink overflow-hidden flex flex-col justify-between shadow-[4px_4px_0_#bfa6c3]">
           <div className={`h-2.5 w-full ${stripColor} border-b border-ink`} />
           <div className="px-4 py-3 flex-1 flex flex-col items-center justify-center text-center">
             <div className="px-2.5 py-1 rounded bg-ink text-cream font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] mb-2.5">
@@ -113,7 +113,7 @@ function FlipRewardCard({ card }: { card: RewardFlipCard }) {
             <p className="text-[11.5px] leading-snug text-ink/85 font-medium">
               {card.description}
             </p>
-            <div className="mt-3 px-3 py-1 rounded-full bg-ink text-yellow-bright font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
+            <div className="mt-3 px-3 py-1 rounded-full bg-ink text-orange-soft font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
               {card.badgeText}
             </div>
           </div>
@@ -141,7 +141,7 @@ export default function PrizesSection() {
             barColor="white"
             textColor="white"
             subtitle="GLITCH 1.0 awarded ₹10,000 in cash — GLITCH 2.0 awards announcing soon!"
-            subtitleClassName="text-yellow-bright/95"
+            subtitleClassName="text-orange-soft"
           />
 
           {/* 4 Trophy Pedestals */}
@@ -160,7 +160,7 @@ export default function PrizesSection() {
                 <div className="mt-5 font-display text-3xl sm:text-4xl text-white glow-orange-text">
                   {prize.amount}
                 </div>
-                <div className="mt-1 font-mono text-xs font-bold uppercase tracking-[0.16em] text-yellow-bright">
+                <div className="mt-1 font-mono text-xs font-bold uppercase tracking-[0.16em] text-orange-soft">
                   {prize.rankLabel}
                 </div>
                 <div className="mt-0.5 text-[11px] text-white/65 font-medium">
@@ -172,7 +172,7 @@ export default function PrizesSection() {
 
           {/* Tapering Golden Horizontal Divider */}
           <div
-            className="my-16 sm:my-20 h-[2px] w-full max-w-4xl mx-auto bg-gradient-to-r from-transparent via-yellow-bright to-transparent opacity-70"
+            className="my-16 sm:my-20 h-[2px] w-full max-w-4xl mx-auto bg-gradient-to-r from-transparent via-orange to-transparent opacity-75"
             aria-hidden="true"
           />
 

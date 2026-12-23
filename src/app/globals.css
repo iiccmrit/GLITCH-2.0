@@ -12,8 +12,8 @@
   --color-cream-light: #faf6e8;
   --color-cream-deep: #e6ddc0;
   --color-ink: #1a1a1a;
-  --color-orange: #f97028;
-  --color-orange-soft: #ff9c66;
+  --color-orange: #bfa6c3;
+  --color-orange-soft: #d9c8dc;
   --color-yellow: #f3a20f;
   --color-yellow-bright: #FBBF24;
   --color-pink: #f489a3;
@@ -66,15 +66,15 @@ section[id] {
 }
 
 .brutal-shadow-orange {
-  box-shadow: 5px 5px 0 #f97028;
+  box-shadow: 5px 5px 0 #bfa6c3;
 }
 
 .brutal-shadow-orange-lg {
-  box-shadow: 8px 8px 0 #f97028;
+  box-shadow: 8px 8px 0 #bfa6c3;
 }
 
 .brutal-shadow-yellow {
-  box-shadow: 0 0 28px rgba(251, 191, 36, 0.25);
+  box-shadow: 0 0 28px rgba(191, 166, 195, 0.32);
 }
 
 /* Giant Hero Stacked Caprasimo White Outline (matches dsudevhack3.tech hero) */
@@ -95,20 +95,20 @@ section[id] {
 /* Vivid orange & yellow neon outer glows on dark sheets */
 .glow-orange-text {
   text-shadow:
-    0 0 18px rgba(249, 112, 40, 0.85),
-    0 0 40px rgba(249, 112, 40, 0.45);
+    0 0 18px rgba(191, 166, 195, 0.9),
+    0 0 40px rgba(191, 166, 195, 0.52);
 }
 
 .glow-yellow-text {
   text-shadow:
-    0 0 14px rgba(251, 191, 36, 0.8),
-    0 0 32px rgba(251, 191, 36, 0.35);
+    0 0 14px rgba(217, 200, 220, 0.85),
+    0 0 32px rgba(191, 166, 195, 0.45);
 }
 
-/* Repeating Gold Isometric Triangle Grid (exact SVG from dsudevhack3.tech) */
+/* Repeating Lavender Isometric Triangle Grid */
 .bg-isometric-gold {
   background-color: #0b0b0f;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='103.923' height='60' viewBox='0 0 103.923 60'%3E%3Cg fill='none' stroke='%23FBBF24' stroke-width='1.5' stroke-opacity='0.25'%3E%3Cpath d='M0 0 L51.9615 30 L103.923 0 M0 60 L51.9615 30 L103.923 60 M51.9615 0 L51.9615 60 M0 0 L0 60 M103.923 0 L103.923 60'/%3E%3C/g%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='103.923' height='60' viewBox='0 0 103.923 60'%3E%3Cg fill='none' stroke='%23bfa6c3' stroke-width='1.5' stroke-opacity='0.28'%3E%3Cpath d='M0 0 L51.9615 30 L103.923 0 M0 60 L51.9615 30 L103.923 60 M51.9615 0 L51.9615 60 M0 0 L0 60 M103.923 0 L103.923 60'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 103.923px 60px;
 }
 
@@ -211,7 +211,7 @@ section[id] {
 
 /* Focus outline helper */
 :focus-visible {
-  outline: 3px solid #f97028;
+  outline: 3px solid #bfa6c3;
   outline-offset: 2px;
 }
 
@@ -231,5 +231,5 @@ section[id] {
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #f97028;
+  background: #bfa6c3;
 }

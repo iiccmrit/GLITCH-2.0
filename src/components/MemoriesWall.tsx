@@ -28,7 +28,7 @@ const COLUMNS: TileData[][] = [
   ],
   [
     { id: "c3-1", bg: "bg-[#e5dfd0]", text: "text-ink", label: "CMRGI", sub: "STUDENT CREW", height: "h-44", pattern: "checker" },
-    { id: "c3-2", bg: "bg-[#f97028]", text: "text-white", label: "IDEA →", sub: "PROTOTYPE", height: "h-56", pattern: "grid" },
+    { id: "c3-2", bg: "bg-[#bfa6c3]", text: "text-ink", label: "IDEA →", sub: "PROTOTYPE", height: "h-56", pattern: "grid" },
     { id: "c3-3", bg: "bg-[#19191d]", text: "text-yellow-bright", label: "DAWN", sub: "DEMO MORNING", height: "h-48", pattern: "dots" },
     { id: "c3-4", bg: "bg-[#f489a3]", text: "text-ink", label: "2.0", sub: "JAN 2027", height: "h-56", pattern: "checker" },
   ],

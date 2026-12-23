@@ -51,7 +51,7 @@ export default function PosterHeroArt({ className = "" }: { className?: string }
           <ellipse cx="270" cy="260" rx="190" ry="125" stroke="#1A1A1A" strokeWidth="1.5" strokeOpacity="0.12" fill="none" />
           {/* Warm orange/yellow ambient corner glow matching dsudevhack3 */}
           <circle cx="445" cy="95" r="110" fill="#FBBF24" opacity="0.24" />
-          <circle cx="95" cy="435" r="95" fill="#F97028" opacity="0.16" />
+          <circle cx="95" cy="435" r="95" fill="#BFA6C3" opacity="0.16" />
         </g>
         <rect x="34" y="28" width="472" height="472" rx="48" stroke="#1A1A1A" strokeWidth="4" />
 
@@ -64,7 +64,7 @@ export default function PosterHeroArt({ className = "" }: { className?: string }
         >
           <path d="M24 62 Q105 94 178 44" stroke="#1A1A1A" strokeWidth="3" fill="none" strokeLinecap="round" />
           <polygon points="44,69 62,74 49,96" fill="#1A1A1A" />
-          <polygon points="72,77 92,80 79,104" fill="#F97028" stroke="#1A1A1A" strokeWidth="2" />
+          <polygon points="72,77 92,80 79,104" fill="#BFA6C3" stroke="#1A1A1A" strokeWidth="2" />
           <polygon points="103,77 123,74 114,99" fill="#1A1A1A" />
           <polygon points="133,69 152,61 147,87" fill="#FBBF24" stroke="#1A1A1A" strokeWidth="2" />
         </motion.g>
@@ -106,7 +106,7 @@ export default function PosterHeroArt({ className = "" }: { className?: string }
         <g transform="translate(152, 86)">
           {/* Row 1: GL */}
           <g>
-            <rect x="10" y="10" width="224" height="86" rx="18" fill="#F97028" stroke="#1A1A1A" strokeWidth="3.5" />
+            <rect x="10" y="10" width="224" height="86" rx="18" fill="#BFA6C3" stroke="#1A1A1A" strokeWidth="3.5" />
             <rect x="0" y="0" width="224" height="86" rx="18" fill="#1A1A1A" stroke="#1A1A1A" strokeWidth="3" />
             <text
               x="112"
@@ -161,7 +161,7 @@ export default function PosterHeroArt({ className = "" }: { className?: string }
           {/* Floating "2.0" sticker pill overlapping bottom-right of CH */}
           <g transform="rotate(-11 236 244)">
             <rect x="190" y="218" width="90" height="46" rx="14" fill="#1A1A1A" transform="translate(4,4)" />
-            <rect x="190" y="218" width="90" height="46" rx="14" fill="#F97028" stroke="#1A1A1A" strokeWidth="3.2" />
+            <rect x="190" y="218" width="90" height="46" rx="14" fill="#BFA6C3" stroke="#1A1A1A" strokeWidth="3.2" />
             <text
               x="235"
               y="251"
@@ -205,8 +205,8 @@ export default function PosterHeroArt({ className = "" }: { className?: string }
           {/* Head & Headphones */}
           <rect x="180" y="50" width="22" height="22" rx="7" fill="#FFFFFF" />
           <path d="M179 62 C179 44, 203 44, 203 62" fill="none" strokeWidth="2.8" />
-          <circle cx="179" cy="62" r="4" fill="#F97028" />
-          <circle cx="203" cy="62" r="4" fill="#F97028" />
+          <circle cx="179" cy="62" r="4" fill="#BFA6C3" />
+          <circle cx="203" cy="62" r="4" fill="#BFA6C3" />
           <circle cx="187" cy="60" r="1.4" fill="#1A1A1A" />
           <circle cx="195" cy="60" r="1.4" fill="#1A1A1A" />
           {/* Body + Arms + Laptop */}
@@ -227,7 +227,7 @@ export default function PosterHeroArt({ className = "" }: { className?: string }
           strokeLinejoin="round"
         >
           {/* Backpack */}
-          <rect x="444" y="294" width="28" height="36" rx="8" fill="#F97028" />
+          <rect x="444" y="294" width="28" height="36" rx="8" fill="#BFA6C3" />
           {/* Head + Backwards Cap */}
           <rect x="442" y="254" width="32" height="34" rx="10" fill="#FFFFFF" />
           <path d="M442 266 Q458 242 476 264 L486 266" fill="#FBBF24" />
@@ -263,7 +263,7 @@ export default function PosterHeroArt({ className = "" }: { className?: string }
           <circle cx="84" cy="368" r="30" fill="#144272" stroke="#1A1A1A" strokeWidth="3" />
           <circle cx="84" cy="368" r="23" fill="#FFFFFF" stroke="#1A1A1A" strokeWidth="2.4" />
           <line x1="84" y1="368" x2="84" y2="352" stroke="#1A1A1A" strokeWidth="3" strokeLinecap="round" />
-          <line x1="84" y1="368" x2="96" y2="375" stroke="#F97028" strokeWidth="2.8" strokeLinecap="round" />
+          <line x1="84" y1="368" x2="96" y2="375" stroke="#BFA6C3" strokeWidth="2.8" strokeLinecap="round" />
           <circle cx="84" cy="368" r="3" fill="#1A1A1A" />
         </motion.g>
 
@@ -274,7 +274,7 @@ export default function PosterHeroArt({ className = "" }: { className?: string }
         />
         <path
           d="M424 446 Q426 458 438 460 Q426 462 424 474 Q422 462 410 460 Q422 458 424 446 Z"
-          fill="#F97028"
+          fill="#BFA6C3"
           stroke="#1A1A1A"
           strokeWidth="2"
         />

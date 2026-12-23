@@ -21,7 +21,7 @@ export default function WinnersHighlight() {
             barColor="white"
             textColor="white"
             subtitle="Celebrating the spirit of our debut 24-hour edition as we gear up for January 2027"
-            subtitleClassName="text-yellow-bright"
+            subtitleClassName="text-orange"
           />
 
           {/* 3-Column Podium Cards */}
@@ -36,13 +36,13 @@ export default function WinnersHighlight() {
               className="rounded-3xl border-[3px] border-white/25 bg-charcoal overflow-hidden"
             >
               <div className="h-44 bg-[#144272] flex flex-col items-center justify-center p-6 text-center relative overflow-hidden">
-                <Clock className="w-14 h-14 text-yellow-bright mb-2" strokeWidth={2.2} />
+                <Clock className="w-14 h-14 text-orange mb-2" strokeWidth={2.2} />
                 <span className="font-mono text-xs font-bold uppercase tracking-[0.2em] text-white/80">
                   20 &amp; 21 FEB 2026
                 </span>
               </div>
               <div className="p-6 text-center bg-charcoal border-t border-white/10">
-                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-yellow-bright">
+                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-orange">
                   SIGNATURE FORMAT
                 </div>
                 <div className="font-display text-2xl sm:text-3xl text-white mt-1.5">
@@ -58,10 +58,10 @@ export default function WinnersHighlight() {
               viewport={{ once: true, amount: 0.3 }}
               transition={{ duration: 0.6, delay: 0.1 }}
               whileHover={{ y: -8 }}
-              className="rounded-3xl border-[4px] border-yellow-bright bg-charcoal overflow-hidden brutal-shadow-yellow md:-mt-8"
+              className="rounded-3xl border-[4px] border-orange bg-charcoal overflow-hidden brutal-shadow-yellow md:-mt-8"
             >
-              <div className="h-56 bg-gradient-to-br from-orange via-[#d85719] to-ink flex flex-col items-center justify-center p-6 text-center relative">
-                <Award className="w-20 h-20 text-yellow-bright drop-shadow-[0_4px_14px_rgba(0,0,0,0.4)] mb-2" strokeWidth={2.2} />
+              <div className="h-56 bg-gradient-to-br from-orange via-[#8f7196] to-ink flex flex-col items-center justify-center p-6 text-center relative">
+                <Award className="w-20 h-20 text-orange drop-shadow-[0_4px_14px_rgba(0,0,0,0.4)] mb-2" strokeWidth={2.2} />
                 <span
                   className="text-sm font-bold text-white tracking-[0.15em]"
                   style={{ fontFamily: "var(--font-pixel), monospace" }}
@@ -69,11 +69,11 @@ export default function WinnersHighlight() {
                   HACK TILL DAWN
                 </span>
               </div>
-              <div className="p-7 text-center bg-charcoal border-t-2 border-yellow-bright/50">
-                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-yellow-bright">
+              <div className="p-7 text-center bg-charcoal border-t-2 border-orange/50">
+                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.22em] text-orange">
                   EDITION 1.0 PRIZE POOL
                 </div>
-                <div className="font-display text-4xl text-yellow-bright glow-yellow-text mt-1.5">
+                <div className="font-display text-4xl text-orange glow-yellow-text mt-1.5">
                   ₹10,000+
                 </div>
                 <p className="text-xs text-white/65 mt-1 font-medium">
@@ -98,7 +98,7 @@ export default function WinnersHighlight() {
                 </span>
               </div>
               <div className="p-6 text-center bg-charcoal border-t border-white/10">
-                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-yellow-bright">
+                <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-orange">
                   ORGANIZED BY
                 </div>
                 <div className="font-display text-2xl sm:text-3xl text-white mt-1.5">
@@ -109,8 +109,8 @@ export default function WinnersHighlight() {
           </div>
 
           {/* Subheading Row: Past Edition Sponsors (honestly labeled as Edition 1.0) */}
-          <div className="mt-16 pt-12 border-t border-yellow-bright/25 text-center">
-            <h3 className="font-display text-2xl sm:text-3xl uppercase text-yellow-bright tracking-wide inline-flex items-center gap-2.5">
+          <div className="mt-16 pt-12 border-t border-orange/25 text-center">
+            <h3 className="font-display text-2xl sm:text-3xl uppercase text-orange tracking-wide inline-flex items-center gap-2.5">
               <Sparkles className="w-6 h-6" aria-hidden="true" />
               <span>Edition 1.0 Backers</span>
             </h3>

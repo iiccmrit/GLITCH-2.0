@@ -103,7 +103,7 @@ export default function Navbar() {
             className="fixed top-12 inset-x-0 z-40 px-4 sm:px-6 pointer-events-none"
           >
             <div className="max-w-6xl mx-auto pointer-events-auto">
-              <div className="bg-ink text-white rounded-full px-4 sm:px-6 h-14 flex items-center justify-between gap-4 border-2 border-orange shadow-[0_6px_0_rgba(249,112,40,0.9)]">
+              <div className="bg-ink text-white rounded-full px-4 sm:px-6 h-14 flex items-center justify-between gap-4 border-2 border-orange shadow-[0_6px_0_rgba(191,166,195,0.92)]">
                 {/* Brand Mark */}
                 <a
                   href="#hero"
