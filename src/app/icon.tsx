@@ -13,13 +13,12 @@ export default function Icon() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#0B0D12",
+          background: "#FFFFFF",
           borderRadius: 14,
-          border: "2px solid #2F3A55",
+          border: "4px solid #16171A",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          position: "relative",
           fontFamily: "sans-serif",
         }}
       >
@@ -27,9 +26,9 @@ export default function Icon() {
           style={{
             fontSize: 34,
             fontWeight: 800,
-            color: "#F5F6FA",
+            color: "#16171A",
             letterSpacing: -2,
-            textShadow: "-2px 0 #536DFF, 2px 0 #8B5CF6",
+            textShadow: "-2px 1px 0 rgba(109,40,217,0.4), 2px -1px 0 rgba(14,116,144,0.35)",
             display: "flex",
           }}
         >

@@ -1,19 +1,21 @@
 /**
  * Centralized event configuration for GLITCH 2.0.
  *
- * IMPORTANT: Never invent or publish unconfirmed event facts. Fields set to
- * `null` or empty arrays intentionally render editable "Announcing Soon" states
- * and are omitted from Schema.org structured data until officially confirmed.
+ * ACCURACY RULE: Never invent or publish unconfirmed event facts.
+ * Unknown fields stay `null` or empty arrays and consistently display
+ * `UNCONFIRMED_LABEL` ("Announcing Soon"). They are omitted from Schema.org
+ * structured data until officially confirmed.
  */
+
+export const UNCONFIRMED_LABEL = "Announcing Soon";
 
 export interface TimelineMilestone {
   id: string;
   number: string;
-  code: string;
+  chapter: string;
   title: string;
   dateLabel: string;
   description: string;
-  status: "upcoming" | "live" | "completed" | "tba";
   isPrimary?: boolean;
 }
 
@@ -23,8 +25,7 @@ export interface TrackItem {
   title: string;
   summary: string;
   tags: string[];
-  accent: "signal" | "prism";
-  confirmed: boolean;
+  accent: "violet" | "cyan";
   /** Only set when a real destination page exists. */
   href?: string;
 }
@@ -36,12 +37,10 @@ export interface SponsorItem {
   logoUrl: string;
   logoWidth: number;
   logoHeight: number;
-  /** Soft light backdrop plate for dark marks that need contrast on obsidian surfaces. */
   plateVariant: "light" | "dark";
   websiteUrl: string;
   altText: string;
   summary: string;
-  note?: string;
 }
 
 export interface TeamMember {
@@ -52,7 +51,6 @@ export interface TeamMember {
   initials: string;
   photoUrl?: string;
   linkedinUrl?: string;
-  githubUrl?: string;
   email?: string;
 }
 
@@ -78,23 +76,13 @@ export const EVENT_CONFIG = {
     name: "Institute Innovation Council",
     shortName: "IIC",
   },
-  /**
-   * Set the official organizing team name once confirmed
-   * (replacing the previous edition's team identity).
-   * When `null`, the site cleanly displays "Announcing Soon".
-   */
+  /** Set once officially confirmed. When `null`, displays `UNCONFIRMED_LABEL`. */
   organizingTeamName: null as string | null,
 
-  /** Confirmed tagline & editorial lead copy */
-  tagline: "BREAK THE DEFAULT.",
+  tagline: "Break the default.",
   heroSummary:
-    "The second edition of GLITCH — an innovation hackathon under the Institute Innovation Council where curious builders challenge assumptions, experiment boldly, and ship what comes next.",
+    "The second edition of an innovation hackathon organized by the Institute Innovation Council (IIC) — a welcoming space to question familiar patterns, test bold ideas, and build something real.",
 
-  /**
-   * Event schedule & logistics — keep `null` until officially confirmed.
-   * When `dates.startIso` is set to a valid ISO-8601 string with timezone
-   * (e.g. "2027-02-14T09:00:00+05:30"), the hero live countdown activates automatically.
-   */
   dates: {
     displayLabel: null as string | null,
     startIso: null as string | null,
@@ -116,13 +104,8 @@ export const EVENT_CONFIG = {
     registrationFeeLabel: null as string | null,
     registrationPlatform: null as string | null,
     registrationUrl: null as string | null,
-    registrationStatusLabel: "Opening Soon",
   },
 
-  /**
-   * Verified official contacts & social links.
-   * Keep `null` / empty until IIC confirms GLITCH 2.0 channels.
-   */
   contact: {
     generalEmail: null as string | null,
     sponsorEmail: null as string | null,
@@ -130,16 +113,11 @@ export const EVENT_CONFIG = {
 
   socials: [] as SocialLink[],
 
-  /**
-   * Prize pool vault.
-   * Flip `revealed` to `true` and supply confirmed `amountLabel` when finalized.
-   */
   prizePool: {
     revealed: false,
     amountLabel: null as string | null,
-    currency: null as string | null,
     summary:
-      "The official prize pool and reward breakdown for GLITCH 2.0 will be unveiled by the Institute Innovation Council. Stay tuned for announcements.",
+      "Official prize details and confirmed awards will be shared here once announced by the Institute Innovation Council (IIC).",
     categories: [] as Array<{
       id: string;
       rank: string;
@@ -148,185 +126,162 @@ export const EVENT_CONFIG = {
     }>,
   },
 
-  /**
-   * Tracks / Domains.
-   * Previous edition tracks (AI, Healthcare, FinTech, Education, Open Innovation)
-   * are held back until confirmed for GLITCH 2.0. Populate `confirmedTracks` once
-   * IIC approves them. Do not add dead `/problems/*` links until pages exist.
-   */
+  /** Add confirmed tracks only. Leave empty to display a single announcement panel. */
   tracksConfirmed: false,
   confirmedTracks: [] as TrackItem[],
-  pendingTrackSlots: 5,
 
-  /**
-   * Confirmed sponsors & partners.
-   * Populate this array once official sponsorships are confirmed for GLITCH 2.0.
-   */
+  /** Add confirmed sponsors only. Leave empty to display a single announcement panel. */
   sponsors: [] as SponsorItem[],
 
-  /**
-   * Organizing team members.
-   * Populate once official roles, photos, and verified links are confirmed under IIC.
-   */
+  /** Add confirmed team members only. Leave empty to display the IIC organizer panel. */
   teamMembers: [] as TeamMember[],
-  teamPlaceholderSlots: 4,
 } as const;
 
 export const TIMELINE_MILESTONES: TimelineMilestone[] = [
   {
     id: "registrations-open",
     number: "01",
-    code: "NODE // 01",
-    title: "Registrations Open",
-    dateLabel: "Announcing Soon",
+    chapter: "Before",
+    title: "Registrations open",
+    dateLabel: UNCONFIRMED_LABEL,
     description:
-      "The official registration window and participation guidelines will be published here once finalized.",
-    status: "tba",
+      "Official registration link, eligibility rules, and participation details will be posted here.",
   },
   {
     id: "registrations-close",
     number: "02",
-    code: "NODE // 02",
-    title: "Registrations Close",
-    dateLabel: "Announcing Soon",
+    chapter: "Before",
+    title: "Registrations close",
+    dateLabel: UNCONFIRMED_LABEL,
     description:
-      "Final deadline for teams to complete their GLITCH 2.0 submission and confirm roster details.",
-    status: "tba",
+      "Final date for submitting participation details once the schedule is confirmed.",
   },
   {
     id: "shortlisting",
     number: "03",
-    code: "NODE // 03",
+    chapter: "Review",
     title: "Shortlisting",
-    dateLabel: "Announcing Soon",
+    dateLabel: UNCONFIRMED_LABEL,
     description:
-      "Evaluation and confirmation updates if shortlisting is conducted for this edition.",
-    status: "tba",
+      "Confirmation updates if shortlisting is used for this edition.",
   },
   {
     id: "event-begins",
     number: "04",
-    code: "NODE // 04",
-    title: "GLITCH 2.0 Begins",
-    dateLabel: "Announcing Soon",
+    chapter: "Build",
+    title: "GLITCH 2.0 begins",
+    dateLabel: UNCONFIRMED_LABEL,
     description:
-      "Kickoff of the second edition under the Institute Innovation Council. Schedule and venue details forthcoming.",
-    status: "tba",
+      "Kickoff of the second edition organized by the Institute Innovation Council (IIC).",
     isPrimary: true,
   },
   {
     id: "project-submission",
     number: "05",
-    code: "NODE // 05",
-    title: "Project Submission",
-    dateLabel: "Announcing Soon",
+    chapter: "Build",
+    title: "Project submission",
+    dateLabel: UNCONFIRMED_LABEL,
     description:
-      "Code freeze and final project handoff. Submission format and exact deadline will be shared with registered teams.",
-    status: "tba",
+      "Final prototype handoff. Submission guidelines will be confirmed ahead of the event.",
   },
   {
     id: "judging",
     number: "06",
-    code: "NODE // 06",
-    title: "Judging",
-    dateLabel: "Announcing Soon",
+    chapter: "Present",
+    title: "Judging & demos",
+    dateLabel: UNCONFIRMED_LABEL,
     description:
-      "Live demos and evaluation based on official judging criteria released ahead of the event.",
-    status: "tba",
+      "Project presentations and evaluation criteria will be shared prior to judging.",
   },
   {
     id: "results",
     number: "07",
-    code: "NODE // 07",
+    chapter: "Outcome",
     title: "Results",
-    dateLabel: "Announcing Soon",
+    dateLabel: UNCONFIRMED_LABEL,
     description:
-      "Closing ceremony and announcement of winning teams for GLITCH 2.0.",
-    status: "tba",
+      "Announcement of outcomes for GLITCH 2.0 once judging concludes.",
   },
 ];
 
+/** Carefully qualified themes — zero unconfirmed perks, facilities, or guarantees. */
 export const EXPERIENCE_PILLARS = [
   {
     number: "01",
-    code: "EXP // 01",
-    title: "Experimentation",
+    title: "Question the default",
     description:
-      "Step outside familiar templates. Test bold hypotheses, break assumptions, and explore unconventional technical directions.",
+      "Start with honest curiosity. Look past the first obvious solution and reframe the problem before writing a single line.",
     tag: "Mindset",
+    accent: "violet" as const,
   },
   {
     number: "02",
-    code: "EXP // 02",
-    title: "Building & Prototyping",
+    title: "Sketch, test, iterate",
     description:
-      "Move swiftly from rough sketch to tangible prototype. Focus on execution, clarity of thought, and solutions people can actually try.",
-    tag: "Execution",
+      "Turn rough ideas into tangible prototypes you can run, test, and refine quickly — learning directly through building.",
+    tag: "Prototyping",
+    accent: "cyan" as const,
   },
   {
     number: "03",
-    code: "EXP // 03",
-    title: "Collaboration",
+    title: "Think beyond templates",
     description:
-      "Pair engineering rigor with sharp design and clear storytelling. Strong ideas come alive when diverse perspectives build side by side.",
-    tag: "Teamwork",
+      "Explore unconventional angles and practical engineering trade-offs rather than repeating familiar hackathon clichés.",
+    tag: "Exploration",
+    accent: "violet" as const,
   },
   {
     number: "04",
-    code: "EXP // 04",
-    title: "Mentorship & Guidance",
+    title: "Share what works",
     description:
-      "Structured feedback loops and checkpoint reviews help teams refine scope, unblock tough problems, and sharpen product thinking.",
-    tag: "Direction",
+      "Focus on clear demos and honest problem solving. Specific schedule, guidance, and community formats are Announcing Soon.",
+    tag: "Demo focus",
+    accent: "cyan" as const,
   },
-  {
-    number: "05",
-    code: "EXP // 05",
-    title: "Networking & Exchange",
-    description:
-      "Connect with builders, problem-solvers, and innovators brought together under the Institute Innovation Council ecosystem.",
-    tag: "Community",
-  },
-  {
-    number: "06",
-    code: "EXP // 06",
-    title: "Real-World Innovation",
-    description:
-      "Prioritize usefulness over buzzwords. Design systems, tools, and workflows that respond to genuine challenges with craft.",
-    tag: "Impact",
-  },
-] as const;
+];
 
 export const ABOUT_PRINCIPLES = [
   {
     number: "01",
-    label: "QUESTION",
+    title: "Question",
     description:
-      "Treat defaults as starting points, not ceilings. Dissect what exists before deciding what deserves to be built.",
+      "Treat defaults as starting points, not fixed rules. Examine why something works the way it does before deciding what to build.",
   },
   {
     number: "02",
-    label: "PROTOTYPE",
+    title: "Explore",
     description:
-      "Turn abstract ambition into working demos through rapid iteration, honest critique, and focused engineering.",
+      "Leave room for curiosity, rough drafts, and unexpected directions as you move from an idea to a clear concept.",
   },
   {
     number: "03",
-    label: "DISRUPT",
+    title: "Build",
     description:
-      "Ship ideas that stand out for their originality, technical depth, and relevance beyond a single weekend.",
+      "Bring ideas down to earth as working prototypes that can be tested, critiqued, and explained clearly.",
   },
 ] as const;
 
-export const NAV_LINKS = [
-  { name: "About", href: "#about", index: "01" },
-  { name: "Experience", href: "#experience", index: "02" },
-  { name: "Tracks", href: "#tracks", index: "03" },
-  { name: "Timeline", href: "#timeline", index: "04" },
-  { name: "Prizes", href: "#prizes", index: "05" },
-  { name: "Sponsors", href: "#sponsors", index: "06" },
-  { name: "Team", href: "#team", index: "07" },
-  { name: "FAQ", href: "#faq", index: "08" },
+/** Compact primary navigation links matching on-page section order. */
+export const PRIMARY_NAV_LINKS = [
+  { name: "About", href: "#about" },
+  { name: "Experience", href: "#experience" },
+  { name: "Tracks", href: "#tracks" },
+  { name: "Timeline", href: "#timeline" },
+  { name: "Prizes", href: "#prizes" },
+  { name: "FAQ", href: "#faq" },
+] as const;
+
+/** Full footer navigation including secondary info sections. */
+export const FOOTER_NAV_LINKS = [
+  { name: "About", href: "#about" },
+  { name: "Experience", href: "#experience" },
+  { name: "Tracks", href: "#tracks" },
+  { name: "Timeline", href: "#timeline" },
+  { name: "Prizes", href: "#prizes" },
+  { name: "Sponsors", href: "#sponsors" },
+  { name: "Team", href: "#team" },
+  { name: "Registration", href: "#registration" },
+  { name: "FAQ", href: "#faq" },
 ] as const;
 
 export const FAQ_ITEMS: FAQEntry[] = [
@@ -334,48 +289,48 @@ export const FAQ_ITEMS: FAQEntry[] = [
     number: "01",
     question: "What is GLITCH 2.0?",
     answer:
-      "GLITCH 2.0 is the second edition of GLITCH — an innovation hackathon organized under the Institute Innovation Council (IIC), designed for builders who want to challenge conventional solutions and ship experimental ideas.",
+      "GLITCH 2.0 is the second edition of an innovation hackathon organized by the Institute Innovation Council (IIC). Its guiding idea is “Break the default.”",
   },
   {
     number: "02",
     question: "Who organizes GLITCH 2.0?",
     answer:
-      "GLITCH 2.0 is organized under the Institute Innovation Council (IIC). Details on the official organizing team name and leads will be announced soon.",
+      "GLITCH 2.0 is organized by the Institute Innovation Council (IIC). The official organizing team details are Announcing Soon.",
   },
   {
     number: "03",
-    question: "When and where will GLITCH 2.0 take place?",
+    question: "When and where will it take place?",
     answer:
-      "Event dates, duration, format, and venue details are announcing soon. Check this page regularly for official updates.",
+      "Dates, venue, format, and duration are Announcing Soon. Verified logistics will appear in the Event Facts panel and Timeline once confirmed.",
   },
   {
     number: "04",
-    question: "How do I register and what is the fee?",
+    question: "How can I register, and is there a fee?",
     answer:
-      "The official registration link, platform, deadline, and registration fee details are announcing soon and will be linked directly from the Register Now buttons once open.",
+      "Registration status, the official link, deadlines, eligibility, and any fee information are Announcing Soon. No registration link is live yet.",
   },
   {
     number: "05",
-    question: "What is the allowed team size?",
+    question: "What is the team size?",
     answer:
-      "Team size rules and eligibility criteria are announcing soon. Official participation guidelines will be published alongside registration.",
+      "Team size rules and participation guidelines are Announcing Soon.",
   },
   {
     number: "06",
     question: "What are the tracks and problem statements?",
     answer:
-      "Official tracks and challenge details for GLITCH 2.0 are being finalized and will be revealed in the Tracks section once confirmed.",
+      "Tracks and domains for the second edition are Announcing Soon and will be published in the Tracks section once confirmed.",
   },
   {
     number: "07",
-    question: "Will there be a prize pool or additional rewards?",
+    question: "What prizes or benefits are confirmed?",
     answer:
-      "The official prize pool and any confirmed awards, recognitions, or partner benefits will be announced once finalized. No unconfirmed perks are promised ahead of the official release.",
+      "Official prizes and any confirmed participant details are Announcing Soon. This page only lists information that has been verified.",
   },
   {
     number: "08",
-    question: "How can organizations sponsor or partner with GLITCH 2.0?",
+    question: "How can I contact the organizers or sponsor the event?",
     answer:
-      "Organizations interested in partnering with GLITCH 2.0 can track updates in the Sponsors section. Official sponsorship contact details will be published here once confirmed by the organizing team.",
+      "Official contact and sponsorship details are Announcing Soon and will be added to the Sponsors section and Footer once confirmed.",
   },
 ];

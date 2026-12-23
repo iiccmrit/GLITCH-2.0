@@ -2,11 +2,12 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Lock, Trophy } from "lucide-react";
-import { EVENT_CONFIG } from "@/config/event";
-import SectionHeader from "@/components/ui/SectionHeader";
+import { Trophy } from "lucide-react";
+import { EVENT_CONFIG, UNCONFIRMED_LABEL } from "@/config/event";
+import ChapterHeading from "@/components/ui/ChapterHeading";
+import { PresentUnveilScene } from "@/components/illustrations/StickFigures";
 
-const easeOutExpo = [0.16, 1, 0.3, 1] as const;
+const ease = [0.22, 1, 0.36, 1] as const;
 
 export default function Rewards() {
   const { prizePool } = EVENT_CONFIG;
@@ -14,118 +15,86 @@ export default function Rewards() {
   return (
     <section
       id="prizes"
-      className="relative bg-void px-3 sm:px-6 py-10 sm:py-14"
+      className="relative bg-paper px-3 sm:px-6 py-10 sm:py-14"
     >
-      <div className="plate-rim relative max-w-7xl mx-auto rounded-[28px] sm:rounded-[40px] border border-line bg-surface overflow-hidden px-6 sm:px-10 lg:px-16 py-16 sm:py-24 lg:py-28">
-        {/* Isometric technical grid background */}
-        <div
-          className="absolute inset-0 bg-glitch-iso opacity-60 pointer-events-none"
-          aria-hidden="true"
-        />
-        <div
-          className="absolute inset-0 bg-[radial-gradient(ellipse_55%_50%_at_50%_55%,rgba(83,109,255,0.12),transparent_70%)] pointer-events-none"
-          aria-hidden="true"
-        />
-
-        <div className="relative z-10">
-          <SectionHeader
-            index="05"
-            eyebrow="Prizes & Rewards"
-            title={
-              <>
-                Recognition worth{" "}
-                <span className="text-signal">building</span> for.
-              </>
-            }
-            description="Official prize pool figures, awards, and confirmed rewards will be published here once finalized by the Institute Innovation Council."
-            align="center"
-            className="mb-12 sm:mb-16"
-          />
-
-          {/* Obsidian Reward Vault Container */}
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, margin: "-60px" }}
-            transition={{ duration: 0.6, ease: easeOutExpo }}
-            className="relative max-w-4xl mx-auto rounded-[26px] border border-line-strong bg-canvas/95 overflow-hidden shadow-[0_28px_80px_-24px_rgba(0,0,0,0.85)]"
-          >
-            {/* Corner registration marks */}
-            <span className="absolute top-3 left-3.5 font-mono text-[10px] text-line-strong select-none" aria-hidden="true">+</span>
-            <span className="absolute top-3 right-3.5 font-mono text-[10px] text-line-strong select-none" aria-hidden="true">+</span>
-            <span className="absolute bottom-3 left-3.5 font-mono text-[10px] text-line-strong select-none" aria-hidden="true">+</span>
-            <span className="absolute bottom-3 right-3.5 font-mono text-[10px] text-line-strong select-none" aria-hidden="true">+</span>
-
-            {/* Vault Telemetry Header */}
-            <div className="flex items-center justify-between px-6 sm:px-8 py-3.5 border-b border-line font-mono text-[10px] uppercase tracking-[0.2em] text-dim">
-              <span>VAULT // REWARDS_ED.02</span>
-              <span className="hidden sm:inline text-muted">
-                {EVENT_CONFIG.name} · {EVENT_CONFIG.organizer.shortName}
-              </span>
-              <span className={prizePool.revealed ? "text-signal" : "text-prism-soft"}>
-                {prizePool.revealed ? "UNLOCKED" : "LOCKED"}
+      <div className="max-w-7xl mx-auto rounded-[28px] sm:rounded-[40px] bg-carbon bg-dark-dots border border-slate-line overflow-hidden px-6 sm:px-10 lg:px-14 py-16 sm:py-22 lg:py-24">
+        {prizePool.revealed && prizePool.amountLabel ? (
+          <div className="text-center max-w-3xl mx-auto">
+            <ChapterHeading
+              tone="dark"
+              align="center"
+              chapter="06"
+              label="Prizes & Rewards"
+              title="Confirmed awards"
+              description={prizePool.summary}
+            />
+            <div className="mt-8 inline-flex items-center gap-3 px-6 py-4 rounded-2xl border border-violet-bright/40 bg-graphite">
+              <Trophy className="w-6 h-6 text-violet-bright" aria-hidden="true" />
+              <span className="font-display font-extrabold text-3xl sm:text-5xl text-on-dark">
+                {prizePool.amountLabel}
               </span>
             </div>
-
-            {/* Centerpiece Display */}
-            <div className="px-6 sm:px-12 py-14 sm:py-20 text-center flex flex-col items-center">
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl border border-line-strong bg-surface flex items-center justify-center mb-6">
-                {prizePool.revealed ? (
-                  <Trophy className="w-6 h-6 text-signal" aria-hidden="true" />
-                ) : (
-                  <Lock className="w-6 h-6 text-prism-soft" aria-hidden="true" />
-                )}
-              </div>
-
-              <span className="font-mono text-[11px] uppercase tracking-[0.26em] text-muted mb-3">
-                Official Prize Pool
-              </span>
-
-              {prizePool.revealed && prizePool.amountLabel ? (
-                <div className="font-display font-bold text-5xl sm:text-7xl tracking-[-0.04em] text-ink">
-                  {prizePool.amountLabel}
-                </div>
-              ) : (
-                <div className="vault-mask-shimmer font-display font-bold text-3xl sm:text-5xl md:text-6xl tracking-[-0.02em] uppercase select-none">
-                  Announcing Soon
-                </div>
-              )}
-
-              <div className="mt-5 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-line-strong bg-surface font-mono text-[10.5px] uppercase tracking-[0.2em] text-ink">
-                <span className="w-1.5 h-1.5 rounded-full bg-signal" aria-hidden="true" />
-                <span>
-                  {prizePool.revealed ? "Confirmed Pool" : "Details Pending Reveal"}
-                </span>
-              </div>
-
-              <p className="mt-6 text-muted text-sm sm:text-base leading-relaxed max-w-lg font-sans">
-                {prizePool.summary}
-              </p>
-            </div>
-
-            {/* Confirmed Prize Tiers Grid (rendered only when officially populated) */}
-            {prizePool.revealed && prizePool.categories.length > 0 && (
-              <div className="border-t border-line grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-line">
+            {prizePool.categories.length > 0 && (
+              <div className="mt-10 grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {prizePool.categories.map((cat) => (
-                  <div key={cat.id} className="p-6 sm:p-8 text-center">
-                    <div className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim mb-1.5">
+                  <div
+                    key={cat.id}
+                    className="rounded-2xl border border-slate-line bg-graphite p-6"
+                  >
+                    <div className="font-mono text-[11px] uppercase tracking-[0.14em] text-on-dark-muted">
                       {cat.rank}
                     </div>
-                    <div className="font-display font-bold text-2xl sm:text-3xl text-ink mb-1">
+                    <div className="mt-2 font-display font-bold text-2xl text-on-dark">
                       {cat.amountLabel}
                     </div>
-                    <div className="font-sans text-xs text-muted">{cat.title}</div>
+                    <div className="mt-1 text-sm text-on-dark-muted">
+                      {cat.title}
+                    </div>
                   </div>
                 ))}
               </div>
             )}
+          </div>
+        ) : (
+          /* Single polished dark status panel with mystery-pedestal illustration */
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <motion.div
+              className="lg:col-span-7"
+              initial={{ opacity: 0, y: 10 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.32, ease }}
+            >
+              <ChapterHeading
+                tone="dark"
+                chapter="06"
+                label="Prizes & Rewards"
+                title={
+                  <>
+                    Awards are{" "}
+                    <span className="text-violet-bright">{UNCONFIRMED_LABEL}</span>.
+                  </>
+                }
+                description={prizePool.summary}
+              />
 
-            <div className="flex flex-wrap items-center justify-between gap-2 px-6 sm:px-8 py-3.5 border-t border-line bg-surface/60 font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
-              <span>Status: Configurable</span>
-              <span>Zero unconfirmed amounts published</span>
+              <div className="mt-7 inline-flex items-center gap-2.5 px-4 py-2 rounded-full border border-slate-line bg-graphite font-mono text-[11px] uppercase tracking-[0.14em] text-on-dark">
+                <span className="w-2 h-2 rounded-full bg-cyan-bright" aria-hidden="true" />
+                <span>Status · {UNCONFIRMED_LABEL}</span>
+              </div>
+            </motion.div>
+
+            <div className="lg:col-span-5 flex justify-center">
+              <div className="w-full max-w-[360px] rounded-[24px] border border-slate-line bg-graphite p-5 sketch-card-dark">
+                <div className="flex items-center justify-between mb-2 font-mono text-[10.5px] uppercase tracking-[0.16em] text-on-dark-muted">
+                  <span>Ch. 04</span>
+                  <span className="text-violet-bright">Reveal</span>
+                </div>
+                <PresentUnveilScene tone="dark" />
+              </div>
             </div>
-          </motion.div>
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );

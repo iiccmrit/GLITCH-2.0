@@ -1,103 +1,54 @@
-"use client";
-
 import React from "react";
 import { ArrowUpRight, Mail } from "lucide-react";
-import { EVENT_CONFIG, NAV_LINKS } from "@/config/event";
+import {
+  EVENT_CONFIG,
+  FOOTER_NAV_LINKS,
+  UNCONFIRMED_LABEL,
+} from "@/config/event";
 import BrandMark from "@/components/ui/BrandMark";
-import GlitchText from "@/components/ui/GlitchText";
 
 export default function Footer() {
-  const { organizer, participation, contact, socials, dates, venue } = EVENT_CONFIG;
-  const registerHref = participation.registrationUrl || "#register";
-  const isExternalRegister = Boolean(participation.registrationUrl);
-  const sponsorMailHref = contact.sponsorEmail
-    ? `mailto:${contact.sponsorEmail}?subject=${encodeURIComponent(
-        `Sponsorship Inquiry — ${EVENT_CONFIG.name}`
-      )}`
-    : "#sponsors";
-
-  const hasConnectLinks = Boolean(contact.generalEmail) || socials.length > 0;
+  const { organizer, contact, socials } = EVENT_CONFIG;
+  const hasConnect = Boolean(contact.generalEmail) || socials.length > 0;
 
   return (
-    <footer className="relative bg-void px-3 sm:px-6 pt-12 pb-6">
-      <div className="plate-rim relative max-w-7xl mx-auto rounded-[28px] sm:rounded-[40px] border border-line-strong bg-surface overflow-hidden px-6 sm:px-10 lg:px-16 pt-16 sm:pt-20 pb-10">
-        <div
-          className="absolute inset-0 bg-glitch-grid opacity-35 pointer-events-none"
-          aria-hidden="true"
-        />
-
-        {/* Top Closing Statement */}
-        <div className="relative z-10 pb-14 border-b border-line flex flex-col lg:flex-row lg:items-end justify-between gap-8">
-          <div>
-            <div className="font-mono text-[10.5px] uppercase tracking-[0.22em] text-signal mb-4">
-              {EVENT_CONFIG.edition} · {organizer.shortName}
-            </div>
-            <h2 className="font-display font-bold text-4xl sm:text-5xl lg:text-6xl tracking-[-0.04em] text-ink uppercase leading-[0.94]">
-              See you at{" "}
-              <GlitchText className="text-ink">GLITCH 2.0</GlitchText>.
-            </h2>
-            <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
-              Dates: {dates.displayLabel || "Announcing Soon"} &nbsp;·&nbsp; Venue:{" "}
-              {venue.name || "Announcing Soon"}
-            </p>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 shrink-0">
-            <a
-              href={registerHref}
-              target={isExternalRegister ? "_blank" : undefined}
-              rel={isExternalRegister ? "noopener noreferrer" : undefined}
-              className="group inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl bg-signal hover:bg-signal-hover text-void font-mono text-[11px] font-semibold uppercase tracking-[0.16em] transition-colors whitespace-nowrap"
-            >
-              <span>Register Now</span>
-              <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-            </a>
-            <a
-              href={sponsorMailHref}
-              className="inline-flex items-center justify-center gap-2 px-6 py-3.5 rounded-xl border border-line-strong bg-canvas hover:border-prism/60 text-ink font-mono text-[11px] font-medium uppercase tracking-[0.16em] transition-colors whitespace-nowrap"
-            >
-              <span>Become a Sponsor</span>
-            </a>
-          </div>
-        </div>
-
-        {/* Identity, Links & Verified Connect */}
-        <div className="relative z-10 py-14 grid grid-cols-1 md:grid-cols-12 gap-10 border-b border-line">
-          {/* Organizer Identity */}
+    <footer className="bg-carbon text-on-dark border-t border-slate-line">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 lg:px-12 pt-16 pb-10">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-slate-line">
+          {/* Identity */}
           <div className="md:col-span-5">
-            <div className="flex items-center gap-3 mb-4">
-              <BrandMark size="md" />
-              <div className="flex flex-col">
-                <span className="font-display font-bold text-lg text-ink tracking-[-0.02em] leading-none">
-                  GLITCH <span className="text-signal">2.0</span>
-                </span>
-                <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-dim mt-1">
-                  {EVENT_CONFIG.edition}
-                </span>
+            <div className="inline-flex items-center gap-3 mb-4">
+              <BrandMark size="md" tone="dark" />
+              <div>
+                <div className="font-display font-bold text-xl text-on-dark leading-none">
+                  GLITCH <span className="text-violet-bright">2.0</span>
+                </div>
+                <div className="font-mono text-[10.5px] uppercase tracking-[0.14em] text-on-dark-muted mt-1">
+                  {EVENT_CONFIG.edition} · {organizer.shortName}
+                </div>
               </div>
             </div>
 
-            <p className="text-muted text-sm leading-relaxed max-w-sm">
-              Organized under the{" "}
-              <span className="text-ink font-medium">
-                {organizer.name} ({organizer.shortName})
-              </span>
-              . An experimental hackathon identity created for bold problem-solving
-              and original engineering.
+            <p className="font-display font-semibold text-2xl text-on-dark mt-3">
+              {EVENT_CONFIG.tagline}
+            </p>
+            <p className="mt-3 text-on-dark-muted text-sm leading-relaxed max-w-sm">
+              Organized by the {organizer.name} ({organizer.shortName}). Only
+              confirmed event details are published on this site.
             </p>
           </div>
 
-          {/* Navigation Links */}
+          {/* Navigation */}
           <div className="md:col-span-4">
-            <div className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.22em] text-dim mb-4">
-              Navigate
+            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-on-dark-muted mb-4">
+              Sections
             </div>
             <ul className="grid grid-cols-2 gap-x-4 gap-y-2.5">
-              {NAV_LINKS.map((link) => (
+              {FOOTER_NAV_LINKS.map((link) => (
                 <li key={link.name}>
                   <a
                     href={link.href}
-                    className="text-sm text-muted hover:text-ink transition-colors font-sans"
+                    className="text-sm text-on-dark/85 hover:text-cyan-bright transition-colors"
                   >
                     {link.name}
                   </a>
@@ -106,65 +57,52 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Verified Connect Channels */}
+          {/* Contact & Socials */}
           <div className="md:col-span-3">
-            <div className="font-mono text-[10.5px] font-semibold uppercase tracking-[0.22em] text-dim mb-4">
-              Connect
+            <div className="font-mono text-[11px] uppercase tracking-[0.16em] text-on-dark-muted mb-4">
+              Contact &amp; Links
             </div>
-            {hasConnectLinks ? (
+            {hasConnect ? (
               <ul className="flex flex-col gap-2.5">
                 {contact.generalEmail && (
                   <li>
                     <a
                       href={`mailto:${contact.generalEmail}`}
-                      className="inline-flex items-center gap-2 text-sm text-muted hover:text-signal transition-colors"
+                      className="inline-flex items-center gap-2 text-sm text-on-dark/85 hover:text-violet-bright transition-colors"
                     >
                       <Mail className="w-4 h-4" aria-hidden="true" />
                       <span>{contact.generalEmail}</span>
                     </a>
                   </li>
                 )}
-                {socials.map((social) => (
-                  <li key={social.id}>
+                {socials.map((s) => (
+                  <li key={s.id}>
                     <a
-                      href={social.href}
+                      href={s.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-sm text-muted hover:text-ink transition-colors"
+                      className="inline-flex items-center gap-1.5 text-sm text-on-dark/85 hover:text-cyan-bright transition-colors"
                     >
-                      <span>{social.label}</span>
-                      <ArrowUpRight className="w-3.5 h-3.5 text-dim" aria-hidden="true" />
+                      <span>{s.label}</span>
+                      <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
                     </a>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="text-sm text-muted leading-relaxed">
-                Official contact email and social channels announcing soon.
+              <p className="text-sm text-on-dark-muted leading-relaxed">
+                Official contact and social links are {UNCONFIRMED_LABEL}.
               </p>
             )}
           </div>
         </div>
 
-        {/* Colossal Typographic Brand Signature */}
-        <div className="relative z-10 py-10 sm:py-12 text-center select-none overflow-hidden">
-          <div
-            className="font-display font-bold text-[clamp(3.2rem,14vw,10.5rem)] tracking-[-0.05em] leading-none uppercase text-elevated"
-            aria-hidden="true"
-            style={{
-              textShadow: "-2px 0 rgba(83,109,255,0.18), 2px 0 rgba(139,92,246,0.18)",
-            }}
-          >
-            GLITCH 2.0
-          </div>
-        </div>
-
-        {/* Bottom Copyright Rail */}
-        <div className="relative z-10 pt-6 border-t border-line flex flex-col sm:flex-row items-center justify-between gap-3 text-center sm:text-left font-mono text-[10.5px] uppercase tracking-[0.16em] text-dim">
+        {/* Bottom Copyright Bar */}
+        <div className="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 font-mono text-[11px] text-on-dark-muted">
           <span>
             © 2026 {EVENT_CONFIG.name} · {organizer.name} ({organizer.shortName})
           </span>
-          <span>Second Edition · All Rights Reserved</span>
+          <span>{EVENT_CONFIG.edition}</span>
         </div>
       </div>
     </footer>

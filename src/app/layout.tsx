@@ -1,26 +1,30 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Grotesk, Inter, JetBrains_Mono } from "next/font/google";
+import {
+  Bricolage_Grotesque,
+  Manrope,
+  IBM_Plex_Mono,
+} from "next/font/google";
 import MotionProvider from "@/components/MotionProvider";
 import { SITE_CONFIG, absoluteUrl } from "@/config/site";
 import { EVENT_CONFIG } from "@/config/event";
 import "./globals.css";
 
-const spaceGrotesk = Space_Grotesk({
-  variable: "--font-space-grotesk",
+const bricolageGrotesque = Bricolage_Grotesque({
+  variable: "--font-bricolage-grotesque",
+  subsets: ["latin"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+});
+
+const manrope = Manrope({
+  variable: "--font-manrope",
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
-const inter = Inter({
-  variable: "--font-inter",
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  display: "swap",
-});
-
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
+const ibmPlexMono = IBM_Plex_Mono({
+  variable: "--font-ibm-plex-mono",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
   display: "swap",
@@ -28,7 +32,7 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const viewport: Viewport = {
   themeColor: SITE_CONFIG.themeColor,
-  colorScheme: "dark",
+  colorScheme: "light",
 };
 
 export const metadata: Metadata = {
@@ -84,7 +88,6 @@ function buildStructuredData() {
     alternateName: EVENT_CONFIG.organizer.shortName,
     url: absoluteUrl("/"),
   };
-
   if (EVENT_CONFIG.contact.generalEmail) {
     organizationNode.email = EVENT_CONFIG.contact.generalEmail;
   }
@@ -97,8 +100,6 @@ function buildStructuredData() {
     organizer: { "@id": organizationId },
     url: EVENT_CONFIG.participation.registrationUrl || absoluteUrl("/"),
   };
-
-  // Emit dates, location, and attendance mode ONLY when officially confirmed.
   if (EVENT_CONFIG.dates.startIso) {
     eventNode.startDate = EVENT_CONFIG.dates.startIso;
     eventNode.eventStatus = "https://schema.org/EventScheduled";
@@ -160,9 +161,9 @@ export default function RootLayout({
   return (
     <html
       lang={SITE_CONFIG.language}
-      className={`${spaceGrotesk.variable} ${inter.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${bricolageGrotesque.variable} ${manrope.variable} ${ibmPlexMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-canvas text-ink selection:bg-signal selection:text-void">
+      <body className="min-h-full flex flex-col font-sans bg-paper text-ink selection:bg-violet-accent selection:text-on-dark">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

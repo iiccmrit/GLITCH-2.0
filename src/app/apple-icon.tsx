@@ -13,11 +13,10 @@ export default function AppleIcon() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#0B0D12",
+          background: "#F7F6F2",
           borderRadius: 36,
-          border: "4px solid #2F3A55",
+          border: "8px solid #16171A",
           display: "flex",
-          flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
           fontFamily: "sans-serif",
@@ -25,12 +24,11 @@ export default function AppleIcon() {
       >
         <div
           style={{
-            fontSize: 96,
+            fontSize: 94,
             fontWeight: 800,
-            lineHeight: 0.9,
-            color: "#F5F6FA",
+            color: "#16171A",
             letterSpacing: -4,
-            textShadow: "-4px 0 #536DFF, 4px 0 #8B5CF6",
+            textShadow: "-4px 2px 0 rgba(109,40,217,0.35), 4px -2px 0 rgba(14,116,144,0.3)",
             display: "flex",
           }}
         >

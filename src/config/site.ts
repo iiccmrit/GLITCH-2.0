@@ -1,14 +1,13 @@
 /**
  * Centralized site & domain configuration for GLITCH 2.0.
  *
- * Update `NEXT_PUBLIC_SITE_URL` in your Vercel environment variables (or change
- * the fallback below) when a new official domain is assigned. Canonical URLs,
- * metadataBase, Open Graph tags, sitemap.xml, robots.txt, and Schema.org
- * JSON-LD all derive from this single source of truth.
+ * Update `NEXT_PUBLIC_SITE_URL` in Vercel (or the fallback below) if the
+ * canonical domain changes. Canonical URLs, metadataBase, Open Graph tags,
+ * sitemap.xml, robots.txt, and Schema.org JSON-LD all derive from this file.
  */
 
 const RAW_SITE_URL =
-  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://catalyst26.vercel.app";
+  process.env.NEXT_PUBLIC_SITE_URL?.trim() || "https://glitch-2-o.vercel.app";
 
 export const SITE_URL = RAW_SITE_URL.replace(/\/+$/, "");
 
@@ -17,26 +16,25 @@ export const SITE_CONFIG = {
   name: "GLITCH 2.0",
   shortName: "GLITCH 2.0",
   editionLabel: "Second Edition",
-  tagline: "BREAK THE DEFAULT.",
+  tagline: "Break the default.",
   title: "GLITCH 2.0 — Second Edition Hackathon | Institute Innovation Council",
   description:
-    "GLITCH 2.0 is the second edition of GLITCH, an experimental innovation hackathon organized under the Institute Innovation Council (IIC). Dates, venue, tracks, and registration details announcing soon.",
+    "GLITCH 2.0 is the second edition of an innovation hackathon organized by the Institute Innovation Council (IIC). Break the default. Event dates, venue, tracks, and registration details are Announcing Soon.",
   shortDescription:
-    "Second edition innovation hackathon under the Institute Innovation Council (IIC). Break the default and turn unconventional ideas into real solutions.",
+    "Second edition innovation hackathon by the Institute Innovation Council (IIC). Break the default.",
   locale: "en_IN",
   language: "en",
-  themeColor: "#0B0D12",
-  backgroundColor: "#06070A",
+  themeColor: "#F7F6F2",
+  backgroundColor: "#F7F6F2",
   organizerName: "Institute Innovation Council",
   organizerShortName: "IIC",
   keywords: [
     "GLITCH 2.0",
     "GLITCH 2.0 hackathon",
-    "GLITCH hackathon second edition",
-    "Institute Innovation Council hackathon",
+    "GLITCH second edition",
+    "Institute Innovation Council",
     "IIC hackathon",
     "innovation hackathon",
-    "student hackathon",
   ],
 } as const;
 

@@ -1,26 +1,22 @@
 # GLITCH 2.0
 
-Official website for **GLITCH 2.0** (Second Edition), an innovation hackathon organized under the **Institute Innovation Council (IIC)**.
+Official website for **GLITCH 2.0** (Second Edition), an innovation hackathon organized by the **Institute Innovation Council (IIC)**.
 
-## Stack
+Live URL: https://glitch-2-o.vercel.app/
 
-- Next.js 16 (App Router)
-- React 19
-- TypeScript
-- Tailwind CSS 4
-- Framer Motion
-- Lucide React
+## Stack & Open-Source Assets
 
-## Development
+- **Framework:** Next.js 16 (App Router, MIT)
+- **UI:** React 19 (MIT), TypeScript (Apache-2.0), Tailwind CSS 4 (MIT)
+- **Motion & Icons:** Framer Motion (MIT), Lucide React (ISC)
+- **Typography (Google Fonts, SIL OFL 1.1):** Bricolage Grotesque (display), Manrope (body/UI), IBM Plex Mono (small metadata/labels)
+- **Illustrations:** Original inline SVG stick-figure scenes in `src/components/illustrations/StickFigures.tsx`
+
+## Development & Checks
 
 ```bash
 npm install
 npm run dev
-```
-
-## Production Build & Checks
-
-```bash
 npm run lint
 npm run build
 npm start
@@ -28,7 +24,5 @@ npm start
 
 ## Centralized Configuration
 
-- **Domain & SEO Metadata:** `src/config/site.ts` — set `NEXT_PUBLIC_SITE_URL` in Vercel (or update the fallback URL) to update canonical URLs, Open Graph tags, `sitemap.xml`, `robots.txt`, and Schema.org JSON-LD together.
-- **Event Details & Content:** `src/config/event.ts` — configure dates (activates the hero countdown automatically when `dates.startIso` is set), venue, registration URL, organizing team name, team members, tracks, prize pool, sponsors, contact emails, social links, timeline milestones, and FAQs.
-
-Unconfirmed event details remain `null` or empty and render clean **Announcing Soon** states until officially confirmed.
+- **`src/config/site.ts`:** Canonical domain (`NEXT_PUBLIC_SITE_URL` override, fallback `https://glitch-2-o.vercel.app`), page metadata, Open Graph, `sitemap.xml`, `robots.txt`, and Schema.org JSON-LD.
+- **`src/config/event.ts`:** All event facts, tracks, timeline milestones, prize pool, sponsors, team members, registration link, contact emails, socials, and FAQs. Unconfirmed fields consistently render `Announcing Soon`.
