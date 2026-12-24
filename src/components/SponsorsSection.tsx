@@ -10,33 +10,33 @@ import SectionHeading from "@/components/ui/SectionHeading";
 function TierDivider({ label }: { label: string }) {
   return (
     <div className="flex items-center gap-4 my-10">
-      <span className="h-[1.5px] flex-1 bg-orange/45" aria-hidden="true" />
-      <span className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.26em] text-orange text-center whitespace-nowrap">
+      <span className="h-[2px] flex-1 bg-deep-purple/30" aria-hidden="true" />
+      <span className="font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.26em] text-deep-purple text-center whitespace-nowrap">
         {label}
       </span>
-      <span className="h-[1.5px] flex-1 bg-orange/45" aria-hidden="true" />
+      <span className="h-[2px] flex-1 bg-deep-purple/30" aria-hidden="true" />
     </div>
   );
 }
 
 /**
- * Matches dsudevhack3.tech's matte dark charcoal Sponsors sheet
- * with thick orange border curves and wide-tracked orange tier headers.
+ * Light Soft White Sponsors sheet framed in Ink Black + Deep Purple offset shadow:
+ * Preserves the exact layout & verified Edition 1.0 sponsors without inventing new tiers or partners.
  */
 export default function SponsorsSection() {
   return (
     <section
       id="sponsors"
-      className="relative bg-cream py-6 sm:py-10 px-2 sm:px-4"
+      className="relative bg-lime-ivory py-10 sm:py-14 px-3 sm:px-5"
     >
-      <div className="bg-charcoal rounded-[36px] sm:rounded-[48px] border-[7px] sm:border-[10px] border-orange overflow-hidden py-16 sm:py-24 px-5 sm:px-10 lg:px-14">
+      <div className="max-w-7xl mx-auto bg-soft-white rounded-[36px] sm:rounded-[48px] border-[4px] sm:border-[6px] border-ink brutal-shadow-purple-lg overflow-hidden py-16 sm:py-24 px-5 sm:px-10 lg:px-14">
         <div className="max-w-5xl mx-auto text-center">
           <SectionHeading
             title="SPONSORS"
-            barColor="orange"
-            textColor="cream"
-            subtitle="Partner with CMRIT's flagship 24-hour student hackathon for January 2027."
-            subtitleClassName="text-cream/70"
+            barColor="purple"
+            textColor="ink"
+            subtitle="Partner with CMRIT's flagship 24-hour student hackathon for February 2027."
+            subtitleClassName="text-ink/75"
           />
 
           <TierDivider label="EDITION 2.0 PARTNERS" />
@@ -44,21 +44,23 @@ export default function SponsorsSection() {
             initial={{ opacity: 0, y: 18 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.3 }}
-            className="rounded-3xl border-2 border-dashed border-orange/60 bg-charcoal-soft/70 px-6 py-10 max-w-2xl mx-auto"
+            className="rounded-3xl border-[3px] border-dashed border-deep-purple/70 bg-lime-ivory px-6 py-10 max-w-2xl mx-auto"
           >
-            <Handshake className="w-10 h-10 text-yellow-bright mx-auto mb-3" />
-            <div className="font-display text-2xl sm:text-3xl text-white">
+            <span className="w-16 h-16 rounded-2xl bg-citrus-green border-[3px] border-ink brutal-shadow-sm inline-flex items-center justify-center mb-4">
+              <Handshake className="w-8 h-8 text-ink" />
+            </span>
+            <div className="font-display text-2xl sm:text-3xl text-ink">
               Sponsorship Slots Open
             </div>
-            <p className="mt-2 text-sm text-cream/75 max-w-md mx-auto leading-relaxed">
-              Title, Platinum, Gold, and Community partner slots for GLITCH 2.0
-              are open. Reach out to IIC CMRIT via Instagram for our brochure.
+            <p className="mt-2 text-sm text-ink/80 max-w-md mx-auto leading-relaxed font-medium">
+              Partner opportunities for GLITCH 2.0 are open. Reach out to IIC
+              CMRIT via Instagram for our official brochure.
             </p>
             <a
               href={EVENT_CONFIG.organizer.instagramUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-5 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-cream text-ink font-mono text-xs font-bold uppercase tracking-[0.15em] hover:bg-orange hover:text-white transition-colors"
+              className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-deep-purple text-soft-white border-2 border-ink brutal-shadow-sm font-mono text-xs font-bold uppercase tracking-[0.15em] hover:bg-citrus-green hover:text-ink transition-colors"
             >
               <InstagramIcon className="w-4 h-4" />
               <span>DM {EVENT_CONFIG.organizer.handle}</span>
@@ -74,12 +76,12 @@ export default function SponsorsSection() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, amount: 0.3 }}
                 transition={{ delay: idx * 0.08 }}
-                className="text-center"
+                className="w-full rounded-2xl border-[3px] border-ink bg-lime-ivory px-6 py-5 text-center brutal-shadow-sm"
               >
-                <div className="font-display text-3xl sm:text-4xl text-white/95 tracking-wide">
+                <div className="font-display text-2xl sm:text-3xl text-ink tracking-wide">
                   {name}
                 </div>
-                <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.2em] text-yellow-bright/80">
+                <div className="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-citrus-green border border-ink font-mono text-[10px] font-bold uppercase tracking-[0.16em] text-ink">
                   Edition 1.0 Backer
                 </div>
               </motion.div>
@@ -88,10 +90,10 @@ export default function SponsorsSection() {
 
           <TierDivider label="ORGANIZED BY" />
           <div className="py-2 flex flex-col items-center">
-            <div className="font-display text-2xl sm:text-3xl text-cream">
+            <div className="font-display text-2xl sm:text-3xl text-ink">
               {EVENT_CONFIG.organizer.name} ({EVENT_CONFIG.organizer.shortName})
             </div>
-            <div className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-cream/65">
+            <div className="mt-1 font-mono text-xs uppercase tracking-[0.16em] text-deep-purple font-bold">
               {EVENT_CONFIG.organizer.institution} · Hyderabad
             </div>
           </div>

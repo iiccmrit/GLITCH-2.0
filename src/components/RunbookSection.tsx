@@ -5,15 +5,17 @@ import { motion } from "framer-motion";
 import { Clock, Coffee, Rocket, Trophy } from "lucide-react";
 import { RUNBOOK_STEPS } from "@/config/event";
 import SectionHeading from "@/components/ui/SectionHeading";
+import Starfield from "@/components/ui/Starfield";
 
 const PLAYBOOK_SLIDES = [
   {
     id: "prep",
     tag: "PHASE 01",
     title: "Form Squad & Ideate",
-    desc: "Pick one of the proposed tracks, outline your prototype, and prepare for January 2027 shortlisting.",
-    bg: "bg-[#144272]",
-    accent: "text-yellow-bright",
+    desc: "Pick one of the proposed tracks, outline your prototype, and prepare for February 2027 shortlisting.",
+    bg: "bg-deep-purple",
+    accent: "text-citrus-green",
+    isDark: true,
     Icon: Rocket,
   },
   {
@@ -21,8 +23,9 @@ const PLAYBOOK_SLIDES = [
     tag: "PHASE 02",
     title: "Check-In & Kickoff",
     desc: "Arrive at CMRIT Campus, get your team desk set up, and lock your sprint backlog as the 24-hour clock starts.",
-    bg: "bg-orange",
+    bg: "bg-citrus-green",
     accent: "text-ink",
+    isDark: false,
     Icon: Clock,
   },
   {
@@ -31,7 +34,8 @@ const PLAYBOOK_SLIDES = [
     title: "Hack Till Dawn",
     desc: "Midnight mentoring, debugging breakthroughs, coffee runs, and shipping your core working features overnight.",
     bg: "bg-ink",
-    accent: "text-yellow-bright",
+    accent: "text-citrus-green",
+    isDark: true,
     Icon: Coffee,
   },
   {
@@ -39,17 +43,15 @@ const PLAYBOOK_SLIDES = [
     tag: "PHASE 04",
     title: "Morning Demos & Awards",
     desc: "Freeze code, pitch live to the jury, and celebrate the builders who broke the default.",
-    bg: "bg-pink",
+    bg: "bg-tangerine",
     accent: "text-ink",
+    isDark: false,
     Icon: Trophy,
   },
 ];
 
 /**
- * Matches dsudevhack3.tech's Runbook section:
- * - Left: rounded orange-bordered showcase card with hard black offset shadow
- * - Right: rounded REGISTRATION PROCESS container with vertical numbered rail (01 → 08)
- *   where the active step dynamically tracks vertical scroll (IntersectionObserver scroll-spy).
+ * Citrus Club Runbook section preserving sticky playbook card + scroll-spy vertical rail.
  */
 export default function RunbookSection() {
   const [activeStep, setActiveStep] = useState(0);
@@ -86,32 +88,34 @@ export default function RunbookSection() {
   return (
     <section
       id="runbook"
-      className="relative bg-cream py-20 sm:py-28 px-5 sm:px-8 lg:px-12"
+      className="relative bg-lime-ivory py-20 sm:py-28 px-5 sm:px-8 lg:px-12 overflow-x-clip"
     >
-      <div className="max-w-6xl mx-auto">
+      <Starfield density="light" className="z-0" />
+
+      <div className="relative z-10 max-w-6xl mx-auto">
         <SectionHeading
           title="RUNBOOK"
-          barColor="orange"
-          textColor="black"
+          barColor="purple"
+          textColor="ink"
           subtitle="How the 24-hour Hack Till Dawn sprint flows from registration to morning demos."
-          subtitleClassName="text-ink/75"
+          subtitleClassName="text-ink/80"
         />
 
         <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-          {/* LEFT: Sticky Orange-Bordered Interactive Playbook Card */}
+          {/* LEFT: Sticky Interactive Playbook Card */}
           <div className="lg:col-span-5 lg:sticky lg:top-24">
-            <div className="rounded-[26px] border-[4px] border-orange bg-ink overflow-hidden brutal-shadow">
+            <div className="rounded-[26px] border-[4px] border-ink bg-ink overflow-hidden brutal-shadow-purple">
               <div
                 className={`${currentSlide.bg} p-7 sm:p-8 min-h-[300px] flex flex-col justify-between transition-colors duration-300`}
               >
                 <div className="flex items-center justify-between">
-                  <span
-                    className={`font-mono text-[11px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-white/90 text-ink border-2 border-ink`}
-                  >
+                  <span className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] px-3 py-1 rounded-full bg-soft-white text-ink border-2 border-ink">
                     {currentSlide.tag}
                   </span>
                   <span
-                    className="text-xs font-bold text-white/90 tracking-[0.14em]"
+                    className={`text-xs font-bold tracking-[0.14em] ${
+                      currentSlide.isDark ? "text-lime-ivory" : "text-ink"
+                    }`}
                     style={{ fontFamily: "var(--font-pixel), monospace" }}
                   >
                     24 HRS
@@ -125,18 +129,14 @@ export default function RunbookSection() {
                   />
                   <h3
                     className={`font-display text-3xl leading-tight ${
-                      currentSlide.bg === "bg-ink" || currentSlide.bg === "bg-[#144272]"
-                        ? "text-white"
-                        : "text-ink"
+                      currentSlide.isDark ? "text-soft-white" : "text-ink"
                     }`}
                   >
                     {currentSlide.title}
                   </h3>
                   <p
                     className={`mt-2.5 text-sm leading-relaxed font-medium ${
-                      currentSlide.bg === "bg-ink" || currentSlide.bg === "bg-[#144272]"
-                        ? "text-white/85"
-                        : "text-ink/85"
+                      currentSlide.isDark ? "text-lime-ivory/90" : "text-ink/90"
                     }`}
                   >
                     {currentSlide.desc}
@@ -151,8 +151,8 @@ export default function RunbookSection() {
                       onClick={() => setSlideIdx(i)}
                       className={`h-2.5 rounded-full border border-ink transition-all cursor-pointer ${
                         i === slideIdx
-                          ? "w-8 bg-yellow-bright"
-                          : "w-2.5 bg-white/60 hover:bg-white"
+                          ? "w-8 bg-citrus-green"
+                          : "w-2.5 bg-soft-white/75 hover:bg-soft-white"
                       }`}
                       aria-label={`View playbook phase ${i + 1}: ${s.title}`}
                     />
@@ -160,7 +160,7 @@ export default function RunbookSection() {
                 </div>
               </div>
 
-              <div className="bg-ink px-6 py-4 flex items-center justify-between text-cream border-t-2 border-orange">
+              <div className="bg-ink px-6 py-4 flex items-center justify-between text-lime-ivory border-t-2 border-ink">
                 <span className="font-mono text-[11px] font-bold uppercase tracking-[0.16em]">
                   GLITCH 2.0 Playbook
                 </span>
@@ -169,7 +169,7 @@ export default function RunbookSection() {
                   onClick={() =>
                     setSlideIdx((prev) => (prev + 1) % PLAYBOOK_SLIDES.length)
                   }
-                  className="px-3 py-1 rounded-full bg-orange text-ink font-mono text-[10px] font-bold uppercase tracking-[0.14em] hover:bg-yellow-bright transition-colors cursor-pointer"
+                  className="px-3.5 py-1.5 rounded-full bg-citrus-green text-ink border border-ink font-mono text-[10px] font-bold uppercase tracking-[0.14em] hover:bg-tangerine transition-colors cursor-pointer"
                 >
                   Next Phase →
                 </button>
@@ -177,11 +177,11 @@ export default function RunbookSection() {
             </div>
           </div>
 
-          {/* RIGHT: Rounded REGISTRATION PROCESS Vertical Stepper Rail with Scroll-Spy */}
+          {/* RIGHT: Rounded REGISTRATION PROCESS Vertical Stepper Rail */}
           <div className="lg:col-span-7">
-            <div className="rounded-[26px] border-[3px] border-ink bg-cream-light brutal-shadow overflow-hidden">
-              <div className="bg-white border-b-[3px] border-ink px-6 py-4">
-                <h3 className="font-display text-2xl sm:text-3xl uppercase text-orange tracking-wide">
+            <div className="rounded-[26px] border-[3px] border-ink bg-soft-white brutal-shadow overflow-hidden">
+              <div className="bg-lime-ivory border-b-[3px] border-ink px-6 py-4">
+                <h3 className="font-display text-2xl sm:text-3xl uppercase text-deep-purple tracking-wide">
                   REGISTRATION PROCESS
                 </h3>
               </div>
@@ -189,7 +189,7 @@ export default function RunbookSection() {
               <div className="relative p-5 sm:p-7 space-y-4">
                 {/* Vertical Connecting Rail */}
                 <div
-                  className="hidden sm:block absolute left-[43px] top-10 bottom-10 w-[3px] bg-ink/15"
+                  className="hidden sm:block absolute left-[43px] top-10 bottom-10 w-[3px] bg-muted-purple/60"
                   aria-hidden="true"
                 />
 
@@ -209,15 +209,15 @@ export default function RunbookSection() {
                       transition={{ duration: 0.25 }}
                       className={`relative z-10 flex items-start gap-4 p-4 rounded-2xl border-2 cursor-pointer transition-all ${
                         isActive
-                          ? "bg-white border-ink brutal-shadow-sm"
-                          : "bg-cream/60 border-ink/15 hover:border-ink/40"
+                          ? "bg-lime-ivory border-ink brutal-shadow-sm"
+                          : "bg-soft-white border-ink/15 hover:border-deep-purple/60"
                       }`}
                     >
                       <span
                         className={`shrink-0 w-9 h-9 rounded-full border-2 flex items-center justify-center font-mono text-xs font-bold transition-colors ${
                           isActive
-                            ? "bg-orange border-ink text-white"
-                            : "bg-cream border-ink/30 text-ink/60"
+                            ? "bg-deep-purple border-ink text-soft-white"
+                            : "bg-lime-ivory border-ink/30 text-ink/70"
                         }`}
                       >
                         {step.number}
@@ -226,14 +226,14 @@ export default function RunbookSection() {
                       <div className="min-w-0">
                         <h4
                           className={`font-sans font-extrabold text-base leading-snug ${
-                            isActive ? "text-ink" : "text-ink/75"
+                            isActive ? "text-ink" : "text-ink/80"
                           }`}
                         >
                           {step.title}
                         </h4>
                         <p
                           className={`mt-1 text-sm leading-relaxed ${
-                            isActive ? "text-ink/85" : "text-ink/60"
+                            isActive ? "text-ink/85" : "text-ink/65"
                           }`}
                         >
                           {step.description}

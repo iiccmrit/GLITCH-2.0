@@ -5,45 +5,49 @@ import { motion } from "framer-motion";
 
 interface SectionHeadingProps {
   title: string;
-  barColor?: "black" | "white" | "orange";
-  textColor?: "black" | "white" | "cream";
+  barColor?: "ink" | "purple" | "green" | "tangerine" | "white";
+  textColor?: "ink" | "soft-white" | "lime-ivory" | "purple";
   subtitle?: string;
   subtitleClassName?: string;
   align?: "center" | "left";
+  onGreen?: boolean;
   className?: string;
 }
 
 const barColorClass = {
-  black: "bg-ink",
-  white: "bg-white",
-  orange: "bg-orange",
+  ink: "bg-ink",
+  purple: "bg-deep-purple",
+  green: "bg-citrus-green",
+  tangerine: "bg-tangerine",
+  white: "bg-soft-white",
 };
 
 const textColorClass = {
-  black: "text-ink",
-  white: "text-white",
-  cream: "text-cream",
+  ink: "text-ink",
+  "soft-white": "text-soft-white",
+  "lime-ivory": "text-lime-ivory",
+  purple: "text-deep-purple",
 };
 
 /**
- * Matches dsudevhack3.tech's signature section heading reveal:
- * short horizontal bar + chunky Caprasimo uppercase title that fades in
- * while contracting its letter-spacing into place on scroll.
+ * Signature editorial section heading with animated rule, letter-spacing contraction,
+ * and subtle 3D hover tilt/extrusion across the Citrus Club identity.
  */
 export default function SectionHeading({
   title,
-  barColor = "orange",
-  textColor = "black",
+  barColor = "purple",
+  textColor = "ink",
   subtitle,
   subtitleClassName = "",
   align = "center",
+  onGreen = false,
   className = "",
 }: SectionHeadingProps) {
   const alignClass =
     align === "center" ? "items-center text-center" : "items-start text-left";
 
   return (
-    <div className={`flex flex-col ${alignClass} ${className}`}>
+    <div className={`heading-3d-stage flex flex-col ${alignClass} ${className}`}>
       <motion.span
         initial={{ scaleX: 0, opacity: 0 }}
         whileInView={{ scaleX: 1, opacity: 1 }}
@@ -57,7 +61,7 @@ export default function SectionHeading({
         whileInView={{ opacity: 1, letterSpacing: "0.01em", y: 0 }}
         viewport={{ once: true, amount: 0.45 }}
         transition={{ duration: 0.72, ease: [0.22, 1, 0.36, 1] }}
-        className={`font-display uppercase text-[clamp(2.4rem,5.5vw,4.2rem)] leading-[0.98] ${textColorClass[textColor]}`}
+        className={`heading-3d ${onGreen ? "heading-3d-on-green" : ""} font-display uppercase text-[clamp(2.4rem,5.5vw,4.2rem)] leading-[0.98] cursor-default ${textColorClass[textColor]}`}
       >
         {title}
       </motion.h2>

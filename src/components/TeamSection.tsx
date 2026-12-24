@@ -3,41 +3,41 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { LinkedinIcon } from "@/components/ui/SocialIcons";
+import Starfield from "@/components/ui/Starfield";
 import { TEAM_MEMBERS, type TeamPerson } from "@/config/event";
 
 const TABS: Array<{ id: TeamPerson["category"]; label: string }> = [
-  { id: "PATRONS", label: "PATRONS" },
-  { id: "FACULTY", label: "FACULTY (HODS)" },
   { id: "ORGANISING", label: "ORGANISING TEAM" },
   { id: "JURY", label: "JURY" },
 ];
 
 /**
- * Matches dsudevhack3.tech's giant neo-brutalist bordered Team panel:
- * - Thick black outer border + massive hard black offset shadow
- * - Double full-width black horizontal rules framing MEET THE TEAM (black + orange)
- * - Category tabs with active charcoal fill + orange hard offset shadow
- * - Square 0px-radius grayscale cards with dashed internal rules & LinkedIn badge
+ * Citrus Club Meet the Team section:
+ * - Only ORGANISING TEAM and JURY categories (Patrons, Faculty, HODs completely removed)
+ * - Soft White neo-brutalist double-ruled frame on Lime Ivory + Starfield background
+ * - Crisp 0px-radius cards with Deep Purple border/accents and Citrus Green/Tangerine highlights
  */
 export default function TeamSection() {
-  const [activeTab, setActiveTab] = useState<TeamPerson["category"]>("PATRONS");
+  const [activeTab, setActiveTab] = useState<TeamPerson["category"]>("ORGANISING");
 
   const visibleMembers = TEAM_MEMBERS.filter((m) => m.category === activeTab);
 
   return (
     <section
       id="team"
-      className="relative bg-cream py-20 sm:py-28 px-4 sm:px-8 lg:px-12"
+      className="relative bg-lime-ivory py-20 sm:py-28 px-4 sm:px-8 lg:px-12 overflow-hidden"
     >
-      <div className="max-w-6xl mx-auto">
-        <div className="bg-cream-light border-4 border-ink brutal-shadow-lg p-5 sm:p-10 lg:p-12">
-          {/* Double-Ruled Header */}
-          <div className="border-y-4 border-ink py-5 sm:py-6 text-center">
-            <h2 className="font-display uppercase text-[clamp(2.2rem,5vw,4rem)] leading-none tracking-wide">
+      <Starfield density="light" className="z-0" />
+
+      <div className="relative z-10 max-w-6xl mx-auto">
+        <div className="bg-soft-white border-4 border-ink brutal-shadow-purple-lg p-5 sm:p-10 lg:p-12">
+          {/* Double-Ruled Header with 3D Hover */}
+          <div className="heading-3d-stage border-y-4 border-ink py-5 sm:py-6 text-center">
+            <h2 className="heading-3d font-display uppercase text-[clamp(2.2rem,5vw,4rem)] leading-none tracking-wide cursor-default">
               <span className="text-ink">MEET THE </span>
-              <span className="text-orange">TEAM</span>
+              <span className="text-deep-purple">TEAM</span>
             </h2>
-            <p className="mt-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink/65">
+            <p className="mt-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-ink/70">
               CMR Institute of Technology · Institute Innovation Council
             </p>
           </div>
@@ -59,8 +59,8 @@ export default function TeamSection() {
                   onClick={() => setActiveTab(tab.id)}
                   className={`px-4 sm:px-5 py-2.5 border-[3px] border-ink font-mono text-[11px] sm:text-xs font-bold uppercase tracking-[0.14em] transition-all cursor-pointer ${
                     isActive
-                      ? "bg-ink text-white brutal-shadow-orange -translate-y-0.5"
-                      : "bg-white text-ink hover:bg-yellow-bright"
+                      ? "bg-deep-purple text-soft-white brutal-shadow-sm -translate-y-0.5"
+                      : "bg-soft-white text-ink hover:bg-citrus-green"
                   }`}
                 >
                   {tab.label}
@@ -69,7 +69,7 @@ export default function TeamSection() {
             })}
           </div>
 
-          {/* Grid of Crisp Square 0px-Radius Grayscale Portrait Cards */}
+          {/* Grid of Crisp Square 0px-Radius Cards */}
           <AnimatePresence mode="wait">
             <motion.div
               key={activeTab}
@@ -79,57 +79,68 @@ export default function TeamSection() {
               transition={{ duration: 0.25 }}
               className="mt-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6"
             >
-              {visibleMembers.map((person) => (
-                <article
-                  key={person.id}
-                  className="bg-white border-[3px] border-ink brutal-shadow flex flex-col justify-between group"
-                >
-                  {/* Grayscale Square Initials Portrait Plate */}
-                  <div className="aspect-square bg-[#2b2b2e] group-hover:bg-[#1a1a1a] transition-colors flex flex-col items-center justify-center p-6 border-b-[3px] border-ink relative overflow-hidden">
-                    <div
-                      className="absolute inset-0 opacity-15 bg-[radial-gradient(#fff_1.5px,transparent_1.5px)] bg-[size:16px_16px]"
-                      aria-hidden="true"
-                    />
-                    <span className="relative z-10 w-24 h-24 border-2 border-cream/60 flex items-center justify-center font-display text-4xl text-cream tracking-wider">
-                      {person.initials}
-                    </span>
-                    {person.subteam && (
-                      <span className="relative z-10 mt-3 px-2 py-0.5 bg-orange text-ink font-mono text-[9.5px] font-bold uppercase tracking-[0.18em]">
-                        {person.subteam}
-                      </span>
-                    )}
-                  </div>
-
-                  {/* White Footer Box with Dashed Internal Line */}
-                  <div className="p-4 flex flex-col justify-between flex-1">
-                    <div>
-                      <h3 className="font-sans font-extrabold text-sm uppercase tracking-wide text-ink leading-tight">
-                        {person.name}
-                      </h3>
-                      <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-ink/65">
-                        {person.role}
-                      </p>
-                    </div>
-
-                    <div className="mt-3 pt-2.5 border-t-2 border-dashed border-ink/25 flex items-center justify-between gap-2">
-                      <span className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-ink/60 truncate">
-                        {person.department || "CMRIT"}
-                      </span>
-                      <span
-                        className="w-7 h-7 border-2 border-ink bg-cream flex items-center justify-center text-ink shrink-0"
+              {visibleMembers.map((person, idx) => {
+                const badgeBg =
+                  idx % 2 === 0 ? "bg-citrus-green text-ink" : "bg-tangerine text-ink";
+                return (
+                  <article
+                    key={person.id}
+                    className="bg-soft-white border-[3px] border-deep-purple brutal-shadow hover:-translate-y-1 transition-transform flex flex-col justify-between group"
+                  >
+                    {/* Ink Black Square Initials Plate with Subtle Star Pattern */}
+                    <div className="aspect-square bg-ink group-hover:bg-ink-soft transition-colors flex flex-col items-center justify-center p-6 border-b-[3px] border-ink relative overflow-hidden">
+                      <div
+                        className="absolute inset-0 opacity-30 pointer-events-none"
+                        style={{
+                          backgroundImage:
+                            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M16 7C16.6 12.2 19.8 15.4 25 16C19.8 16.6 16.6 19.8 16 25C15.4 19.8 12.2 16.6 7 16C12.2 15.4 15.4 12.2 16 7Z' fill='%23A995C8' fill-opacity='0.55'/%3E%3C/svg%3E\")",
+                          backgroundSize: "32px 32px",
+                        }}
                         aria-hidden="true"
-                      >
-                        <LinkedinIcon className="w-3.5 h-3.5" />
+                      />
+                      <span className="relative z-10 w-24 h-24 border-2 border-lime-ivory/75 bg-ink flex items-center justify-center font-display text-4xl text-lime-ivory tracking-wider">
+                        {person.initials}
                       </span>
+                      {person.subteam && (
+                        <span
+                          className={`relative z-10 mt-3 px-2.5 py-0.5 border border-ink font-mono text-[9.5px] font-bold uppercase tracking-[0.18em] ${badgeBg}`}
+                        >
+                          {person.subteam}
+                        </span>
+                      )}
                     </div>
-                  </div>
-                </article>
-              ))}
+
+                    {/* Soft White Footer Box with Dashed Internal Line */}
+                    <div className="p-4 flex flex-col justify-between flex-1 bg-soft-white">
+                      <div>
+                        <h3 className="font-sans font-extrabold text-sm uppercase tracking-wide text-ink leading-tight">
+                          {person.name}
+                        </h3>
+                        <p className="mt-1 font-mono text-[10.5px] uppercase tracking-[0.12em] text-deep-purple font-bold">
+                          {person.role}
+                        </p>
+                      </div>
+
+                      <div className="mt-3 pt-2.5 border-t-2 border-dashed border-ink/20 flex items-center justify-between gap-2">
+                        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-ink/65 truncate">
+                          {person.department || "CMRIT"}
+                        </span>
+                        <span
+                          className="w-7 h-7 border-2 border-ink bg-lime-ivory flex items-center justify-center text-ink shrink-0"
+                          aria-hidden="true"
+                        >
+                          <LinkedinIcon className="w-3.5 h-3.5" />
+                        </span>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
             </motion.div>
           </AnimatePresence>
 
-          <p className="mt-8 text-center font-mono text-[11px] text-ink/60 uppercase tracking-[0.12em]">
-            Leadership listed from GLITCH 1.0 poster · GLITCH 2.0 student crew announcing soon
+          <p className="mt-8 text-center font-mono text-[11px] text-ink/65 uppercase tracking-[0.12em]">
+            GLITCH 2.0 student organizing crew &amp; jury roster announcing soon
           </p>
         </div>
       </div>

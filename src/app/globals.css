@@ -1,32 +1,44 @@
 @import "tailwindcss";
 
 @theme {
-  /* Fonts matching dsudevhack3.tech + pixel nod to GLITCH poster */
+  /* Fonts preserved from GLITCH 2.0 */
   --font-display: var(--font-caprasimo), "Caprasimo", Georgia, serif;
   --font-sans: var(--font-outfit), "Outfit", ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-space-grotesk), "Space Grotesk", ui-sans-serif, sans-serif;
   --font-pixel: var(--font-silkscreen), "Silkscreen", ui-monospace, monospace;
 
-  /* Exact dsudevhack3.tech Neo-Brutalist Color Palette */
-  --color-cream: #f3ecd2;
-  --color-cream-light: #faf6e8;
-  --color-cream-deep: #e6ddc0;
-  --color-ink: #1a1a1a;
-  --color-orange: #bfa6c3;
-  --color-orange-soft: #d9c8dc;
-  --color-yellow: #f3a20f;
-  --color-yellow-bright: #FBBF24;
-  --color-pink: #f489a3;
-  --color-tab-ice: #edf4fc;
-  --color-navy-poster: #144272;
-  --color-dark-sheet: #0c0c10;
-  --color-charcoal: #151517;
-  --color-charcoal-soft: #222226;
+  /* CITRUS CLUB — Primary Design System Palette */
+  --color-lime-ivory: #f1f0d5;
+  --color-citrus-green: #b6d957;
+  --color-deep-purple: #6845a5;
+  --color-tangerine: #ff754b;
+  --color-ink: #202020;
+  --color-soft-white: #fffdf2;
+  --color-muted-purple: #a995c8;
+
+  /* Subtle on-palette tonal helpers */
+  --color-lime-ivory-deep: #e4e2c1;
+  --color-ink-soft: #2c2c2c;
+
+  /* Legacy token aliases mapped strictly to Citrus Club */
+  --color-cream: #f1f0d5;
+  --color-cream-light: #fffdf2;
+  --color-cream-deep: #e4e2c1;
+  --color-orange: #6845a5;
+  --color-orange-soft: #a995c8;
+  --color-yellow: #b6d957;
+  --color-yellow-bright: #b6d957;
+  --color-pink: #ff754b;
+  --color-tab-ice: #b6d957;
+  --color-navy-poster: #6845a5;
+  --color-dark-sheet: #202020;
+  --color-charcoal: #202020;
+  --color-charcoal-soft: #2c2c2c;
 }
 
 :root {
-  --background: #f3ecd2;
-  --foreground: #1a1a1a;
+  --background: #f1f0d5;
+  --foreground: #202020;
   color-scheme: light;
 }
 
@@ -44,7 +56,7 @@ html {
 body {
   background-color: var(--background);
   color: var(--foreground);
-  overflow-x: hidden;
+  overflow-x: clip;
   text-rendering: optimizeLegibility;
 }
 
@@ -54,76 +66,164 @@ section[id] {
 
 /* Signature Neo-Brutalist Hard Offset Shadows */
 .brutal-shadow {
-  box-shadow: 5px 5px 0 #1a1a1a;
+  box-shadow: 5px 5px 0 #202020;
 }
 
 .brutal-shadow-sm {
-  box-shadow: 3px 3px 0 #1a1a1a;
+  box-shadow: 3px 3px 0 #202020;
 }
 
 .brutal-shadow-lg {
-  box-shadow: 10px 10px 0 #1a1a1a;
+  box-shadow: 10px 10px 0 #202020;
 }
 
-.brutal-shadow-orange {
-  box-shadow: 5px 5px 0 #bfa6c3;
+.brutal-shadow-purple {
+  box-shadow: 5px 5px 0 #6845a5;
 }
 
-.brutal-shadow-orange-lg {
-  box-shadow: 8px 8px 0 #bfa6c3;
+.brutal-shadow-purple-lg {
+  box-shadow: 8px 8px 0 #6845a5;
 }
 
-.brutal-shadow-yellow {
-  box-shadow: 0 0 28px rgba(191, 166, 195, 0.32);
+.brutal-shadow-green {
+  box-shadow: 5px 5px 0 #b6d957;
 }
 
-/* Giant Hero Stacked Caprasimo White Outline (matches dsudevhack3.tech hero) */
+.brutal-shadow-tangerine {
+  box-shadow: 5px 5px 0 #ff754b;
+}
+
+.brutal-shadow-muted {
+  box-shadow: 5px 5px 0 #a995c8;
+}
+
+/* Giant Hero Stacked Caprasimo Outlined Display Type */
 .hero-title-outline {
-  color: #111111;
-  -webkit-text-stroke: 7px #ffffff;
+  color: #202020;
+  -webkit-text-stroke: 7px #fffdf2;
   paint-order: stroke fill;
-  filter: drop-shadow(0 6px 0 rgba(26, 26, 26, 0.92));
+  filter: drop-shadow(0 6px 0 #6845a5);
 }
 
 @media (max-width: 640px) {
   .hero-title-outline {
-    -webkit-text-stroke: 5px #ffffff;
-    filter: drop-shadow(0 4px 0 rgba(26, 26, 26, 0.92));
+    -webkit-text-stroke: 5px #fffdf2;
+    filter: drop-shadow(0 4px 0 #6845a5);
   }
 }
 
-/* Vivid orange & yellow neon outer glows on dark sheets */
-.glow-orange-text {
-  text-shadow:
-    0 0 18px rgba(191, 166, 195, 0.9),
-    0 0 40px rgba(191, 166, 195, 0.52);
+/* Subtle 3D Hover Tilt & Extrusion Effect for Main Headings */
+.heading-3d-stage {
+  perspective: 900px;
 }
 
-.glow-yellow-text {
-  text-shadow:
-    0 0 14px rgba(217, 200, 220, 0.85),
-    0 0 32px rgba(191, 166, 195, 0.45);
+.heading-3d {
+  display: inline-block;
+  transform-style: preserve-3d;
+  transform: perspective(900px) rotateX(0deg) rotateY(0deg) translateZ(0);
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    text-shadow 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
 }
 
-/* Repeating Lavender Isometric Triangle Grid */
-.bg-isometric-gold {
-  background-color: #0b0b0f;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='103.923' height='60' viewBox='0 0 103.923 60'%3E%3Cg fill='none' stroke='%23bfa6c3' stroke-width='1.5' stroke-opacity='0.28'%3E%3Cpath d='M0 0 L51.9615 30 L103.923 0 M0 60 L51.9615 30 L103.923 60 M51.9615 0 L51.9615 60 M0 0 L0 60 M103.923 0 L103.923 60'/%3E%3C/g%3E%3C/svg%3E");
+.heading-3d:hover {
+  transform: perspective(900px) rotateX(9deg) rotateY(-6deg) translateY(-3px) translateZ(14px);
+  text-shadow:
+    1px 1px 0 #6845a5,
+    2px 2px 0 #6845a5,
+    3px 3px 0 #6845a5,
+    5px 6px 0 rgba(32, 32, 32, 0.22);
+}
+
+.heading-3d-hero {
+  display: inline-block;
+  transform-style: preserve-3d;
+  transform: perspective(950px) rotateX(0deg) rotateY(0deg);
+  transition:
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.heading-3d-hero:hover {
+  transform: perspective(950px) rotateX(8deg) rotateY(-6deg) translateY(-4px);
+  filter: drop-shadow(3px 8px 0 #6845a5) drop-shadow(6px 12px 0 rgba(32, 32, 32, 0.22));
+}
+
+.heading-3d-on-green:hover {
+  transform: perspective(900px) rotateX(9deg) rotateY(-6deg) translateY(-3px) translateZ(14px);
+  text-shadow:
+    1px 1px 0 #fffdf2,
+    2px 2px 0 #6845a5,
+    4px 5px 0 rgba(32, 32, 32, 0.28);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heading-3d,
+  .heading-3d-hero,
+  .heading-3d-on-green {
+    transition: none;
+  }
+  .heading-3d:hover,
+  .heading-3d-hero:hover,
+  .heading-3d-on-green:hover {
+    transform: none;
+    text-shadow: none;
+  }
+}
+
+/* Light Soft-White Isometric Triangle Grid (Muted Purple hairline strokes) */
+.bg-isometric-citrus {
+  background-color: #fffdf2;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='103.923' height='60' viewBox='0 0 103.923 60'%3E%3Cg fill='none' stroke='%23a995c8' stroke-width='1.2' stroke-opacity='0.28'%3E%3Cpath d='M0 0 L51.9615 30 L103.923 0 M0 60 L51.9615 30 L103.923 60 M51.9615 0 L51.9615 60 M0 0 L0 60 M103.923 0 L103.923 60'/%3E%3C/g%3E%3C/svg%3E");
   background-size: 103.923px 60px;
 }
 
-/* Subtle Monochrome Warped Checkered Texture (homage to last year's GLITCH poster) */
+/* Secondary Citrus Green Isometric Grid */
+.bg-isometric-green {
+  background-color: #b6d957;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='103.923' height='60' viewBox='0 0 103.923 60'%3E%3Cg fill='none' stroke='%23202020' stroke-width='1.1' stroke-opacity='0.09'%3E%3Cpath d='M0 0 L51.9615 30 L103.923 0 M0 60 L51.9615 30 L103.923 60 M51.9615 0 L51.9615 60 M0 0 L0 60 M103.923 0 L103.923 60'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 103.923px 60px;
+}
+
+/* Subtle Monochrome Warped Checkered Texture (homage to GLITCH 1.0 poster) */
 .bg-poster-checker {
   background-image:
-    linear-gradient(45deg, rgba(26, 26, 26, 0.08) 25%, transparent 25%),
-    linear-gradient(-45deg, rgba(26, 26, 26, 0.08) 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, rgba(26, 26, 26, 0.08) 75%),
-    linear-gradient(-45deg, transparent 75%, rgba(26, 26, 26, 0.08) 75%);
+    linear-gradient(45deg, rgba(32, 32, 32, 0.06) 25%, transparent 25%),
+    linear-gradient(-45deg, rgba(32, 32, 32, 0.06) 25%, transparent 25%),
+    linear-gradient(45deg, transparent 75%, rgba(32, 32, 32, 0.06) 75%),
+    linear-gradient(-45deg, transparent 75%, rgba(32, 32, 32, 0.06) 75%);
   background-size: 40px 40px;
   background-position: 0 0, 0 20px, 20px -20px, -20px 0;
 }
 
-/* Top Orange Marquee Infinite Scroll */
+/* Restrained Starfield Twinkle Animation */
+@keyframes star-twinkle {
+  0%, 100% {
+    opacity: var(--star-opacity, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    opacity: calc(var(--star-opacity, 0.45) * 0.45);
+    transform: scale(0.84);
+  }
+}
+
+.animate-star-twinkle {
+  animation: star-twinkle var(--star-duration, 4.5s) ease-in-out var(--star-delay, 0s) infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-star-twinkle {
+    animation: none;
+  }
+}
+
+/* Top Announcement Marquee Infinite Scroll */
 @keyframes marquee-scroll {
   0% {
     transform: translate3d(0, 0, 0);
@@ -209,27 +309,27 @@ section[id] {
   );
 }
 
-/* Focus outline helper */
+/* Accessible Focus Outline */
 :focus-visible {
-  outline: 3px solid #bfa6c3;
+  outline: 3px solid #6845a5;
   outline-offset: 2px;
 }
 
-/* Clean rounded scrollbar */
+/* Clean Rounded Scrollbar */
 ::-webkit-scrollbar {
   width: 9px;
   height: 9px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #e6ddc0;
+  background: #e4e2c1;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #1a1a1a;
+  background: #202020;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #bfa6c3;
+  background: #6845a5;
 }

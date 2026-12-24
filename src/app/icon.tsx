@@ -13,9 +13,9 @@ export default function Icon() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#FFFFFF",
+          background: "#B6D957",
           borderRadius: 14,
-          border: "4px solid #16171A",
+          border: "4px solid #202020",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -25,10 +25,10 @@ export default function Icon() {
         <div
           style={{
             fontSize: 34,
-            fontWeight: 800,
-            color: "#16171A",
+            fontWeight: 900,
+            color: "#202020",
             letterSpacing: -2,
-            textShadow: "-2px 1px 0 rgba(109,40,217,0.4), 2px -1px 0 rgba(14,116,144,0.35)",
+            textShadow: "3px 3px 0 #6845A5",
             display: "flex",
           }}
         >

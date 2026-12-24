@@ -13,9 +13,9 @@ export default function AppleIcon() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#F7F6F2",
+          background: "#F1F0D5",
           borderRadius: 36,
-          border: "8px solid #16171A",
+          border: "8px solid #202020",
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
@@ -25,10 +25,10 @@ export default function AppleIcon() {
         <div
           style={{
             fontSize: 94,
-            fontWeight: 800,
-            color: "#16171A",
+            fontWeight: 900,
+            color: "#202020",
             letterSpacing: -4,
-            textShadow: "-4px 2px 0 rgba(109,40,217,0.35), 4px -2px 0 rgba(14,116,144,0.3)",
+            textShadow: "6px 6px 0 #6845A5",
             display: "flex",
           }}
         >

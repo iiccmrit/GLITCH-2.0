@@ -20,14 +20,12 @@ const caprasimo = Caprasimo({
 const outfit = Outfit({
   variable: "--font-outfit",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600", "700", "800", "900"],
   display: "swap",
 });
 
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -135,7 +133,7 @@ export default function RootLayout({
       lang={SITE_CONFIG.language}
       className={`${caprasimo.variable} ${outfit.variable} ${spaceGrotesk.variable} ${silkscreen.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col font-sans bg-cream text-ink selection:bg-orange selection:text-white">
+      <body className="min-h-full flex flex-col font-sans bg-lime-ivory text-ink selection:bg-deep-purple selection:text-soft-white">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

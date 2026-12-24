@@ -7,46 +7,47 @@ interface TileData {
   id: string;
   bg: string;
   text: string;
+  border: string;
   label: string;
   sub: string;
   height: string;
-  pattern?: "checker" | "dots" | "grid" | "solid";
+  pattern?: "checker" | "stars" | "grid" | "solid";
 }
 
 const COLUMNS: TileData[][] = [
   [
-    { id: "c1-1", bg: "bg-[#1e1e22]", text: "text-yellow-bright", label: "GLITCH 1.0", sub: "20 & 21 FEB 2026", height: "h-48", pattern: "grid" },
-    { id: "c1-2", bg: "bg-[#f3ecd2]", text: "text-ink", label: "CMRIT", sub: "HYDERABAD CAMPUS", height: "h-60", pattern: "checker" },
-    { id: "c1-3", bg: "bg-orange", text: "text-ink", label: "24 HRS", sub: "NON-STOP BUILD", height: "h-44", pattern: "dots" },
-    { id: "c1-4", bg: "bg-[#144272]", text: "text-white", label: "IIC", sub: "@iic_cmrithyd", height: "h-52", pattern: "grid" },
+    { id: "c1-1", bg: "bg-ink", text: "text-citrus-green", border: "border-ink", label: "GLITCH 1.0", sub: "20 & 21 FEB 2026", height: "h-48", pattern: "grid" },
+    { id: "c1-2", bg: "bg-soft-white", text: "text-ink", border: "border-ink/25", label: "CMRIT", sub: "HYDERABAD CAMPUS", height: "h-60", pattern: "checker" },
+    { id: "c1-3", bg: "bg-citrus-green", text: "text-ink", border: "border-ink", label: "24 HRS", sub: "NON-STOP BUILD", height: "h-44", pattern: "stars" },
+    { id: "c1-4", bg: "bg-deep-purple", text: "text-soft-white", border: "border-ink", label: "IIC", sub: "@iic_cmrithyd", height: "h-52", pattern: "grid" },
   ],
   [
-    { id: "c2-1", bg: "bg-[#f489a3]", text: "text-ink", label: "HACK", sub: "TILL DAWN", height: "h-56", pattern: "dots" },
-    { id: "c2-2", bg: "bg-[#111114]", text: "text-cream", label: "BUILD", sub: "TEST · SHIP · DEMO", height: "h-44", pattern: "grid" },
-    { id: "c2-3", bg: "bg-yellow-bright", text: "text-ink", label: "₹10K+", sub: "1.0 PRIZE POOL", height: "h-56", pattern: "checker" },
-    { id: "c2-4", bg: "bg-[#222227]", text: "text-orange", label: "CODE", sub: "BREAK THE DEFAULT", height: "h-48", pattern: "dots" },
+    { id: "c2-1", bg: "bg-muted-purple", text: "text-ink", border: "border-ink", label: "HACK", sub: "TILL DAWN", height: "h-56", pattern: "stars" },
+    { id: "c2-2", bg: "bg-soft-white", text: "text-deep-purple", border: "border-ink/25", label: "BUILD", sub: "TEST · SHIP · DEMO", height: "h-44", pattern: "grid" },
+    { id: "c2-3", bg: "bg-tangerine", text: "text-ink", border: "border-ink", label: "₹10K+", sub: "1.0 PRIZE POOL", height: "h-56", pattern: "checker" },
+    { id: "c2-4", bg: "bg-ink", text: "text-lime-ivory", border: "border-ink", label: "CODE", sub: "BREAK THE DEFAULT", height: "h-48", pattern: "stars" },
   ],
   [
-    { id: "c3-1", bg: "bg-[#e5dfd0]", text: "text-ink", label: "CMRGI", sub: "STUDENT CREW", height: "h-44", pattern: "checker" },
-    { id: "c3-2", bg: "bg-[#bfa6c3]", text: "text-ink", label: "IDEA →", sub: "PROTOTYPE", height: "h-56", pattern: "grid" },
-    { id: "c3-3", bg: "bg-[#19191d]", text: "text-yellow-bright", label: "DAWN", sub: "DEMO MORNING", height: "h-48", pattern: "dots" },
-    { id: "c3-4", bg: "bg-[#f489a3]", text: "text-ink", label: "2.0", sub: "JAN 2027", height: "h-56", pattern: "checker" },
+    { id: "c3-1", bg: "bg-lime-ivory-deep", text: "text-ink", border: "border-ink/25", label: "CMRGI", sub: "STUDENT CREW", height: "h-44", pattern: "checker" },
+    { id: "c3-2", bg: "bg-citrus-green", text: "text-ink", border: "border-ink", label: "IDEA →", sub: "PROTOTYPE", height: "h-56", pattern: "grid" },
+    { id: "c3-3", bg: "bg-deep-purple", text: "text-lime-ivory", border: "border-ink", label: "DAWN", sub: "DEMO MORNING", height: "h-48", pattern: "stars" },
+    { id: "c3-4", bg: "bg-soft-white", text: "text-ink", border: "border-ink/25", label: "2.0", sub: "FEB 2027", height: "h-56", pattern: "checker" },
   ],
   [
-    { id: "c4-1", bg: "bg-[#144272]", text: "text-yellow-bright", label: "SQUADS", sub: "LATE NIGHT SPRINTS", height: "h-56", pattern: "grid" },
-    { id: "c4-2", bg: "bg-cream", text: "text-ink", label: "!!!", sub: "SHIP SOMETHING WILD", height: "h-48", pattern: "checker" },
-    { id: "c4-3", bg: "bg-[#1c1c20]", text: "text-white", label: "PITCH", sub: "LIVE JURY DEMOS", height: "h-56", pattern: "dots" },
-    { id: "c4-4", bg: "bg-yellow-bright", text: "text-ink", label: "ED.02", sub: "COMING SOON", height: "h-44", pattern: "grid" },
+    { id: "c4-1", bg: "bg-muted-purple", text: "text-ink", border: "border-ink", label: "SQUADS", sub: "LATE NIGHT SPRINTS", height: "h-56", pattern: "grid" },
+    { id: "c4-2", bg: "bg-soft-white", text: "text-tangerine", border: "border-ink/25", label: "!!!", sub: "SHIP SOMETHING WILD", height: "h-48", pattern: "checker" },
+    { id: "c4-3", bg: "bg-ink", text: "text-citrus-green", border: "border-ink", label: "PITCH", sub: "LIVE JURY DEMOS", height: "h-56", pattern: "stars" },
+    { id: "c4-4", bg: "bg-citrus-green", text: "text-ink", border: "border-ink", label: "ED.02", sub: "OPENING SOON", height: "h-44", pattern: "grid" },
   ],
 ];
 
 const MEMORIES_LETTERS = "Memories".split("");
 
 /**
- * Full-bleed pitch-black Memories Wall matching dsudevhack3.tech:
- * - 4-column staggered parallax scroll gallery
- * - Centered giant white Caprasimo "Memories" with per-letter reveal animations
- * - Stylized poster-inspired throwback tiles (replace with real photos when ready)
+ * Light Citrus Club Memories Wall:
+ * - 4-column staggered parallax scroll gallery on a Lime Ivory canvas
+ * - Uses four-point star pattern accents instead of dots
+ * - Centered giant outlined Caprasimo "Memories" with per-letter reveal + 3D hover
  */
 export default function MemoriesWall() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -62,10 +63,10 @@ export default function MemoriesWall() {
     <section
       ref={sectionRef}
       aria-label="Memories from GLITCH 1.0"
-      className="relative bg-black overflow-hidden py-10 sm:py-14"
+      className="relative bg-lime-ivory border-y-[4px] border-ink overflow-hidden py-10 sm:py-14"
     >
       {/* 4-Column Staggered Parallax Grid */}
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 opacity-75">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 opacity-90">
         {COLUMNS.map((tiles, colIdx) => (
           <motion.div
             key={colIdx}
@@ -75,19 +76,24 @@ export default function MemoriesWall() {
             {tiles.map((tile) => (
               <div
                 key={tile.id}
-                className={`relative rounded-xl overflow-hidden border border-white/10 p-4 sm:p-5 flex flex-col justify-between ${tile.height} ${tile.bg} ${
+                className={`relative rounded-xl overflow-hidden border-2 p-4 sm:p-5 flex flex-col justify-between ${tile.height} ${tile.bg} ${tile.border} ${
                   tile.pattern === "checker" ? "bg-poster-checker" : ""
                 }`}
               >
                 {tile.pattern === "grid" && (
                   <div
-                    className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,#fff_1px,transparent_1px),linear-gradient(to_bottom,#fff_1px,transparent_1px)] bg-[size:22px_22px] pointer-events-none"
+                    className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"
                     aria-hidden="true"
                   />
                 )}
-                {tile.pattern === "dots" && (
+                {tile.pattern === "stars" && (
                   <div
-                    className="absolute inset-0 opacity-25 bg-[radial-gradient(#1a1a1a_1.5px,transparent_1.5px)] bg-[size:14px_14px] pointer-events-none"
+                    className="absolute inset-0 opacity-25 pointer-events-none"
+                    style={{
+                      backgroundImage:
+                        "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 6C14.6 10.6 17.4 13.4 22 14C17.4 14.6 14.6 17.4 14 22C13.4 17.4 10.6 14.6 6 14C10.6 13.4 13.4 10.6 14 6Z' fill='%23202020' fill-opacity='0.38'/%3E%3C/svg%3E\")",
+                      backgroundSize: "28px 28px",
+                    }}
                     aria-hidden="true"
                   />
                 )}
@@ -100,7 +106,7 @@ export default function MemoriesWall() {
                   >
                     {tile.label}
                   </div>
-                  <div className={`font-mono text-[10px] font-bold uppercase tracking-[0.14em] mt-1.5 opacity-80 ${tile.text}`}>
+                  <div className={`font-mono text-[10px] font-bold uppercase tracking-[0.14em] mt-1.5 opacity-85 ${tile.text}`}>
                     {tile.sub}
                   </div>
                 </div>
@@ -110,16 +116,16 @@ export default function MemoriesWall() {
         ))}
       </div>
 
-      {/* Subtle Vignette so Giant "Memories" Pops */}
+      {/* Subtle Soft White center veil so giant "Memories" pops cleanly */}
       <div
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(0,0,0,0.45)_0%,rgba(0,0,0,0.72)_100%)]"
+        className="pointer-events-none absolute inset-0 bg-lime-ivory/40"
         aria-hidden="true"
       />
 
       {/* Centered Giant Per-Letter Animated Caprasimo Word */}
-      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+      <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center px-4 text-center heading-3d-stage">
         <div
-          className="flex items-center justify-center select-none"
+          className="pointer-events-auto heading-3d-hero flex items-center justify-center select-none cursor-default"
           aria-label="Memories"
         >
           {MEMORIES_LETTERS.map((char, idx) => (
@@ -133,7 +139,7 @@ export default function MemoriesWall() {
                 delay: idx * 0.055,
                 ease: [0.22, 1, 0.36, 1],
               }}
-              className="font-display text-white text-[clamp(3.6rem,11vw,8.5rem)] leading-none drop-shadow-[0_10px_28px_rgba(0,0,0,0.9)]"
+              className="font-display hero-title-outline text-[clamp(3.6rem,11vw,8.5rem)] leading-none"
             >
               {char}
             </motion.span>
@@ -144,9 +150,9 @@ export default function MemoriesWall() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.4 }}
           transition={{ duration: 0.5, delay: 0.5 }}
-          className="mt-3 px-4 py-1.5 rounded-full bg-orange text-ink font-mono text-[11px] font-bold uppercase tracking-[0.2em] border-2 border-white"
+          className="mt-4 px-4 py-1.5 rounded-full bg-ink text-citrus-green font-mono text-[11px] font-bold uppercase tracking-[0.2em] border-2 border-soft-white brutal-shadow-purple"
         >
-          Throwback to GLITCH 1.0 · Next Stop Jan 2027
+          Throwback to GLITCH 1.0 · Next Stop Feb 2027
         </motion.span>
       </div>
     </section>

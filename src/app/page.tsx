@@ -14,10 +14,10 @@ import Footer from "@/components/Footer";
 
 export default function Home() {
   return (
-    <div className="min-h-screen flex flex-col bg-cream text-ink overflow-x-clip">
+    <div className="min-h-screen flex flex-col bg-lime-ivory text-ink overflow-x-clip">
       <a
         href="#hero"
-        className="sr-only focus:not-sr-only focus:fixed focus:top-12 focus:left-4 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-full focus:bg-ink focus:text-cream focus:border-2 focus:border-orange focus:text-sm focus:font-bold"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-12 focus:left-4 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-full focus:bg-deep-purple focus:text-soft-white focus:border-2 focus:border-ink focus:text-sm focus:font-bold"
       >
         Skip to main content
       </a>

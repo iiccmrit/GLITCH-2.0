@@ -1,7 +1,7 @@
 import { ImageResponse } from "next/og";
 
 export const alt =
-  "GLITCH 2.0 — Second Edition Hackathon | Institute Innovation Council";
+  "GLITCH 2.0 — Second Edition 24-Hour Hackathon | Institute Innovation Council, CMRIT";
 export const size = {
   width: 1200,
   height: 630,
@@ -15,16 +15,14 @@ export default function TwitterImage() {
         style={{
           width: "100%",
           height: "100%",
-          background: "#F7F6F2",
-          color: "#16171A",
+          background: "#F1F0D5",
+          color: "#202020",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
           padding: "64px 72px",
           fontFamily: "sans-serif",
-          backgroundImage:
-            "radial-gradient(rgba(22,23,26,0.12) 1.5px, transparent 1.5px)",
-          backgroundSize: "28px 28px",
+          border: "16px solid #202020",
         }}
       >
         <div
@@ -39,36 +37,29 @@ export default function TwitterImage() {
               display: "flex",
               alignItems: "center",
               gap: 12,
-              padding: "10px 20px",
+              padding: "10px 22px",
               borderRadius: 999,
-              border: "2px solid #B8B5AC",
-              background: "#FFFFFF",
+              border: "3px solid #202020",
+              background: "#B6D957",
               fontSize: 18,
+              fontWeight: 800,
               letterSpacing: 2,
-              color: "#3D4047",
+              color: "#202020",
             }}
           >
-            <div
-              style={{
-                width: 10,
-                height: 10,
-                borderRadius: 999,
-                background: "#6D28D9",
-                display: "flex",
-              }}
-            />
-            <span>SECOND EDITION</span>
+            <span>EDITION 02 · 24 HRS</span>
           </div>
 
           <div
             style={{
               fontSize: 18,
+              fontWeight: 700,
               letterSpacing: 2,
-              color: "#585C65",
+              color: "#6845A5",
               display: "flex",
             }}
           >
-            INSTITUTE INNOVATION COUNCIL (IIC)
+            IIC · CMRIT HYDERABAD
           </div>
         </div>
 
@@ -77,12 +68,11 @@ export default function TwitterImage() {
             <div
               style={{
                 fontSize: 148,
-                fontWeight: 800,
+                fontWeight: 900,
                 letterSpacing: -6,
                 lineHeight: 0.9,
-                color: "#16171A",
-                textShadow:
-                  "-5px 3px 0 rgba(109,40,217,0.18), 5px -2px 0 rgba(14,116,144,0.18)",
+                color: "#202020",
+                textShadow: "6px 6px 0 #6845A5",
                 display: "flex",
               }}
             >
@@ -91,10 +81,11 @@ export default function TwitterImage() {
             <div
               style={{
                 fontSize: 148,
-                fontWeight: 800,
+                fontWeight: 900,
                 letterSpacing: -6,
                 lineHeight: 0.9,
-                color: "#6D28D9",
+                color: "#FF754B",
+                textShadow: "6px 6px 0 #202020",
                 display: "flex",
               }}
             >
@@ -105,13 +96,13 @@ export default function TwitterImage() {
           <div
             style={{
               marginTop: 26,
-              fontSize: 40,
-              fontWeight: 700,
-              color: "#16171A",
+              fontSize: 38,
+              fontWeight: 800,
+              color: "#202020",
               display: "flex",
             }}
           >
-            Break the default.
+            HACK TILL DAWN — FEBRUARY 2027
           </div>
         </div>
 
@@ -121,15 +112,23 @@ export default function TwitterImage() {
             alignItems: "center",
             justifyContent: "space-between",
             paddingTop: 24,
-            borderTop: "2px solid #D5D3CC",
+            borderTop: "3px solid #202020",
             fontSize: 18,
+            fontWeight: 700,
             letterSpacing: 2,
-            color: "#585C65",
+            color: "#202020",
           }}
         >
-          <span>INNOVATION HACKATHON</span>
-          <span style={{ color: "#0E7490", fontWeight: 700 }}>
-            ANNOUNCING SOON
+          <span>24-HOUR INNOVATION HACKATHON</span>
+          <span
+            style={{
+              background: "#6845A5",
+              color: "#FFFDF2",
+              padding: "8px 20px",
+              borderRadius: 999,
+            }}
+          >
+            OPENING SOON · DATES TBA
           </span>
         </div>
       </div>

@@ -5,9 +5,9 @@
  * `EDITION_1_ARCHIVE` so unconfirmed GLITCH 2.0 details stay honestly labeled.
  */
 
-export const UNCONFIRMED_LABEL = "Announcing Soon";
+export const UNCONFIRMED_LABEL = "Opening Soon";
 
-export type StationAccent = "orange" | "pink" | "yellow";
+export type StationAccent = "purple" | "green" | "tangerine";
 
 export interface TimelineStation {
   id: string;
@@ -39,7 +39,7 @@ export interface PrizePodiumItem {
   rankLabel: string;
   amount: string;
   sublabel: string;
-  tier: "silver" | "gold" | "bronze" | "blue";
+  tier: "silver" | "gold" | "bronze" | "purple";
   heightClass: string;
 }
 
@@ -50,7 +50,7 @@ export interface RewardFlipCard {
   detailHeading: string;
   description: string;
   badgeText: string;
-  accent: "yellow" | "orange" | "pink";
+  accent: StationAccent;
 }
 
 export interface TeamPerson {
@@ -60,7 +60,7 @@ export interface TeamPerson {
   department?: string;
   initials: string;
   linkedIn?: string;
-  category: "ORGANISING" | "PATRONS" | "FACULTY" | "JURY";
+  category: "ORGANISING" | "JURY";
   subteam?: "WEB" | "DESIGN" | "MEDIA" | "SPONSORSHIP" | "OPERATIONS";
 }
 
@@ -82,7 +82,8 @@ export const EVENT_CONFIG = {
   editionCode: "2.0",
   subtitlePixel: "HACK TILL DAWN",
   formatLabel: "A 24 HOUR HACKATHON",
-  tentativeDateBanner: "JANUARY 2027 · DATES TBA",
+  tentativeDateBanner: "FEBRUARY 2027 · DATES TBA",
+  registrationStatus: "REGISTRATIONS OPENING SOON",
   eligibilityBadge: "Exclusive for CMRGI Students!",
   organizer: {
     institution: "CMR Institute of Technology",
@@ -101,7 +102,7 @@ export const EVENT_CONFIG = {
       "https://maps.google.com/maps?q=CMR%20Institute%20of%20Technology%20Kandlakoya%20Hyderabad&t=&z=14&ie=UTF8&iwloc=&output=embed",
   },
   dates: {
-    displayLabel: "January 2027 (Tentative)",
+    displayLabel: "February 2027 (Dates TBA)",
     startIso: null as string | null,
     endIso: null as string | null,
   },
@@ -122,12 +123,11 @@ export const EVENT_CONFIG = {
     sponsorEmail: null as string | null,
   },
   marqueeItems: [
-    "GLITCH 2.0 COMING JANUARY 2027",
+    "GLITCH 2.0 COMING FEBRUARY 2027",
     "24-HOUR INNOVATION HACKATHON",
     "HACK TILL DAWN",
-    "CMRIT HYDERABAD · IIC PRESENTS",
-    "TRACKS & REGISTRATIONS ANNOUNCING SOON",
-    "BREAK THE DEFAULT",
+    "CMRIT HYDERABAD — IIC PRESENTS",
+    "REGISTRATIONS OPENING SOON",
   ],
 } as const;
 
@@ -148,7 +148,7 @@ export const EDITION_1_ARCHIVE = {
     {
       label: "Prize Pool (1.0)",
       value: "₹10,000 Cash Prize",
-      note: "GLITCH 2.0 prize pool announcing soon",
+      note: "GLITCH 2.0 prize pool revealing soon",
     },
     {
       label: "Community",
@@ -168,8 +168,8 @@ export const EDITION_1_ARCHIVE = {
     { code: "G1-04", title: "GlobusIT", meta: "Edition 1.0 event sponsor", tag: "SPONSOR" },
     { code: "G1-05", title: "Western Wings", meta: "Edition 1.0 event sponsor", tag: "SPONSOR" },
     { code: "G1-06", title: "Ivy Overseas", meta: "Edition 1.0 study visa partner", tag: "SPONSOR" },
-    { code: "G1-07", title: "CMRIT Leadership & IIC", meta: "Backed by Director, Principal & HODs", tag: "ORGANIZER" },
-    { code: "G2-00", title: "GLITCH 2.0 Shortlist & Reg", meta: "Launching January 2027 · Dates TBA", tag: "UPCOMING" },
+    { code: "G1-07", title: "IIC CMRIT", meta: "Institute Innovation Council, CMRIT Hyderabad", tag: "ORGANIZER" },
+    { code: "G2-00", title: "GLITCH 2.0 Registrations", meta: "February 2027 · Dates TBA · Opening Soon", tag: "UPCOMING" },
   ],
 } as const;
 
@@ -189,7 +189,7 @@ export const THEMES_LIST: ThemeCardItem[] = [
     id: "ai-ml",
     title: "AI / ML",
     subtitle: "Models, vision & smart automation",
-    accent: "orange",
+    accent: "purple",
     iconKey: "ai",
     status: "Proposed Track",
   },
@@ -197,7 +197,7 @@ export const THEMES_LIST: ThemeCardItem[] = [
     id: "agentic-ai",
     title: "AGENTIC AI",
     subtitle: "Autonomous tools & multi-step workflows",
-    accent: "pink",
+    accent: "green",
     iconKey: "agents",
     status: "Proposed Track",
   },
@@ -205,7 +205,7 @@ export const THEMES_LIST: ThemeCardItem[] = [
     id: "iot-sustainability",
     title: "IOT & GREEN TECH",
     subtitle: "Connected hardware & climate solutions",
-    accent: "yellow",
+    accent: "tangerine",
     iconKey: "iot",
     status: "Proposed Track",
   },
@@ -213,7 +213,7 @@ export const THEMES_LIST: ThemeCardItem[] = [
     id: "healthcare",
     title: "HEALTHCARE",
     subtitle: "Diagnostics, accessibility & wellbeing",
-    accent: "orange",
+    accent: "green",
     iconKey: "health",
     status: "Proposed Track",
   },
@@ -221,7 +221,7 @@ export const THEMES_LIST: ThemeCardItem[] = [
     id: "fintech-web3",
     title: "FINTECH & WEB3",
     subtitle: "Trust layers, payments & digital security",
-    accent: "pink",
+    accent: "purple",
     iconKey: "fintech",
     status: "Proposed Track",
   },
@@ -229,7 +229,7 @@ export const THEMES_LIST: ThemeCardItem[] = [
     id: "open-innovation",
     title: "OPEN INNOVATION",
     subtitle: "Wildcard ideas that break the default",
-    accent: "yellow",
+    accent: "tangerine",
     iconKey: "open",
     status: "Proposed Track",
   },
@@ -264,8 +264,8 @@ export const PRIZE_PODIUM: PrizePodiumItem[] = [
     id: "special-award",
     rankLabel: "Best Fresh Idea",
     amount: "SWAG",
-    sublabel: "Perks announcing soon",
-    tier: "blue",
+    sublabel: "Perks revealing soon",
+    tier: "purple",
     heightClass: "md:mt-14",
   },
 ];
@@ -277,9 +277,9 @@ export const REWARD_CARDS: RewardFlipCard[] = [
     valueLabel: "TBA",
     detailHeading: "REWARD DETAILS",
     description:
-      "Last year's GLITCH 1.0 awarded ₹10,000 in cash prizes. GLITCH 2.0's upgraded prize pool will be revealed before registrations open.",
+      "Last year's GLITCH 1.0 awarded ₹10,000 in cash prizes. GLITCH 2.0's prize pool will be revealed before registrations open.",
     badgeText: "2.0 REVEAL SOON",
-    accent: "yellow",
+    accent: "tangerine",
   },
   {
     id: "cloud-credits",
@@ -289,7 +289,7 @@ export const REWARD_CARDS: RewardFlipCard[] = [
     description:
       "Sponsor-backed credits, tooling licenses, and developer goodies are currently being finalized with Edition 2.0 partners.",
     badgeText: "OPEN FOR SPONSORS",
-    accent: "orange",
+    accent: "purple",
   },
   {
     id: "certificates",
@@ -299,7 +299,7 @@ export const REWARD_CARDS: RewardFlipCard[] = [
     description:
       "Official participation and winner recognition under the Institute Innovation Council (IIC), CMRIT Hyderabad.",
     badgeText: "IIC CMRIT",
-    accent: "pink",
+    accent: "green",
   },
   {
     id: "mentor-access",
@@ -307,9 +307,9 @@ export const REWARD_CARDS: RewardFlipCard[] = [
     valueLabel: "24H",
     detailHeading: "HACKATHON SUPPORT",
     description:
-      "Round-the-clock faculty and mentor check-ins across our proposed 24-hour Hack Till Dawn sprint window.",
+      "Round-the-clock mentor check-ins across our proposed 24-hour Hack Till Dawn sprint window.",
     badgeText: "ON CAMPUS",
-    accent: "yellow",
+    accent: "tangerine",
   },
   {
     id: "swag-kits",
@@ -319,7 +319,7 @@ export const REWARD_CARDS: RewardFlipCard[] = [
     description:
       "Stickers, badges, and GLITCH 2.0 edition collectibles — final kit contents announced with the official brochure.",
     badgeText: "EDITION 02",
-    accent: "orange",
+    accent: "purple",
   },
 ];
 
@@ -327,76 +327,76 @@ export const TIMELINE_STATIONS: TimelineStation[] = [
   {
     id: "registration-starts",
     platform: "PLATFORM 01",
-    accent: "orange",
-    shortBadge: "TBA",
+    accent: "purple",
+    shortBadge: "SOON",
     day: "--",
-    month: "DEC",
-    year: "2026",
+    month: "TBA",
+    year: "2027",
     title: "Registrations Open",
     description:
-      "Official portal opens for CMRGI student teams with eligibility rules and team guidelines.",
-    status: "ANNOUNCING SOON",
+      "Official portal opens soon for CMRGI student teams with eligibility rules and team guidelines.",
+    status: "OPENING SOON",
   },
   {
     id: "theme-reveal",
     platform: "PLATFORM 02",
-    accent: "pink",
+    accent: "green",
     shortBadge: "TBA",
     day: "--",
-    month: "DEC",
-    year: "2026",
+    month: "TBA",
+    year: "2027",
     title: "Themes & Rules Drop",
     description:
       "Final problem tracks, judging rubrics, and submission formats published by IIC CMRIT.",
-    status: "ANNOUNCING SOON",
+    status: "DATES TBA",
   },
   {
     id: "idea-submissions",
     platform: "PLATFORM 03",
-    accent: "yellow",
-    shortBadge: "JAN",
+    accent: "tangerine",
+    shortBadge: "FEB",
     day: "--",
-    month: "JAN",
+    month: "FEB",
     year: "2027",
     title: "Idea Submission Window",
     description:
       "Teams submit their concept pitch decks before the shortlisting cutoff date.",
-    status: "PLANNED · JAN 2027",
+    status: "PLANNED · FEB 2027",
   },
   {
     id: "registration-deadline",
     platform: "PLATFORM 04",
-    accent: "orange",
-    shortBadge: "JAN",
+    accent: "purple",
+    shortBadge: "FEB",
     day: "--",
-    month: "JAN",
+    month: "FEB",
     year: "2027",
     title: "Registration Deadline",
     description:
       "Final call to lock in your squad roster and submit your idea proposal.",
-    status: "PLANNED · JAN 2027",
+    status: "PLANNED · FEB 2027",
   },
   {
     id: "shortlist-announcement",
     platform: "PLATFORM 05",
-    accent: "pink",
-    shortBadge: "JAN",
+    accent: "green",
+    shortBadge: "FEB",
     day: "--",
-    month: "JAN",
+    month: "FEB",
     year: "2027",
     title: "Shortlisted Teams",
     description:
       "Selected teams announced on the portal and @iic_cmrithyd with campus reporting instructions.",
-    status: "PLANNED · JAN 2027",
+    status: "PLANNED · FEB 2027",
     hasBriefDownload: true,
   },
   {
     id: "hacking-starts",
     platform: "PLATFORM 06",
-    accent: "yellow",
+    accent: "tangerine",
     shortBadge: "DAY 1",
     day: "--",
-    month: "JAN",
+    month: "FEB",
     year: "2027",
     title: "Hack Till Dawn Begins",
     description:
@@ -406,10 +406,10 @@ export const TIMELINE_STATIONS: TimelineStation[] = [
   {
     id: "final-submission",
     platform: "PLATFORM 07",
-    accent: "orange",
+    accent: "purple",
     shortBadge: "DAY 2",
     day: "--",
-    month: "JAN",
+    month: "FEB",
     year: "2027",
     title: "Final Code Freeze",
     description:
@@ -419,10 +419,10 @@ export const TIMELINE_STATIONS: TimelineStation[] = [
   {
     id: "final-results",
     platform: "PLATFORM 08",
-    accent: "pink",
+    accent: "green",
     shortBadge: "FINALE",
     day: "--",
-    month: "JAN",
+    month: "FEB",
     year: "2027",
     title: "Demos & Results",
     description:
@@ -432,81 +432,7 @@ export const TIMELINE_STATIONS: TimelineStation[] = [
 ];
 
 export const TEAM_MEMBERS: TeamPerson[] = [
-  // Patrons & IIC Leadership (confirmed from last year's CMRIT poster)
-  {
-    id: "janga-reddy",
-    name: "Dr. M. Janga Reddy",
-    role: "Director",
-    department: "CMRIT Hyderabad",
-    initials: "JR",
-    category: "PATRONS",
-  },
-  {
-    id: "sathyanarayana",
-    name: "Dr. B. Sathyanarayana",
-    role: "Principal & IIC President",
-    department: "CMRIT Hyderabad",
-    initials: "BS",
-    category: "PATRONS",
-  },
-  {
-    id: "pavan-kumar",
-    name: "Prof. P. Pavan Kumar",
-    role: "IIC Vice President",
-    department: "CMRIT Hyderabad",
-    initials: "PK",
-    category: "PATRONS",
-  },
-  {
-    id: "venkat-ramana",
-    name: "Mr. G. Venkat Ramana",
-    role: "IIC Convener",
-    department: "CMRIT Hyderabad",
-    initials: "VR",
-    category: "PATRONS",
-  },
-  // Heads of Departments (from CMRIT poster)
-  {
-    id: "pradeep",
-    name: "Dr. Pradeep",
-    role: "Head of Department",
-    department: "CSE Dept",
-    initials: "PR",
-    category: "FACULTY",
-  },
-  {
-    id: "prakash",
-    name: "Prof. A. Prakash",
-    role: "Head of Department",
-    department: "CSE Dept",
-    initials: "AP",
-    category: "FACULTY",
-  },
-  {
-    id: "srinivas",
-    name: "Dr. P. Srinivas",
-    role: "Head of Department",
-    department: "CSM Dept",
-    initials: "PS",
-    category: "FACULTY",
-  },
-  {
-    id: "nirmal-kumar",
-    name: "Dr. Nirmal Kumar",
-    role: "Head of Department",
-    department: "CSD Dept",
-    initials: "NK",
-    category: "FACULTY",
-  },
-  {
-    id: "niranjan-reddy",
-    name: "Dr. Niranjan Reddy",
-    role: "Head of Department",
-    department: "ECE Dept",
-    initials: "NR",
-    category: "FACULTY",
-  },
-  // Organizing Student Crew placeholders (honest TBA until announced)
+  // Organizing Student Crew
   {
     id: "lead-web",
     name: "Lead Announcing Soon",
@@ -548,7 +474,7 @@ export const TEAM_MEMBERS: TeamPerson[] = [
     id: "jury-1",
     name: "Industry Jury TBA",
     role: "Evaluation Panel",
-    department: "Announcing Jan 2027",
+    department: "Announcing Feb 2027",
     initials: "J1",
     category: "JURY",
   },
@@ -556,7 +482,7 @@ export const TEAM_MEMBERS: TeamPerson[] = [
     id: "jury-2",
     name: "Alumni Mentors TBA",
     role: "Technical Review",
-    department: "Announcing Jan 2027",
+    department: "Announcing Feb 2027",
     initials: "J2",
     category: "JURY",
   },
@@ -567,7 +493,7 @@ export const RUNBOOK_STEPS: RunbookStep[] = [
     number: "01",
     title: "Follow @iic_cmrithyd",
     description:
-      "Turn on notifications for the official registration drop, tentative January 2027 dates, and announcements.",
+      "Turn on notifications for the registration launch, February 2027 dates (TBA), and official updates.",
   },
   {
     number: "02",
@@ -624,7 +550,7 @@ export const FAQ_ITEMS: FAQEntry[] = [
     number: "02",
     question: "When is GLITCH 2.0 happening?",
     answer:
-      "We are currently planning GLITCH 2.0 for January 2027. Exact dates and the full hour-by-hour schedule will be locked in and announced on this site and @iic_cmrithyd.",
+      "We are currently planning GLITCH 2.0 for February 2027. Exact dates and the full hour-by-hour schedule remain TBA and will be announced on this site and @iic_cmrithyd.",
   },
   {
     number: "03",
@@ -636,7 +562,7 @@ export const FAQ_ITEMS: FAQEntry[] = [
     number: "04",
     question: "Who is eligible to participate?",
     answer:
-      "Last year's GLITCH 1.0 was exclusive for CMRGI students. Final eligibility criteria for GLITCH 2.0 will be confirmed with the official registration launch.",
+      "Last year's GLITCH 1.0 was exclusive for CMRGI students. Final eligibility criteria for GLITCH 2.0 will be confirmed when registrations open.",
   },
   {
     number: "05",
@@ -654,12 +580,12 @@ export const FAQ_ITEMS: FAQEntry[] = [
     number: "07",
     question: "What was the prize pool last year?",
     answer:
-      "GLITCH 1.0 (Feb 20–21, 2026) awarded a ₹10,000 cash prize pool. The official GLITCH 2.0 prize pool, sponsor perks, and swag details are announcing soon.",
+      "GLITCH 1.0 (Feb 20–21, 2026) awarded a ₹10,000 cash prize pool. The official GLITCH 2.0 prize pool, sponsor perks, and swag details are revealing soon.",
   },
   {
     number: "08",
     question: "How do we register or partner as a sponsor?",
     answer:
-      "Registrations and Edition 2.0 sponsorship decks are launching soon. Follow @iic_cmrithyd on Instagram for the fastest updates and official contact details.",
+      "Registrations are opening soon and Edition 2.0 sponsorship details are available on request. Follow @iic_cmrithyd on Instagram for updates and official contact details.",
   },
 ];
