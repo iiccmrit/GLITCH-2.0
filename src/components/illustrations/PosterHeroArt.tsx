@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
  * - Soft White / Lime Ivory warped checkerboard frame with Deep Purple offset backing
  * - Bunting pennant flags across top-left
  * - Stacked Ink Black GL / IT / CH panels with Lime Ivory lettering & Deep Purple/Citrus Green offsets
- * - Edition 02 Tangerine sticker pill & FEB 2027 starburst badge
+ * - Edition 02 Tangerine sticker pill & DATE TBA starburst badge
  * - Stick-figure coders, miniature clock, sparkles, comic "!!!", CMRIT venue badge
  * - Functional, keyboard-accessible "HACK TILL DAWN" plate button scrolling to #about
  */
@@ -34,7 +34,7 @@ export default function PosterHeroArt({ className = "" }: { className?: string }
         xmlns="http://www.w3.org/2000/svg"
         className="w-full h-full overflow-visible"
         role="img"
-        aria-label="GLITCH 2.0 illustration featuring stacked GL, IT, CH block panels, Edition 02 badge, February 2027 sticker, stick-figure coders, bunting flags, and analog clock"
+        aria-label="GLITCH 2.0 illustration featuring stacked GL, IT, CH block panels, Edition 02 badge, stick-figure coders, bunting flags, and analog clock"
       >
         <defs>
           <clipPath id="checkerFrame">
@@ -81,7 +81,7 @@ export default function PosterHeroArt({ className = "" }: { className?: string }
           <polygon points="133,69 152,61 147,87" fill="#FF754B" stroke="#202020" strokeWidth="2" />
         </motion.g>
 
-        {/* Citrus Green February 2027 / 24 HRS / Edition 02 Badge */}
+        {/* Citrus Green DATE TBA / 24 HRS / Edition 02 Badge */}
         <motion.g
           initial={{ rotate: 10 }}
           animate={{ rotate: [10, 14, 10], scale: [1, 1.04, 1] }}
@@ -100,7 +100,7 @@ export default function PosterHeroArt({ className = "" }: { className?: string }
             fontWeight="900"
             fontFamily="var(--font-outfit), sans-serif"
           >
-            FEB 2027
+            DATE TBA
           </text>
           <text
             x="442"

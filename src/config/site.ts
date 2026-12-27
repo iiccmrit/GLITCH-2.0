@@ -15,9 +15,9 @@ export const SITE_CONFIG = {
   tagline: "Hack Till Dawn.",
   title: "GLITCH 2.0 — 24-Hour Hackathon | IIC CMRIT Hyderabad",
   description:
-    "GLITCH 2.0 is the second edition of the 24-hour innovation hackathon presented by the Institute Innovation Council (IIC), CMR Institute of Technology, Hyderabad. Planned for February 2027.",
+    "GLITCH 2.0 is a two-round, 24-hour offline innovation hackathon presented by the Institute Innovation Council (IIC), CMR Institute of Technology, Hyderabad. Registrations open in the first week of January 2027. Round 01 (PPT idea submission) is free; shortlisted participants pay ₹650 per participant for Round 02. Final round date reveal coming soon.",
   shortDescription:
-    "24-hour innovation hackathon by IIC, CMR Institute of Technology, Hyderabad. Planned for February 2027 — registrations opening soon.",
+    "Two-round 24-hour offline hackathon at CMRIT Hyderabad. Registrations open in the first week of January 2027. Final round — date reveal coming soon.",
   locale: "en_IN",
   language: "en",
   themeColor: "#F1F0D5",
@@ -26,6 +26,10 @@ export const SITE_CONFIG = {
   organizerShortName: "IIC CMRIT",
   instagramHandle: "@iic_cmrithyd",
   instagramUrl: "https://www.instagram.com/iic_cmrithyd/",
+  linkedinUrl: "https://www.linkedin.com/in/iic-cmrit",
+  youtubeHandle: "@IICCMRIT",
+  youtubeUrl: "https://www.youtube.com/@IICCMRIT",
+  contactEmail: "iiccmrit@cmritonline.ac.in",
   keywords: [
     "GLITCH 2.0",
     "GLITCH hackathon",

@@ -31,7 +31,7 @@ const COLUMNS: TileData[][] = [
     { id: "c3-1", bg: "bg-lime-ivory-deep", text: "text-ink", border: "border-ink/25", label: "CMRGI", sub: "STUDENT CREW", height: "h-44", pattern: "checker" },
     { id: "c3-2", bg: "bg-citrus-green", text: "text-ink", border: "border-ink", label: "IDEA →", sub: "PROTOTYPE", height: "h-56", pattern: "grid" },
     { id: "c3-3", bg: "bg-deep-purple", text: "text-lime-ivory", border: "border-ink", label: "DAWN", sub: "DEMO MORNING", height: "h-48", pattern: "stars" },
-    { id: "c3-4", bg: "bg-soft-white", text: "text-ink", border: "border-ink/25", label: "2.0", sub: "FEB 2027", height: "h-56", pattern: "checker" },
+    { id: "c3-4", bg: "bg-soft-white", text: "text-ink", border: "border-ink/25", label: "2.0", sub: "STAY TUNED", height: "h-56", pattern: "checker" },
   ],
   [
     { id: "c4-1", bg: "bg-muted-purple", text: "text-ink", border: "border-ink", label: "SQUADS", sub: "LATE NIGHT SPRINTS", height: "h-56", pattern: "grid" },
@@ -152,7 +152,7 @@ export default function MemoriesWall() {
           transition={{ duration: 0.5, delay: 0.5 }}
           className="mt-4 px-4 py-1.5 rounded-full bg-ink text-citrus-green font-mono text-[11px] font-bold uppercase tracking-[0.2em] border-2 border-soft-white brutal-shadow-purple"
         >
-          Throwback to GLITCH 1.0 · Next Stop Feb 2027
+          Throwback to GLITCH 1.0 · Final Round — Date Reveal Coming Soon
         </motion.span>
       </div>
     </section>

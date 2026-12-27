@@ -139,7 +139,7 @@ export default function PrizesSection() {
             barColor="ink"
             textColor="ink"
             onGreen
-            subtitle="GLITCH 1.0 awarded ₹10,000 in cash — GLITCH 2.0 prize pool revealing soon!"
+            subtitle="Total prize pool: ₹45,000 (T&C applies) — Winner ₹20,000 · 1st Runner Up ₹15,000 · 2nd Runner Up ₹10,000."
             subtitleClassName="text-ink/85"
           />
 

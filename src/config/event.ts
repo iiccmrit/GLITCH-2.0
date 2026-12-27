@@ -3,9 +3,11 @@
  *
  * Last year's poster facts (GLITCH 1.0, Feb 20–21 2026) are kept clearly separated in
  * `EDITION_1_ARCHIVE` so unconfirmed GLITCH 2.0 details stay honestly labeled.
+ *
+ * Confidential date policy: exact final-round dates are NOT stored or exposed here.
  */
 
-export const UNCONFIRMED_LABEL = "Opening Soon";
+export const UNCONFIRMED_LABEL = "Coming Soon";
 
 export type StationAccent = "purple" | "green" | "tangerine";
 
@@ -81,10 +83,11 @@ export const EVENT_CONFIG = {
   edition: "Second Edition",
   editionCode: "2.0",
   subtitlePixel: "HACK TILL DAWN",
-  formatLabel: "A 24 HOUR HACKATHON",
-  tentativeDateBanner: "FEBRUARY 2027 · DATES TBA",
+  formatLabel: "24-HOUR OFFLINE HACKATHON",
+  tentativeDateBanner: "FINAL ROUND — DATE REVEAL COMING SOON.",
   registrationStatus: "REGISTRATIONS OPENING SOON",
-  eligibilityBadge: "Exclusive for CMRGI Students!",
+  registrationWindow: "Registrations open in the first week of January 2027.",
+  eligibilityBadge: "TEAM SIZE: 2–4 MEMBERS · ROUND 01 FREE",
   organizer: {
     institution: "CMR Institute of Technology",
     institutionShort: "CMRIT",
@@ -93,6 +96,10 @@ export const EVENT_CONFIG = {
     shortName: "IIC",
     handle: "@iic_cmrithyd",
     instagramUrl: "https://www.instagram.com/iic_cmrithyd/",
+    linkedinHandle: "iic-cmrit",
+    linkedinUrl: "https://www.linkedin.com/in/iic-cmrit",
+    youtubeHandle: "@IICCMRIT",
+    youtubeUrl: "https://www.youtube.com/@IICCMRIT",
     addressLines: [
       "CMR Institute of Technology",
       "Kandlakoya, Medchal Road",
@@ -102,12 +109,12 @@ export const EVENT_CONFIG = {
       "https://maps.google.com/maps?q=CMR%20Institute%20of%20Technology%20Kandlakoya%20Hyderabad&t=&z=14&ie=UTF8&iwloc=&output=embed",
   },
   dates: {
-    displayLabel: "February 2027 (Dates TBA)",
+    displayLabel: "Final Round — Date Reveal Coming Soon.",
     startIso: null as string | null,
     endIso: null as string | null,
   },
   venue: {
-    name: "CMRIT Campus, Hyderabad",
+    name: "CMR Institute of Technology, Hyderabad",
     shortName: "CMRIT",
     city: "Hyderabad",
     region: "Telangana",
@@ -115,19 +122,32 @@ export const EVENT_CONFIG = {
   },
   participation: {
     registrationUrl: null as string | null,
-    teamSizeLabel: UNCONFIRMED_LABEL,
-    feeLabel: UNCONFIRMED_LABEL,
+    teamSizeLabel: "2–4 Members",
+    teamSizeNote: "Have a larger group? We encourage you to participate by forming two separate teams.",
+    round1FeeLabel: "FREE ENTRY",
+    round2FeeLabel: "₹650 PER PARTICIPANT",
+    feeLabel: "Round 01 Free · Round 02 ₹650 per participant",
+  },
+  accommodation: {
+    headline: "TRAVELLING FROM ANOTHER STATE? WE'VE GOT YOU COVERED.",
+    body: "Accommodation facilities will be available for participants travelling from other states.",
+    subnote: "Accommodation pricing and booking details will be disclosed soon.",
+    badge: "ACCOMMODATION AVAILABLE · PRICE ANNOUNCEMENT COMING SOON.",
   },
   contact: {
-    generalEmail: null as string | null,
-    sponsorEmail: null as string | null,
+    generalEmail: "iiccmrit@cmritonline.ac.in",
+    sponsorEmail: "iiccmrit@cmritonline.ac.in",
   },
   marqueeItems: [
-    "GLITCH 2.0 COMING FEBRUARY 2027",
-    "24-HOUR INNOVATION HACKATHON",
-    "HACK TILL DAWN",
-    "CMRIT HYDERABAD — IIC PRESENTS",
+    "REGISTRATIONS OPEN IN THE FIRST WEEK OF JANUARY 2027",
     "REGISTRATIONS OPENING SOON",
+    "₹45,000 PRIZE POOL (T&C APPLIES)",
+    "ROUND 01: FREE PPT IDEA SUBMISSION",
+    "ROUND 02: 24-HOUR OFFLINE FINALS · ₹650 PER PARTICIPANT",
+    "TEAM SIZE: 2–4 MEMBERS",
+    "FINAL ROUND — DATE REVEAL COMING SOON",
+    "CMRIT HYDERABAD — IIC PRESENTS",
+    "HACK TILL DAWN",
   ],
 } as const;
 
@@ -142,23 +162,23 @@ export const EDITION_1_ARCHIVE = {
   highlights: [
     {
       label: "Format",
-      value: "24-Hour Overnight Sprint",
-      note: "Hack Till Dawn edition hosted at CMRIT",
+      value: "24-Hour Offline Finals",
+      note: "Two-round Hack Till Dawn edition at CMRIT",
     },
     {
       label: "Prize Pool (1.0)",
       value: "₹10,000 Cash Prize",
-      note: "GLITCH 2.0 prize pool revealing soon",
+      note: "GLITCH 2.0: ₹45,000 (T&C applies)",
     },
     {
-      label: "Community",
-      value: "CMRGI Builders",
-      note: "Student coders, designers & problem solvers",
+      label: "Team Size (2.0)",
+      value: "2–4 Members",
+      note: "Larger groups can form two separate teams",
     },
     {
-      label: "Organized By",
-      value: "IIC · CMRIT",
-      note: "Institute Innovation Council (@iic_cmrithyd)",
+      label: "Round 01 / 02",
+      value: "Free → ₹650 / Person",
+      note: "₹650 applies only to shortlisted finalists",
     },
   ],
   archiveRecords: [
@@ -169,7 +189,7 @@ export const EDITION_1_ARCHIVE = {
     { code: "G1-05", title: "Western Wings", meta: "Edition 1.0 event sponsor", tag: "SPONSOR" },
     { code: "G1-06", title: "Ivy Overseas", meta: "Edition 1.0 study visa partner", tag: "SPONSOR" },
     { code: "G1-07", title: "IIC CMRIT", meta: "Institute Innovation Council, CMRIT Hyderabad", tag: "ORGANIZER" },
-    { code: "G2-00", title: "GLITCH 2.0 Registrations", meta: "February 2027 · Dates TBA · Opening Soon", tag: "UPCOMING" },
+    { code: "G2-00", title: "GLITCH 2.0 Registrations", meta: "First week of January 2027 · Final round date reveal coming soon", tag: "UPCOMING" },
   ],
 } as const;
 
@@ -188,50 +208,50 @@ export const THEMES_LIST: ThemeCardItem[] = [
   {
     id: "ai-ml",
     title: "AI / ML",
-    subtitle: "Models, vision & smart automation",
+    subtitle: "Challenge statement releasing in phased drop.",
     accent: "purple",
     iconKey: "ai",
-    status: "Proposed Track",
+    status: "COMING SOON",
   },
   {
     id: "agentic-ai",
     title: "AGENTIC AI",
-    subtitle: "Autonomous tools & multi-step workflows",
+    subtitle: "Challenge statement releasing in phased drop.",
     accent: "green",
     iconKey: "agents",
-    status: "Proposed Track",
+    status: "COMING SOON",
   },
   {
     id: "iot-sustainability",
     title: "IOT & GREEN TECH",
-    subtitle: "Connected hardware & climate solutions",
+    subtitle: "Challenge statement releasing in phased drop.",
     accent: "tangerine",
     iconKey: "iot",
-    status: "Proposed Track",
+    status: "COMING SOON",
   },
   {
     id: "healthcare",
     title: "HEALTHCARE",
-    subtitle: "Diagnostics, accessibility & wellbeing",
+    subtitle: "Challenge statement releasing in phased drop.",
     accent: "green",
     iconKey: "health",
-    status: "Proposed Track",
+    status: "COMING SOON",
   },
   {
     id: "fintech-web3",
     title: "FINTECH & WEB3",
-    subtitle: "Trust layers, payments & digital security",
+    subtitle: "Challenge statement releasing in phased drop.",
     accent: "purple",
     iconKey: "fintech",
-    status: "Proposed Track",
+    status: "COMING SOON",
   },
   {
     id: "open-innovation",
     title: "OPEN INNOVATION",
-    subtitle: "Wildcard ideas that break the default",
+    subtitle: "Propose and submit your own innovative idea via PPT.",
     accent: "tangerine",
     iconKey: "open",
-    status: "Proposed Track",
+    status: "BRING YOUR IDEA",
   },
 ];
 
@@ -239,24 +259,24 @@ export const PRIZE_PODIUM: PrizePodiumItem[] = [
   {
     id: "runner-up-1",
     rankLabel: "1st Runner Up",
-    amount: "TBA",
-    sublabel: "Revealing soon",
+    amount: "₹15,000",
+    sublabel: "T&C applies",
     tier: "silver",
     heightClass: "md:mt-10",
   },
   {
     id: "winner",
     rankLabel: "Grand Winner",
-    amount: "₹10K+",
-    sublabel: "1.0 benchmark · 2.0 TBA",
+    amount: "₹20,000",
+    sublabel: "T&C applies",
     tier: "gold",
     heightClass: "md:mt-0",
   },
   {
     id: "runner-up-2",
     rankLabel: "2nd Runner Up",
-    amount: "TBA",
-    sublabel: "Revealing soon",
+    amount: "₹10,000",
+    sublabel: "T&C applies",
     tier: "bronze",
     heightClass: "md:mt-12",
   },
@@ -274,11 +294,11 @@ export const REWARD_CARDS: RewardFlipCard[] = [
   {
     id: "cash-pool",
     brand: "Cash Pool",
-    valueLabel: "TBA",
+    valueLabel: "₹45K",
     detailHeading: "REWARD DETAILS",
     description:
-      "Last year's GLITCH 1.0 awarded ₹10,000 in cash prizes. GLITCH 2.0's prize pool will be revealed before registrations open.",
-    badgeText: "2.0 REVEAL SOON",
+      "₹45,000 total cash prize pool (T&C applies): Winner ₹20,000, 1st Runner Up ₹15,000, and 2nd Runner Up ₹10,000.",
+    badgeText: "T&C APPLIES",
     accent: "tangerine",
   },
   {
@@ -307,7 +327,7 @@ export const REWARD_CARDS: RewardFlipCard[] = [
     valueLabel: "24H",
     detailHeading: "HACKATHON SUPPORT",
     description:
-      "Round-the-clock mentor check-ins across our proposed 24-hour Hack Till Dawn sprint window.",
+      "Round-the-clock mentor check-ins across the offline 24-hour Hack Till Dawn final round at CMRIT Hyderabad.",
     badgeText: "ON CAMPUS",
     accent: "tangerine",
   },
@@ -328,93 +348,93 @@ export const TIMELINE_STATIONS: TimelineStation[] = [
     id: "registration-starts",
     platform: "PLATFORM 01",
     accent: "purple",
-    shortBadge: "SOON",
-    day: "--",
-    month: "TBA",
+    shortBadge: "JAN W1",
+    day: "W1",
+    month: "JAN",
     year: "2027",
     title: "Registrations Open",
     description:
-      "Official portal opens soon for CMRGI student teams with eligibility rules and team guidelines.",
-    status: "OPENING SOON",
+      "Registrations open in the first week of January 2027. Build your team with 2–4 members (larger groups can form two separate teams).",
+    status: "REGISTRATIONS OPENING SOON",
   },
   {
-    id: "theme-reveal",
+    id: "problem-drop",
     platform: "PLATFORM 02",
     accent: "green",
-    shortBadge: "TBA",
+    shortBadge: "DROP",
     day: "--",
     month: "TBA",
-    year: "2027",
-    title: "Themes & Rules Drop",
+    year: "TBA",
+    title: "Glitch Problem Drop",
     description:
-      "Final problem tracks, judging rubrics, and submission formats published by IIC CMRIT.",
-    status: "DATES TBA",
+      "Not all challenges are revealed at once. Organizer problem statements release in phases during registration — or bring your own idea.",
+    status: "COMING SOON",
   },
   {
-    id: "idea-submissions",
+    id: "round-1-submission",
     platform: "PLATFORM 03",
     accent: "tangerine",
-    shortBadge: "FEB",
+    shortBadge: "FREE",
     day: "--",
-    month: "FEB",
-    year: "2027",
-    title: "Idea Submission Window",
+    month: "TBA",
+    year: "TBA",
+    title: "Round 01 — Idea Submission",
     description:
-      "Teams submit their concept pitch decks before the shortlisting cutoff date.",
-    status: "PLANNED · FEB 2027",
+      "Free entry. Submit your own innovative idea or a released problem statement via a PowerPoint presentation (PPT).",
+    status: "FREE ENTRY",
   },
   {
-    id: "registration-deadline",
+    id: "evaluation-review",
     platform: "PLATFORM 04",
     accent: "purple",
-    shortBadge: "FEB",
+    shortBadge: "EVAL",
     day: "--",
-    month: "FEB",
-    year: "2027",
-    title: "Registration Deadline",
+    month: "TBA",
+    year: "TBA",
+    title: "Evaluation & Review",
     description:
-      "Final call to lock in your squad roster and submit your idea proposal.",
-    status: "PLANNED · FEB 2027",
+      "Organizers evaluate all PPT submissions. Initial registration does not automatically guarantee final-round participation.",
+    status: "PPT EVALUATION",
   },
   {
     id: "shortlist-announcement",
     platform: "PLATFORM 05",
     accent: "green",
-    shortBadge: "FEB",
+    shortBadge: "LIST",
     day: "--",
-    month: "FEB",
-    year: "2027",
-    title: "Shortlisted Teams",
+    month: "TBA",
+    year: "TBA",
+    title: "Shortlisted Participants",
     description:
-      "Selected teams announced on the portal and @iic_cmrithyd with campus reporting instructions.",
-    status: "PLANNED · FEB 2027",
+      "Selected participants are shortlisted for the final round and notified via official GLITCH 2.0 channels.",
+    status: "SHORTLISTING",
     hasBriefDownload: true,
   },
   {
-    id: "hacking-starts",
+    id: "final-confirmation",
     platform: "PLATFORM 06",
     accent: "tangerine",
-    shortBadge: "DAY 1",
+    shortBadge: "₹650",
     day: "--",
-    month: "FEB",
-    year: "2027",
-    title: "Hack Till Dawn Begins",
+    month: "TBA",
+    year: "TBA",
+    title: "Confirm Final Round Spot",
     description:
-      "Check-in at CMRIT Campus and kick off the 24-hour continuous build marathon.",
-    status: "24-HOUR SPRINT",
+      "Only shortlisted participants confirm their spot and pay ₹650 per participant (not per team) for the finals.",
+    status: "₹650 PER PARTICIPANT",
   },
   {
-    id: "final-submission",
+    id: "round-2-finals",
     platform: "PLATFORM 07",
     accent: "purple",
-    shortBadge: "DAY 2",
+    shortBadge: "24 HRS",
     day: "--",
-    month: "FEB",
-    year: "2027",
-    title: "Final Code Freeze",
+    month: "TBA",
+    year: "TBA",
+    title: "Round 02 — Final 24 Hours",
     description:
-      "Push final repos, demo videos, and pitch decks before the morning clock hits zero.",
-    status: "DAY 2 MORNING",
+      "24-hour offline hackathon at CMR Institute of Technology, Hyderabad. Earn your place. Build your solution. Hack Till Dawn.",
+    status: "DATE REVEAL COMING SOON",
   },
   {
     id: "final-results",
@@ -422,12 +442,12 @@ export const TIMELINE_STATIONS: TimelineStation[] = [
     accent: "green",
     shortBadge: "FINALE",
     day: "--",
-    month: "FEB",
-    year: "2027",
-    title: "Demos & Results",
+    month: "TBA",
+    year: "TBA",
+    title: "Demos & Closing",
     description:
-      "Live jury demos, awards ceremony, and crowning the GLITCH 2.0 champions.",
-    status: "CLOSING CEREMONY",
+      "Live demos at CMRIT Hyderabad. Out-of-state accommodation available — pricing announcement coming soon.",
+    status: "STAY TUNED",
   },
 ];
 
@@ -474,7 +494,7 @@ export const TEAM_MEMBERS: TeamPerson[] = [
     id: "jury-1",
     name: "Industry Jury TBA",
     role: "Evaluation Panel",
-    department: "Announcing Feb 2027",
+    department: "Announcing Soon",
     initials: "J1",
     category: "JURY",
   },
@@ -482,7 +502,7 @@ export const TEAM_MEMBERS: TeamPerson[] = [
     id: "jury-2",
     name: "Alumni Mentors TBA",
     role: "Technical Review",
-    department: "Announcing Feb 2027",
+    department: "Announcing Soon",
     initials: "J2",
     category: "JURY",
   },
@@ -491,101 +511,119 @@ export const TEAM_MEMBERS: TeamPerson[] = [
 export const RUNBOOK_STEPS: RunbookStep[] = [
   {
     number: "01",
-    title: "Follow @iic_cmrithyd",
+    title: "Register for GLITCH 2.0",
     description:
-      "Turn on notifications for the registration launch, February 2027 dates (TBA), and official updates.",
+      "Registrations open in the first week of January 2027. Build your team with 2–4 members. Have a larger group? We encourage you to participate by forming two separate teams.",
   },
   {
     number: "02",
-    title: "Form Your Squad",
+    title: "Choose Idea or Problem Drop",
     description:
-      "Gather builders, designers, and problem-solvers. Exact team size limits will be confirmed when registration opens.",
+      "Option A: Bring your own innovative idea. Option B: Choose from organizer-provided problem statements released in phases during registration.",
   },
   {
     number: "03",
-    title: "Pick a Proposed Track",
+    title: "Prepare & Submit Your PPT",
     description:
-      "Explore AI/ML, Agentic AI, IoT & Green Tech, Healthcare, FinTech & Web3, or Open Innovation.",
+      "Round 01 — Idea Submission is completely free. Bring your idea, present your innovation via a PowerPoint presentation, and get shortlisted for the finals.",
   },
   {
     number: "04",
-    title: "Draft Your Idea Pitch",
+    title: "Organizers Evaluate Submissions",
     description:
-      "Prepare a concise problem statement, technical architecture, and prototype plan for shortlisting if applicable.",
+      "Every submitted PPT is reviewed by organizers. Initial registration does not automatically guarantee final-round participation.",
   },
   {
     number: "05",
-    title: "Submit Before Deadline",
+    title: "Shortlisted Participants Advance",
     description:
-      "Complete the official form before the cutoff date listed on Platform 04 of the railway timeline.",
+      "Selected participants are shortlisted for Round 02 — the offline 24-hour final hackathon at CMR Institute of Technology, Hyderabad.",
   },
   {
     number: "06",
-    title: "Shortlist Confirmation",
+    title: "Confirm & Pay ₹650 Per Participant",
     description:
-      "Watch for selected squad announcements and venue check-in instructions for CMRIT Campus.",
+      "Shortlisted participants confirm their participation and pay ₹650 per individual participant (not per team) to lock in their final-round seat.",
   },
   {
     number: "07",
-    title: "Hack Till Dawn (24 Hrs)",
+    title: "Out-of-State Accommodation",
     description:
-      "Arrive with chargers, laptops, and fresh caffeine energy for the overnight sprint at CMRIT.",
+      "Travelling from another state? Accommodation facilities will be available. Pricing and booking details will be disclosed soon (not included in ₹650).",
   },
   {
     number: "08",
-    title: "Demo & Win",
+    title: "Round 02 — The Final 24 Hours",
     description:
-      "Present your working prototype to the judging panel and compete for GLITCH 2.0 honors.",
+      "Earn your place. Build your solution. Hack Till Dawn at CMRIT Hyderabad. Final Round — date reveal coming soon.",
   },
 ];
 
 export const FAQ_ITEMS: FAQEntry[] = [
   {
     number: "01",
-    question: "What is GLITCH 2.0?",
+    question: "When do registrations open?",
     answer:
-      "GLITCH 2.0 is the second edition of the 24-hour 'Hack Till Dawn' innovation hackathon organized by the Institute Innovation Council (IIC) at CMR Institute of Technology (CMRIT), Hyderabad.",
+      "Registrations are scheduled to open in the first week of January 2027.",
   },
   {
     number: "02",
-    question: "When is GLITCH 2.0 happening?",
+    question: "Is there a registration fee?",
     answer:
-      "We are currently planning GLITCH 2.0 for February 2027. Exact dates and the full hour-by-hour schedule remain TBA and will be announced on this site and @iic_cmrithyd.",
+      "The initial idea submission round is free. Shortlisted participants advancing to the final round pay ₹650 per participant.",
   },
   {
     number: "03",
-    question: "Where will the hackathon take place?",
+    question: "What is the team size?",
     answer:
-      "CMR Institute of Technology (CMRIT) Campus, Kandlakoya, Medchal Road, Hyderabad, Telangana 501401.",
+      "Each team must consist of 2–4 members. Larger groups are encouraged to participate by forming two separate teams.",
   },
   {
     number: "04",
-    question: "Who is eligible to participate?",
+    question: "What is the first round?",
     answer:
-      "Last year's GLITCH 1.0 was exclusive for CMRGI students. Final eligibility criteria for GLITCH 2.0 will be confirmed when registrations open.",
+      "Participants submit their innovative ideas through a PowerPoint presentation for evaluation and shortlisting.",
   },
   {
     number: "05",
-    question: "How long is the hackathon?",
+    question: "Can we bring our own idea?",
     answer:
-      "Following last year's signature format, GLITCH is a 24-hour 'Hack Till Dawn' sprint designed for focused prototyping and live morning demos.",
+      "Yes. Participants can propose their own innovative ideas.",
   },
   {
     number: "06",
-    question: "What are the tracks and themes?",
+    question: "Will GLITCH provide problem statements?",
     answer:
-      "Six proposed focus areas are listed in the Themes section (AI/ML, Agentic AI, IoT & Green Tech, Healthcare, FinTech & Web3, and Open Innovation). Final problem statements will be revealed before kickoff.",
+      "Yes. Organizers will release problem statements in phases during the registration period.",
   },
   {
     number: "07",
-    question: "What was the prize pool last year?",
+    question: "What happens after idea submission?",
     answer:
-      "GLITCH 1.0 (Feb 20–21, 2026) awarded a ₹10,000 cash prize pool. The official GLITCH 2.0 prize pool, sponsor perks, and swag details are revealing soon.",
+      "Ideas are evaluated, and shortlisted participants advance to the final round.",
   },
   {
     number: "08",
-    question: "How do we register or partner as a sponsor?",
+    question: "Where will the final round happen?",
     answer:
-      "Registrations are opening soon and Edition 2.0 sponsorship details are available on request. Follow @iic_cmrithyd on Instagram for updates and official contact details.",
+      "The final round is an offline 24-hour hackathon at CMR Institute of Technology, Hyderabad.",
+  },
+  {
+    number: "09",
+    question: "What is the final-round fee?",
+    answer:
+      "₹650 per participant, applicable only to shortlisted participants participating in the final round.",
+  },
+  {
+    number: "10",
+    question: "When is the final round?",
+    answer:
+      "The exact dates will be revealed after registrations open.",
+  },
+  {
+    number: "11",
+    question: "Will accommodation be available?",
+    answer:
+      "Accommodation will be available for participants travelling from other states. Pricing and booking details will be announced soon.",
   },
 ];

@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Handshake } from "lucide-react";
+import { Handshake, Mail } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { EDITION_1_ARCHIVE, EVENT_CONFIG } from "@/config/event";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -35,7 +35,7 @@ export default function SponsorsSection() {
             title="SPONSORS"
             barColor="purple"
             textColor="ink"
-            subtitle="Partner with CMRIT's flagship 24-hour student hackathon for February 2027."
+            subtitle="Partner with CMRIT's flagship two-round, 24-hour offline hackathon — Final Round date reveal coming soon."
             subtitleClassName="text-ink/75"
           />
 
@@ -54,17 +54,26 @@ export default function SponsorsSection() {
             </div>
             <p className="mt-2 text-sm text-ink/80 max-w-md mx-auto leading-relaxed font-medium">
               Partner opportunities for GLITCH 2.0 are open. Reach out to IIC
-              CMRIT via Instagram for our official brochure.
+              CMRIT via email or Instagram for our official brochure.
             </p>
-            <a
-              href={EVENT_CONFIG.organizer.instagramUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-deep-purple text-soft-white border-2 border-ink brutal-shadow-sm font-mono text-xs font-bold uppercase tracking-[0.15em] hover:bg-citrus-green hover:text-ink transition-colors"
-            >
-              <InstagramIcon className="w-4 h-4" />
-              <span>DM {EVENT_CONFIG.organizer.handle}</span>
-            </a>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href={`mailto:${EVENT_CONFIG.contact.sponsorEmail}`}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-deep-purple text-soft-white border-2 border-ink brutal-shadow-sm font-mono text-xs font-bold uppercase tracking-[0.12em] hover:bg-citrus-green hover:text-ink transition-colors"
+              >
+                <Mail className="w-4 h-4" />
+                <span>{EVENT_CONFIG.contact.sponsorEmail}</span>
+              </a>
+              <a
+                href={EVENT_CONFIG.organizer.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-soft-white text-ink border-2 border-ink brutal-shadow-sm font-mono text-xs font-bold uppercase tracking-[0.15em] hover:bg-tangerine hover:text-ink transition-colors"
+              >
+                <InstagramIcon className="w-4 h-4" />
+                <span>DM {EVENT_CONFIG.organizer.handle}</span>
+              </a>
+            </div>
           </motion.div>
 
           <TierDivider label="GLITCH 1.0 PAST SPONSORS" />

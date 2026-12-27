@@ -1,6 +1,6 @@
 import React from "react";
-import { MapPin } from "lucide-react";
-import { InstagramIcon } from "@/components/ui/SocialIcons";
+import { Mail, MapPin } from "lucide-react";
+import { InstagramIcon, LinkedinIcon, YoutubeIcon } from "@/components/ui/SocialIcons";
 import { EVENT_CONFIG } from "@/config/event";
 
 /**
@@ -36,9 +36,16 @@ export default function Footer() {
                 CONTACT
               </h3>
               <p className="mt-1.5 text-sm text-lime-ivory/80 leading-relaxed">
-                Registrations opening soon. Official email &amp; student
-                coordinator contact details will be published here.
+                Registrations open in the first week of January 2027. Reach out
+                for event or sponsorship inquiries:
               </p>
+              <a
+                href={`mailto:${EVENT_CONFIG.contact.generalEmail}`}
+                className="mt-2 inline-flex items-center gap-2 text-sm font-semibold text-citrus-green underline underline-offset-4 hover:text-tangerine transition-colors break-all"
+              >
+                <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>{EVENT_CONFIG.contact.generalEmail}</span>
+              </a>
             </div>
 
             <div>
@@ -92,7 +99,7 @@ export default function Footer() {
               </address>
               <div className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-tangerine font-bold">
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>Planned: February 2027 · Dates TBA</span>
+                <span>FINAL ROUND — DATE REVEAL COMING SOON.</span>
               </div>
             </div>
 
@@ -100,15 +107,35 @@ export default function Footer() {
               <h3 className="font-display text-xl uppercase text-citrus-green mb-3">
                 JOIN US
               </h3>
-              <a
-                href={EVENT_CONFIG.organizer.instagramUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-deep-purple text-soft-white font-mono text-xs font-bold uppercase tracking-[0.16em] border-2 border-soft-white hover:bg-citrus-green hover:text-ink hover:border-ink transition-colors"
-              >
-                <InstagramIcon className="w-4 h-4" />
-                <span>{EVENT_CONFIG.organizer.handle}</span>
-              </a>
+              <div className="flex flex-wrap lg:justify-end gap-2.5">
+                <a
+                  href={EVENT_CONFIG.organizer.instagramUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-deep-purple text-soft-white font-mono text-xs font-bold uppercase tracking-[0.14em] border-2 border-soft-white hover:bg-citrus-green hover:text-ink hover:border-ink transition-colors"
+                >
+                  <InstagramIcon className="w-4 h-4" />
+                  <span>{EVENT_CONFIG.organizer.handle}</span>
+                </a>
+                <a
+                  href={EVENT_CONFIG.organizer.linkedinUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ink-soft text-lime-ivory font-mono text-xs font-bold uppercase tracking-[0.14em] border-2 border-muted-purple hover:bg-deep-purple hover:text-soft-white transition-colors"
+                >
+                  <LinkedinIcon className="w-4 h-4" />
+                  <span>LinkedIn</span>
+                </a>
+                <a
+                  href={EVENT_CONFIG.organizer.youtubeUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-ink-soft text-lime-ivory font-mono text-xs font-bold uppercase tracking-[0.14em] border-2 border-tangerine hover:bg-tangerine hover:text-ink transition-colors"
+                >
+                  <YoutubeIcon className="w-4 h-4" />
+                  <span>YouTube</span>
+                </a>
+              </div>
             </div>
           </div>
         </div>

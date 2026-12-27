@@ -102,7 +102,7 @@ export default function OpenGraphImage() {
               display: "flex",
             }}
           >
-            HACK TILL DAWN — FEBRUARY 2027
+            HACK TILL DAWN · 24-HOUR OFFLINE FINALS
           </div>
         </div>
 
@@ -128,7 +128,7 @@ export default function OpenGraphImage() {
               borderRadius: 999,
             }}
           >
-            OPENING SOON · DATES TBA
+            REGS: FIRST WEEK OF JAN 2027 · DATES TBA
           </span>
         </div>
       </div>

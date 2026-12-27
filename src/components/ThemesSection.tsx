@@ -44,9 +44,36 @@ export default function ThemesSection() {
           title="THEMES"
           barColor="ink"
           textColor="ink"
-          subtitle="Proposed focus tracks for GLITCH 2.0 — final problem statements will drop before registrations open."
+          subtitle="Not all challenges are revealed at once. Stay tuned as GLITCH 2.0 releases problem statements in phases. Explore the challenges, discover opportunities and choose the problem you want to solve."
           subtitleClassName="text-ink/80"
         />
+
+        {/* Two Ways to Enter Round 01 (Option A / Option B) */}
+        <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
+          <div className="rounded-2xl bg-soft-white border-[3px] border-ink brutal-shadow-sm p-5 sm:p-6">
+            <span className="inline-block px-2.5 py-0.5 rounded-full bg-tangerine border-[1.5px] border-ink font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
+              OPTION A
+            </span>
+            <h3 className="mt-2.5 font-display text-xl sm:text-2xl uppercase text-ink">
+              Bring Your Own Idea
+            </h3>
+            <p className="mt-1.5 text-sm text-ink/80 font-medium leading-relaxed">
+              Propose and submit your own innovative idea via a PowerPoint presentation in Round 01 (free entry).
+            </p>
+          </div>
+
+          <div className="rounded-2xl bg-citrus-green border-[3px] border-ink brutal-shadow-sm p-5 sm:p-6">
+            <span className="inline-block px-2.5 py-0.5 rounded-full bg-deep-purple border-[1.5px] border-ink font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-soft-white">
+              OPTION B · COMING SOON
+            </span>
+            <h3 className="mt-2.5 font-display text-xl sm:text-2xl uppercase text-ink">
+              Glitch Problem Drop
+            </h3>
+            <p className="mt-1.5 text-sm text-ink/90 font-medium leading-relaxed">
+              Organizers will provide problem statements released progressively in phases during the registration period.
+            </p>
+          </div>
+        </div>
 
         <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-7 gap-y-11">
           {THEMES_LIST.map((theme, idx) => {

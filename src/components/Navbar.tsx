@@ -2,8 +2,8 @@
 
 import React, { useEffect, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { MapPin, Menu, Plus, X } from "lucide-react";
-import { InstagramIcon } from "@/components/ui/SocialIcons";
+import { Mail, MapPin, Menu, Plus, X } from "lucide-react";
+import { InstagramIcon, LinkedinIcon, YoutubeIcon } from "@/components/ui/SocialIcons";
 import { EVENT_CONFIG, NAV_ITEMS } from "@/config/event";
 
 /**
@@ -253,7 +253,7 @@ export default function Navbar() {
                 <div className="font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-ink/65 mb-3">
                   SOCIALS
                 </div>
-                <div className="flex flex-wrap gap-3">
+                <div className="flex flex-wrap gap-2.5">
                   <a
                     href={EVENT_CONFIG.organizer.instagramUrl}
                     target="_blank"
@@ -262,6 +262,31 @@ export default function Navbar() {
                   >
                     <InstagramIcon className="w-3.5 h-3.5" />
                     <span>{EVENT_CONFIG.organizer.handle}</span>
+                  </a>
+                  <a
+                    href={EVENT_CONFIG.organizer.linkedinUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-soft-white border-2 border-ink text-ink font-mono text-xs font-bold uppercase tracking-wider brutal-shadow-sm hover:bg-deep-purple hover:text-soft-white transition-colors"
+                  >
+                    <LinkedinIcon className="w-3.5 h-3.5" />
+                    <span>LINKEDIN</span>
+                  </a>
+                  <a
+                    href={EVENT_CONFIG.organizer.youtubeUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-soft-white border-2 border-ink text-ink font-mono text-xs font-bold uppercase tracking-wider brutal-shadow-sm hover:bg-tangerine hover:text-ink transition-colors"
+                  >
+                    <YoutubeIcon className="w-3.5 h-3.5" />
+                    <span>YOUTUBE</span>
+                  </a>
+                  <a
+                    href={`mailto:${EVENT_CONFIG.contact.generalEmail}`}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-citrus-green border-2 border-ink text-ink font-mono text-xs font-bold uppercase tracking-wider brutal-shadow-sm hover:bg-deep-purple hover:text-soft-white transition-colors"
+                  >
+                    <Mail className="w-3.5 h-3.5" />
+                    <span>EMAIL</span>
                   </a>
                   <a
                     href="#footer"

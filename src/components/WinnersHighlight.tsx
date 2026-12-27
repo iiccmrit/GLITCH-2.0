@@ -21,7 +21,7 @@ export default function WinnersHighlight() {
             title="GLITCH 1.0 LEGACY"
             barColor="purple"
             textColor="ink"
-            subtitle="Celebrating the spirit of our debut 24-hour edition as we gear up for February 2027"
+            subtitle="Celebrating the spirit of our debut 24-hour edition — The Final 24 Hours are coming soon."
             subtitleClassName="text-ink/75"
           />
 
@@ -78,7 +78,7 @@ export default function WinnersHighlight() {
                   ₹10,000+
                 </div>
                 <p className="text-xs text-ink/70 mt-1 font-medium">
-                  GLITCH 2.0 pool revealing soon
+                  GLITCH 2.0: ₹45,000 (T&C applies)
                 </p>
               </div>
             </motion.div>

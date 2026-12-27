@@ -3,7 +3,7 @@
 import React, { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { ChevronDown, Minus } from "lucide-react";
-import { FAQ_ITEMS } from "@/config/event";
+import { EVENT_CONFIG, FAQ_ITEMS } from "@/config/event";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Starfield from "@/components/ui/Starfield";
 
@@ -25,7 +25,7 @@ export default function FAQSection() {
           title="FAQ"
           barColor="ink"
           textColor="ink"
-          subtitle="Everything confirmed so far — and what drops next for February 2027."
+          subtitle="Registrations open in the first week of January 2027 · Final Round — date reveal coming soon."
           subtitleClassName="text-ink/80"
         />
 
@@ -83,6 +83,22 @@ export default function FAQSection() {
               </div>
             );
           })}
+        </div>
+
+        {/* Out-of-State Accommodation Information */}
+        <div className="mt-12 rounded-3xl bg-soft-white border-[3px] border-ink brutal-shadow-purple p-6 sm:p-8 text-center">
+          <span className="inline-block px-3 py-1 rounded-full bg-citrus-green border-[1.5px] border-ink font-mono text-[10px] sm:text-[11px] font-bold uppercase tracking-[0.16em] text-ink">
+            {EVENT_CONFIG.accommodation.badge}
+          </span>
+          <h3 className="mt-4 font-display text-xl sm:text-2xl uppercase text-ink leading-snug">
+            {EVENT_CONFIG.accommodation.headline}
+          </h3>
+          <p className="mt-2.5 text-sm sm:text-base text-ink/85 font-medium max-w-2xl mx-auto leading-relaxed">
+            {EVENT_CONFIG.accommodation.body}
+          </p>
+          <p className="mt-1.5 font-mono text-xs font-bold uppercase tracking-[0.12em] text-deep-purple">
+            {EVENT_CONFIG.accommodation.subnote}
+          </p>
         </div>
       </div>
     </section>

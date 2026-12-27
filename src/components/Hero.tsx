@@ -12,7 +12,7 @@ import PosterHeroArt from "@/components/illustrations/PosterHeroArt";
  * Citrus Club Hero + Hanging Rope Plaques preserving exact two-column composition:
  * - Lime Ivory background with subtle 4-point starfield (no dot pattern)
  * - Left: IIC CMRIT PRESENTS, stacked Caprasimo GLITCH 2.0 with 3D hover, Tangerine 24 HRS badge,
- *   HACK TILL DAWN pixel tag, February 2027 description, Deep Purple & Citrus Green CTAs,
+ *   HACK TILL DAWN pixel tag, registration window description, Deep Purple & Citrus Green CTAs,
  *   tilted REGISTRATIONS OPENING SOON banner, braided ropes suspending two info plaques
  * - Right: sticky recolored GLITCH illustration with functional HACK TILL DAWN button
  */
@@ -89,16 +89,15 @@ export default function Hero() {
                 transition={{ duration: 0.55, delay: 0.18 }}
                 className="mt-4 text-ink/90 text-base sm:text-lg font-medium leading-relaxed max-w-[46ch]"
               >
-                {EVENT_CONFIG.organizer.institution}&apos;s flagship 24-hour
-                innovation hackathon by the{" "}
+                {EVENT_CONFIG.organizer.institution}&apos;s two-round, 24-hour
+                offline innovation hackathon by the{" "}
                 <span className="font-bold text-ink">
                   Institute Innovation Council ({EVENT_CONFIG.organizer.shortName})
                 </span>
-                . Second edition planned for{" "}
+                .{" "}
                 <span className="font-bold underline decoration-deep-purple decoration-[3px] underline-offset-4">
-                  February 2027
+                  Registrations open in the first week of January 2027.
                 </span>
-                {" "}— exact dates TBA.
               </motion.p>
 
               {/* Side-by-Side CTAs */}
@@ -121,7 +120,7 @@ export default function Hero() {
                   href="#timeline"
                   className="inline-flex items-center gap-2 px-5 py-3.5 rounded-lg bg-citrus-green text-ink border-2 border-ink font-sans font-bold text-sm hover:bg-tangerine transition-colors brutal-shadow-sm"
                 >
-                  <span>February 2027 Roadmap</span>
+                  <span>Two-Round Roadmap</span>
                   <ArrowDownRight className="w-4 h-4" />
                 </a>
               </motion.div>
@@ -137,12 +136,15 @@ export default function Hero() {
                   <div className="font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-deep-purple mb-1">
                     {EVENT_CONFIG.registrationStatus}
                   </div>
-                  <div className="font-display text-xl sm:text-2xl uppercase text-ink tracking-wide">
+                  <div className="font-display text-lg sm:text-xl uppercase text-ink tracking-wide leading-snug">
                     {EVENT_CONFIG.tentativeDateBanner}
                   </div>
                   <div className="mt-2 inline-block px-2.5 py-0.5 rounded-full bg-citrus-green border-[1.5px] border-ink font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
                     {EVENT_CONFIG.eligibilityBadge}
                   </div>
+                  <p className="mt-2 font-mono text-[10.5px] font-bold text-ink/75">
+                    {EVENT_CONFIG.registrationWindow}
+                  </p>
                 </div>
 
                 {/* Braided Vertical Ropes Connecting Banner to Hanging Plaques */}
@@ -172,13 +174,17 @@ export default function Hero() {
                     className="w-3.5 h-3.5 rounded-full bg-deep-purple border-2 border-ink absolute top-3 right-11"
                     aria-hidden="true"
                   />
-                  <h2 className="font-display text-lg sm:text-xl uppercase text-ink mt-3">
-                    1. What is GLITCH 2.0?
+                  <div className="mt-3 inline-block px-2.5 py-0.5 rounded-full bg-citrus-green border-[1.5px] border-ink font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
+                    ROUND 01 — FREE ENTRY
+                  </div>
+                  <h2 className="font-display text-lg sm:text-xl uppercase text-ink mt-2">
+                    Round 01 — Idea Submission
                   </h2>
-                  <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-ink/85 font-medium">
-                    A 24-hour &ldquo;Hack Till Dawn&rdquo; build sprint hosted by
-                    IIC CMRIT where student teams break familiar defaults, test
-                    bold prototypes, and demo working solutions by morning.
+                  <p className="mt-1.5 text-sm sm:text-[15px] leading-relaxed text-ink/90 font-semibold">
+                    &ldquo;Bring your idea. Present your innovation. Get shortlisted for the finals.&rdquo;
+                  </p>
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink/80 font-medium">
+                    Completely free entry. Build your team with 2–4 members (larger groups are encouraged to form two separate teams) and submit your own idea or a phased problem statement via PowerPoint (PPT).
                   </p>
                 </motion.div>
 
@@ -208,13 +214,17 @@ export default function Hero() {
                     className="w-3.5 h-3.5 rounded-full bg-ink border-2 border-soft-white absolute top-3 right-11"
                     aria-hidden="true"
                   />
-                  <h2 className="font-display text-lg sm:text-xl uppercase text-ink mt-3">
-                    2. Why Participate?
+                  <div className="mt-3 inline-block px-2.5 py-0.5 rounded-full bg-tangerine border-[1.5px] border-ink font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
+                    ₹650 PER PARTICIPANT
+                  </div>
+                  <h2 className="font-display text-lg sm:text-xl uppercase text-ink mt-2">
+                    Round 02 — The Final 24 Hours
                   </h2>
-                  <p className="mt-2 text-sm sm:text-[15px] leading-relaxed text-ink/90 font-medium">
-                    Ship a real prototype in 24 hours, collaborate with campus
-                    builders, get mentor feedback, and compete in Edition 02
-                    following GLITCH 1.0&apos;s buzzing debut.
+                  <p className="mt-1.5 text-sm sm:text-[15px] leading-relaxed text-ink font-semibold">
+                    &ldquo;Earn your place. Build your solution. Hack Till Dawn.&rdquo;
+                  </p>
+                  <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink/90 font-medium">
+                    24-hour offline hackathon at CMR Institute of Technology, Hyderabad for shortlisted participants only. Fee is ₹650 per individual participant (not per team). Final Round — date reveal coming soon.
                   </p>
                 </motion.div>
               </motion.div>

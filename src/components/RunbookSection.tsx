@@ -9,40 +9,40 @@ import Starfield from "@/components/ui/Starfield";
 
 const PLAYBOOK_SLIDES = [
   {
-    id: "prep",
-    tag: "PHASE 01",
-    title: "Form Squad & Ideate",
-    desc: "Pick one of the proposed tracks, outline your prototype, and prepare for February 2027 shortlisting.",
+    id: "round1",
+    tag: "ROUND 01 · FREE",
+    title: "Idea Submission",
+    desc: "Bring your idea. Present your innovation. Get shortlisted for the finals. Team size: 2–4 members (form two separate teams for larger groups).",
     bg: "bg-deep-purple",
     accent: "text-citrus-green",
     isDark: true,
     Icon: Rocket,
   },
   {
-    id: "day1",
-    tag: "PHASE 02",
-    title: "Check-In & Kickoff",
-    desc: "Arrive at CMRIT Campus, get your team desk set up, and lock your sprint backlog as the 24-hour clock starts.",
+    id: "eval",
+    tag: "EVALUATION",
+    title: "Review & Shortlisting",
+    desc: "Submit your own idea or a phased Glitch Problem Drop challenge via PPT. Registration alone does not guarantee final-round entry.",
     bg: "bg-citrus-green",
     accent: "text-ink",
     isDark: false,
     Icon: Clock,
   },
   {
-    id: "night",
-    tag: "PHASE 03",
-    title: "Hack Till Dawn",
-    desc: "Midnight mentoring, debugging breakthroughs, coffee runs, and shipping your core working features overnight.",
+    id: "round2",
+    tag: "ROUND 02 · ₹650",
+    title: "₹650 Per Participant",
+    desc: "Shortlisted participants confirm participation and pay ₹650 per individual participant (not per team) for the offline 24-hour finals at CMRIT Hyderabad.",
     bg: "bg-ink",
     accent: "text-citrus-green",
     isDark: true,
     Icon: Coffee,
   },
   {
-    id: "demo",
-    tag: "PHASE 04",
-    title: "Morning Demos & Awards",
-    desc: "Freeze code, pitch live to the jury, and celebrate the builders who broke the default.",
+    id: "finals",
+    tag: "DATE REVEAL SOON",
+    title: "The Final 24 Hours",
+    desc: "Earn your place. Build your solution. Hack Till Dawn. Out-of-state accommodation available — price announcement coming soon.",
     bg: "bg-tangerine",
     accent: "text-ink",
     isDark: false,
@@ -97,7 +97,7 @@ export default function RunbookSection() {
           title="RUNBOOK"
           barColor="purple"
           textColor="ink"
-          subtitle="How the 24-hour Hack Till Dawn sprint flows from registration to morning demos."
+          subtitle="From free Round 01 PPT submission to the offline 24-hour final round at CMRIT Hyderabad."
           subtitleClassName="text-ink/80"
         />
 

@@ -98,6 +98,12 @@ function buildStructuredData() {
         name: `${EVENT_CONFIG.organizer.name}, ${EVENT_CONFIG.organizer.institution}`,
         alternateName: "IIC CMRIT",
         url: absoluteUrl("/"),
+        email: EVENT_CONFIG.contact.generalEmail,
+        sameAs: [
+          EVENT_CONFIG.organizer.instagramUrl,
+          EVENT_CONFIG.organizer.linkedinUrl,
+          EVENT_CONFIG.organizer.youtubeUrl,
+        ],
       },
       {
         "@type": "Event",

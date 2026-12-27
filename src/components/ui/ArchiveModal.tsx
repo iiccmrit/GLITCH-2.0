@@ -48,8 +48,17 @@ export default function ArchiveModal({ open, onClose }: ArchiveModalProps) {
       `${EVENT_CONFIG.name} — ${EVENT_CONFIG.subtitlePixel} (${EVENT_CONFIG.formatLabel})`,
       `Organizer: ${EVENT_CONFIG.organizer.name}, ${EVENT_CONFIG.organizer.institution}`,
       `Handle: ${EVENT_CONFIG.organizer.handle}`,
+      `LinkedIn: ${EVENT_CONFIG.organizer.linkedinUrl}`,
+      `YouTube: ${EVENT_CONFIG.organizer.youtubeUrl}`,
+      `Contact: ${EVENT_CONFIG.contact.generalEmail}`,
       `Target Window: ${EVENT_CONFIG.dates.displayLabel}`,
+      `Registration Window: ${EVENT_CONFIG.registrationWindow}`,
       `Registration Status: ${EVENT_CONFIG.registrationStatus}`,
+      `Team Size: ${EVENT_CONFIG.participation.teamSizeLabel} (${EVENT_CONFIG.participation.teamSizeNote})`,
+      `Round 01 — Idea Submission (PPT): ${EVENT_CONFIG.participation.round1FeeLabel}`,
+      `Round 02 — Final 24-Hour Offline Hackathon: ${EVENT_CONFIG.participation.round2FeeLabel} (shortlisted participants only)`,
+      `Prize Pool (2.0): ₹45,000 (T&C applies) — Winner ₹20,000 | 1st Runner Up ₹15,000 | 2nd Runner Up ₹10,000`,
+      `Accommodation: ${EVENT_CONFIG.accommodation.body} ${EVENT_CONFIG.accommodation.subnote}`,
       `Venue: ${EVENT_CONFIG.organizer.addressLines.join(", ")}`,
       "",
       "--- EDITION 1.0 ARCHIVE ---",
@@ -57,7 +66,7 @@ export default function ArchiveModal({ open, onClose }: ArchiveModalProps) {
       `Prize Pool (1.0): ${EDITION_1_ARCHIVE.prizeHighlight}`,
       `Past Sponsors: ${EDITION_1_ARCHIVE.pastSponsors.join(", ")}`,
       "",
-      "Registrations opening soon. Exact dates, official tracks, and GLITCH 2.0 prize pool are TBA.",
+      "Registrations open in the first week of January 2027. Final Round — date reveal coming soon.",
     ].join("\n");
 
     const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
@@ -98,7 +107,7 @@ export default function ArchiveModal({ open, onClose }: ArchiveModalProps) {
                   EDITION 1.0 &amp; BRIEF
                 </h3>
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-citrus-green mt-1">
-                  GLITCH 2.0 · February 2027 (Dates TBA)
+                  Regs: First Week of Jan 2027 · Final Round Date Reveal Soon
                 </p>
               </div>
 
@@ -197,7 +206,7 @@ export default function ArchiveModal({ open, onClose }: ArchiveModalProps) {
               </div>
 
               <p className="text-xs text-ink/75 font-medium">
-                Registrations are opening soon. Exact February 2027 dates and the shortlisted teams ledger will be published here once confirmed.
+                Registrations open in the first week of January 2027. Round 01 (PPT idea submission) is free; shortlisted participants pay ₹650 per participant for Round 02. Final Round — date reveal coming soon.
               </p>
             </div>
           </motion.div>

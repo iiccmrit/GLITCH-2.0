@@ -312,7 +312,7 @@ export default function RailwayTimeline() {
   const handleNext = () => scrollToStation(activeIndex + 1);
 
   const handleCalendarDownload = (station: TimelineStation) => {
-    setToast(`${station.platform} (${station.title}) — Exact dates TBA!`);
+    setToast(`${station.platform} (${station.title}) — Final Round — Date Reveal Coming Soon.`);
     window.setTimeout(() => setToast(null), 2600);
   };
 
@@ -369,7 +369,7 @@ export default function RailwayTimeline() {
             title="TIMELINE"
             barColor="purple"
             textColor="ink"
-            subtitle="Scroll to ride the GLITCH 2.0 express toward February 2027 — exact dates TBA."
+            subtitle="Scroll through both rounds — registrations open in the first week of January 2027. Final Round — date reveal coming soon."
             subtitleClassName="text-ink/80"
           />
 
