@@ -8,6 +8,7 @@ import {
   useTransform,
   useMotionValueEvent,
   useReducedMotion,
+  type MotionValue,
 } from "framer-motion";
 import {
   ArrowLeft,
@@ -27,7 +28,7 @@ const CARD_WIDTH = 308;
 const CARD_GAP = 24;
 const STRIDE = CARD_WIDTH + CARD_GAP; // 332px
 const CARD_HALF = CARD_WIDTH / 2; // 154px
-const LOCO_HALF = 34; // RetroSteamLocomotive width is 68px
+const RUNNER_HALF = 30; // RunningStickman width is 60px
 
 const ACCENT_MAP: Record<
   StationAccent,
@@ -56,48 +57,205 @@ const ACCENT_MAP: Record<
   },
 };
 
-function RetroSteamLocomotive({
+function RunningStickman({
   accentColor,
   badgeText,
   lightText,
+  stridePhase,
+  reducedMotion,
 }: {
   accentColor: string;
   badgeText: string;
   lightText: boolean;
+  stridePhase: MotionValue<number>;
+  reducedMotion: boolean;
 }) {
+  // Smooth scroll-linked running stride cycle (zero extra React re-renders)
+  const legFrontAngle = useTransform(stridePhase, (p) => Math.sin(p) * 38);
+  const legBackAngle = useTransform(stridePhase, (p) => -Math.sin(p) * 38);
+  const kneeFrontAngle = useTransform(stridePhase, (p) => Math.max(8, Math.cos(p) * 44 + 22));
+  const kneeBackAngle = useTransform(stridePhase, (p) => Math.max(8, -Math.cos(p) * 44 + 22));
+  const armFrontAngle = useTransform(stridePhase, (p) => -Math.sin(p) * 42);
+  const armBackAngle = useTransform(stridePhase, (p) => Math.sin(p) * 42);
+  const bodyBobY = useTransform(stridePhase, (p) => -Math.abs(Math.sin(p)) * 4.5);
+
   return (
-    <div className="relative flex flex-col items-center pointer-events-none select-none">
-      {/* Animated Smoke Puffs */}
-      <div className="absolute -top-6 left-4 flex items-center" aria-hidden="true">
-        <span className="w-3.5 h-3.5 rounded-full bg-muted-purple/45 animate-smoke-1" />
-        <span className="w-3 h-3 rounded-full bg-muted-purple/35 animate-smoke-2 -ml-2" />
-        <span className="w-2.5 h-2.5 rounded-full bg-muted-purple/25 animate-smoke-3 -ml-1" />
+    <div className="relative flex flex-col items-center pointer-events-none select-none w-[60px]">
+      {/* Subtle dust puff + speed lines behind runner */}
+      <div className="absolute top-[22px] -left-5 flex flex-col gap-1.5 opacity-70" aria-hidden="true">
+        <span className="w-4 h-[2.5px] rounded-full bg-deep-purple/60" />
+        <span className="w-6 h-[2.5px] rounded-full bg-muted-purple -ml-2" />
+        <span className="w-3 h-[2.5px] rounded-full bg-citrus-green" />
+      </div>
+      <div className="absolute top-[42px] -left-2 flex items-center" aria-hidden="true">
+        <span className="w-3 h-3 rounded-full bg-muted-purple/45 animate-smoke-1" />
+        <span className="w-2.5 h-2.5 rounded-full bg-citrus-green/50 animate-smoke-2 -ml-1.5" />
       </div>
 
-      {/* Retro SVG Steam Locomotive */}
+      {/* Animated Citrus Club Running Stickman (matching PosterHeroArt character style) */}
       <svg
-        width="68"
-        height="42"
-        viewBox="0 0 68 42"
+        width="60"
+        height="58"
+        viewBox="0 0 60 58"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        className="drop-shadow-[2px_3px_0_rgba(32,32,32,0.35)]"
+        className="overflow-visible drop-shadow-[2px_2px_0_rgba(32,32,32,0.22)]"
         aria-hidden="true"
       >
-        <rect x="44" y="6" width="9" height="12" rx="2" fill="#202020" />
-        <rect x="42" y="4" width="13" height="4" rx="1.5" fill={accentColor} stroke="#202020" strokeWidth="2" />
-        <rect x="8" y="10" width="20" height="20" rx="3" fill={accentColor} stroke="#202020" strokeWidth="2.5" />
-        <rect x="13" y="14" width="10" height="8" rx="1.5" fill="#FFFDF2" stroke="#202020" strokeWidth="2" />
-        <rect x="26" y="16" width="30" height="14" rx="3" fill="#202020" />
-        <rect x="28" y="19" width="24" height="3" rx="1.5" fill="#F1F0D5" opacity="0.6" />
-        <polygon points="56,22 65,30 56,30" fill={accentColor} stroke="#202020" strokeWidth="2" />
-        <circle cx="17" cy="33" r="6" fill="#FFFDF2" stroke="#202020" strokeWidth="2.5" />
-        <circle cx="17" cy="33" r="2" fill="#202020" />
-        <circle cx="34" cy="34" r="5" fill="#FFFDF2" stroke="#202020" strokeWidth="2.5" />
-        <circle cx="48" cy="34" r="5" fill="#FFFDF2" stroke="#202020" strokeWidth="2.5" />
+        <motion.g
+          style={reducedMotion ? undefined : { y: bodyBobY }}
+          transform="rotate(9 30 30)"
+        >
+          {/* Back Arm */}
+          <motion.g
+            style={{
+              transformOrigin: "30px 26px",
+              rotate: reducedMotion ? -26 : armBackAngle,
+            }}
+          >
+            <path
+              d="M30 26 L23 34 L28 38"
+              stroke="#202020"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </motion.g>
+
+          {/* Back Leg */}
+          <motion.g
+            style={{
+              transformOrigin: "29px 39px",
+              rotate: reducedMotion ? -28 : legBackAngle,
+            }}
+          >
+            <line
+              x1="29"
+              y1="39"
+              x2="29"
+              y2="47"
+              stroke="#202020"
+              strokeWidth="3.4"
+              strokeLinecap="round"
+            />
+            <motion.g
+              style={{
+                transformOrigin: "29px 47px",
+                rotate: reducedMotion ? 32 : kneeBackAngle,
+              }}
+            >
+              <path
+                d="M29 47 L29 54 L34 54"
+                stroke="#202020"
+                strokeWidth="3.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </motion.g>
+          </motion.g>
+
+          {/* Small Accent Backpack */}
+          <rect
+            x="20"
+            y="24"
+            width="9"
+            height="13"
+            rx="3"
+            fill={accentColor}
+            stroke="#202020"
+            strokeWidth="2.4"
+          />
+
+          {/* Torso */}
+          <line
+            x1="30"
+            y1="23"
+            x2="29"
+            y2="39"
+            stroke="#202020"
+            strokeWidth="3.6"
+            strokeLinecap="round"
+          />
+
+          {/* Front Leg */}
+          <motion.g
+            style={{
+              transformOrigin: "29px 39px",
+              rotate: reducedMotion ? 30 : legFrontAngle,
+            }}
+          >
+            <line
+              x1="29"
+              y1="39"
+              x2="29"
+              y2="47"
+              stroke="#202020"
+              strokeWidth="3.4"
+              strokeLinecap="round"
+            />
+            <motion.g
+              style={{
+                transformOrigin: "29px 47px",
+                rotate: reducedMotion ? 18 : kneeFrontAngle,
+              }}
+            >
+              <path
+                d="M29 47 L29 54 L34 54"
+                stroke="#202020"
+                strokeWidth="3.4"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+              />
+            </motion.g>
+          </motion.g>
+
+          {/* Front Arm */}
+          <motion.g
+            style={{
+              transformOrigin: "30px 26px",
+              rotate: reducedMotion ? 32 : armFrontAngle,
+            }}
+          >
+            <path
+              d="M30 26 L36 33 L41 29"
+              stroke="#202020"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </motion.g>
+
+          {/* Rounded-Square Head + Accent Cap (matching PosterHeroArt) */}
+          <rect
+            x="23"
+            y="8"
+            width="16"
+            height="16"
+            rx="5"
+            fill="#FFFDF2"
+            stroke="#202020"
+            strokeWidth="2.8"
+          />
+          <path
+            d="M22.5 13.5 Q31 4 39.5 12.5 L43.5 13.5 Z"
+            fill={accentColor}
+            stroke="#202020"
+            strokeWidth="2.2"
+            strokeLinejoin="round"
+          />
+          {/* Focused Eyes & Determined Grin */}
+          <circle cx="31.5" cy="16.5" r="1.25" fill="#202020" />
+          <circle cx="36" cy="16.5" r="1.25" fill="#202020" />
+          <path
+            d="M31 20 Q34 22 36.5 20"
+            stroke="#202020"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          />
+        </motion.g>
       </svg>
 
-      {/* Date Badge Underneath */}
+      {/* Station Badge Underneath */}
       <span
         className={`mt-1 px-2.5 py-0.5 rounded font-mono text-[9.5px] font-bold uppercase tracking-[0.14em] border-2 border-ink brutal-shadow-sm whitespace-nowrap ${
           lightText ? "text-soft-white" : "text-ink"
@@ -276,10 +434,16 @@ export default function RailwayTimeline() {
     [0, 1],
     [0, totalTravel]
   );
-  const scrollLocomotiveX = useTransform(
+  const scrollRunnerX = useTransform(
     smoothProgress,
     [0, 1],
-    [CARD_HALF - LOCO_HALF, totalTravel + CARD_HALF - LOCO_HALF]
+    [CARD_HALF - RUNNER_HALF, totalTravel + CARD_HALF - RUNNER_HALF]
+  );
+  // 2 full running stride cycles between each station across the 7 intervals
+  const stridePhase = useTransform(
+    smoothProgress,
+    [0, 1],
+    [0, Math.PI * 2 * (total - 1) * 2]
   );
 
   useMotionValueEvent(scrollYProgress, "change", (latest) => {
@@ -390,7 +554,7 @@ export default function RailwayTimeline() {
               className="flex flex-col relative w-max ml-[50%]"
             >
               {/* Upper Row: Even Index Station Cards (0, 2, 4, 6) */}
-              <div className="flex items-end gap-6 mb-5 min-h-[205px]">
+              <div className="flex items-end gap-6 mb-7 min-h-[205px]">
                 {TIMELINE_STATIONS.map((station, idx) => (
                   <div
                     key={`top-${station.id}`}
@@ -468,14 +632,14 @@ export default function RailwayTimeline() {
                   })}
                 </div>
 
-                {/* Scroll-Driven Steam Locomotive Riding Along the Track */}
+                {/* Scroll-Driven Running Stickman Sprinting Along the Track */}
                 <motion.div
                   style={
-                    prefersReducedMotion ? undefined : { x: scrollLocomotiveX }
+                    prefersReducedMotion ? undefined : { x: scrollRunnerX }
                   }
                   animate={
                     prefersReducedMotion
-                      ? { x: activeIndex * STRIDE + CARD_HALF - LOCO_HALF }
+                      ? { x: activeIndex * STRIDE + CARD_HALF - RUNNER_HALF }
                       : undefined
                   }
                   transition={
@@ -483,18 +647,20 @@ export default function RailwayTimeline() {
                       ? { duration: 0.4, ease: [0.22, 1, 0.36, 1] }
                       : undefined
                   }
-                  className="absolute -top-6 left-0 z-20"
+                  className="absolute -top-[22px] left-0 z-20"
                 >
-                  <RetroSteamLocomotive
+                  <RunningStickman
                     accentColor={activePalette.dot}
                     badgeText={activeStation.shortBadge}
                     lightText={activeStation.accent === "purple"}
+                    stridePhase={stridePhase}
+                    reducedMotion={Boolean(prefersReducedMotion)}
                   />
                 </motion.div>
               </div>
 
               {/* Lower Row: Odd Index Station Cards (1, 3, 5, 7) */}
-              <div className="flex items-start gap-6 mt-3 min-h-[205px]">
+              <div className="flex items-start gap-6 mt-4 min-h-[205px]">
                 {TIMELINE_STATIONS.map((station, idx) => (
                   <div
                     key={`bot-${station.id}`}
@@ -572,7 +738,7 @@ export default function RailwayTimeline() {
             <div className="flex items-center gap-3 font-mono text-xs sm:text-sm font-bold uppercase tracking-[0.16em] text-ink">
               {!prefersReducedMotion && (
                 <span className="hidden md:inline text-[10.5px] tracking-[0.14em] text-ink/60">
-                  {activeIndex === total - 1 ? "END OF LINE ↓" : "SCROLL TO RIDE ↓"}
+                  {activeIndex === total - 1 ? "END OF LINE ↓" : "SCROLL TO RUN ↓"}
                 </span>
               )}
               <span>

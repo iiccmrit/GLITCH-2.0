@@ -1,56 +1,206 @@
 "use client";
 
 import React, { useRef } from "react";
-import { motion, useScroll, useTransform } from "framer-motion";
+import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 
-interface TileData {
+interface MediaTile {
   id: string;
-  bg: string;
-  text: string;
-  border: string;
+  kind: "image" | "video" | "callout";
+  src?: string;
+  poster?: string;
+  alt: string;
   label: string;
   sub: string;
   height: string;
-  pattern?: "checker" | "stars" | "grid" | "solid";
+  objectPos?: string;
+  accent?: string;
 }
 
-const COLUMNS: TileData[][] = [
+const COLUMNS: MediaTile[][] = [
   [
-    { id: "c1-1", bg: "bg-ink", text: "text-citrus-green", border: "border-ink", label: "GLITCH 1.0", sub: "20 & 21 FEB 2026", height: "h-48", pattern: "grid" },
-    { id: "c1-2", bg: "bg-soft-white", text: "text-ink", border: "border-ink/25", label: "CMRIT", sub: "HYDERABAD CAMPUS", height: "h-60", pattern: "checker" },
-    { id: "c1-3", bg: "bg-citrus-green", text: "text-ink", border: "border-ink", label: "24 HRS", sub: "NON-STOP BUILD", height: "h-44", pattern: "stars" },
-    { id: "c1-4", bg: "bg-deep-purple", text: "text-soft-white", border: "border-ink", label: "IIC", sub: "@iic_cmrithyd", height: "h-52", pattern: "grid" },
+    {
+      id: "c1-1",
+      kind: "image",
+      src: "/memories/courtyard-lights.jpg",
+      alt: "String lights glowing over the CMRIT courtyard during GLITCH 1.0",
+      label: "CAMPUS NIGHTS",
+      sub: "CMRIT COURTYARD",
+      height: "h-56 sm:h-64",
+      objectPos: "object-center",
+    },
+    {
+      id: "c1-2",
+      kind: "image",
+      src: "/memories/booth-squad.jpg",
+      alt: "Four smiling students posing together inside the GLITCH Hack Till Dawn photo booth frame",
+      label: "THE SQUAD",
+      sub: "GLITCH 1.0 CREW",
+      height: "h-60 sm:h-72",
+      objectPos: "object-[50%_28%]",
+    },
+    {
+      id: "c1-3",
+      kind: "video",
+      src: "/memories/bonfire-clip.mp4",
+      poster: "/memories/bonfire-clip.jpg",
+      alt: "Students gathered around a glowing bonfire during the GLITCH 1.0 overnight sprint",
+      label: "BONFIRE",
+      sub: "MIDNIGHT BREAK",
+      height: "h-44 sm:h-52",
+      objectPos: "object-center",
+    },
+    {
+      id: "c1-4",
+      kind: "image",
+      src: "/memories/prize-stage-1.jpg",
+      alt: "Winning team receiving their prize on stage beside the CMR logo and GLITCH 1.0 banner",
+      label: "WINNERS",
+      sub: "ON STAGE · 1.0",
+      height: "aspect-[16/10]",
+      objectPos: "object-center",
+    },
   ],
   [
-    { id: "c2-1", bg: "bg-muted-purple", text: "text-ink", border: "border-ink", label: "HACK", sub: "TILL DAWN", height: "h-56", pattern: "stars" },
-    { id: "c2-2", bg: "bg-soft-white", text: "text-deep-purple", border: "border-ink/25", label: "BUILD", sub: "TEST · SHIP · DEMO", height: "h-44", pattern: "grid" },
-    { id: "c2-3", bg: "bg-tangerine", text: "text-ink", border: "border-ink", label: "₹10K+", sub: "1.0 PRIZE POOL", height: "h-56", pattern: "checker" },
-    { id: "c2-4", bg: "bg-ink", text: "text-lime-ivory", border: "border-ink", label: "CODE", sub: "BREAK THE DEFAULT", height: "h-48", pattern: "stars" },
+    {
+      id: "c2-1",
+      kind: "video",
+      src: "/memories/jam-flashlights.mp4",
+      poster: "/memories/jam-flashlights.jpg",
+      alt: "Acoustic guitar and cajon jam session with crowd holding phone flashlights under string lights",
+      label: "LIVE JAM",
+      sub: "FLASHLIGHTS ON",
+      height: "h-64 sm:h-72",
+      objectPos: "object-[50%_28%]",
+    },
+    {
+      id: "c2-2",
+      kind: "image",
+      src: "/memories/stage-screen.jpg",
+      alt: "GLITCH 1.0 Hack Till Dawn auditorium stage screen displaying Red Bull and sponsor logos",
+      label: "MAIN STAGE",
+      sub: "AUDITORIUM · 1.0",
+      height: "aspect-[16/10]",
+      objectPos: "object-center",
+    },
+    {
+      id: "c2-3",
+      kind: "image",
+      src: "/memories/booth-rockon.jpg",
+      alt: "Participant throwing rock-on hand signs inside the GLITCH photo booth frame",
+      label: "PURE ENERGY",
+      sub: "GLITCH 1.0",
+      height: "h-52 sm:h-60",
+      objectPos: "object-[50%_28%]",
+    },
+    {
+      id: "c2-4",
+      kind: "image",
+      src: "/memories/booth-duo-1.jpg",
+      alt: "Two participants smiling in front of courtyard lights inside the GLITCH booth frame",
+      label: "NIGHT ONE",
+      sub: "GOOD VIBES ONLY",
+      height: "h-56 sm:h-64",
+      objectPos: "object-[50%_26%]",
+    },
   ],
   [
-    { id: "c3-1", bg: "bg-lime-ivory-deep", text: "text-ink", border: "border-ink/25", label: "CMRGI", sub: "STUDENT CREW", height: "h-44", pattern: "checker" },
-    { id: "c3-2", bg: "bg-citrus-green", text: "text-ink", border: "border-ink", label: "IDEA →", sub: "PROTOTYPE", height: "h-56", pattern: "grid" },
-    { id: "c3-3", bg: "bg-deep-purple", text: "text-lime-ivory", border: "border-ink", label: "DAWN", sub: "DEMO MORNING", height: "h-48", pattern: "stars" },
-    { id: "c3-4", bg: "bg-soft-white", text: "text-ink", border: "border-ink/25", label: "2.0", sub: "STAY TUNED", height: "h-56", pattern: "checker" },
+    {
+      id: "c3-1",
+      kind: "image",
+      src: "/memories/bonfire-circle.jpg",
+      alt: "Wide view of students sitting around a bonfire under fairy lights at CMRIT",
+      label: "TOGETHER",
+      sub: "20 & 21 FEB 2026",
+      height: "h-44 sm:h-52",
+      objectPos: "object-center",
+    },
+    {
+      id: "c3-2",
+      kind: "image",
+      src: "/memories/booth-lights.jpg",
+      alt: "Student smiling under warm fairy lights inside the GLITCH Hack Till Dawn frame",
+      label: "FAIRYLIGHTS",
+      sub: "CMRIT HYDERABAD",
+      height: "h-64 sm:h-72",
+      objectPos: "object-[50%_28%]",
+    },
+    {
+      id: "c3-3",
+      kind: "image",
+      src: "/memories/acoustic-crew.jpg",
+      alt: "Acoustic band with guitar, flute, and cajon smiling under string lights",
+      label: "JAM CREW",
+      sub: "SOUNDTRACK",
+      height: "h-56 sm:h-64",
+      objectPos: "object-[50%_26%]",
+    },
+    {
+      id: "c3-4",
+      kind: "callout",
+      alt: "GLITCH 2.0 coming soon card",
+      label: "2.0",
+      sub: "STAY TUNED",
+      height: "h-44 sm:h-48",
+      accent: "bg-citrus-green text-ink",
+    },
   ],
   [
-    { id: "c4-1", bg: "bg-muted-purple", text: "text-ink", border: "border-ink", label: "SQUADS", sub: "LATE NIGHT SPRINTS", height: "h-56", pattern: "grid" },
-    { id: "c4-2", bg: "bg-soft-white", text: "text-tangerine", border: "border-ink/25", label: "!!!", sub: "SHIP SOMETHING WILD", height: "h-48", pattern: "checker" },
-    { id: "c4-3", bg: "bg-ink", text: "text-citrus-green", border: "border-ink", label: "PITCH", sub: "LIVE JURY DEMOS", height: "h-56", pattern: "stars" },
-    { id: "c4-4", bg: "bg-citrus-green", text: "text-ink", border: "border-ink", label: "ED.02", sub: "OPENING SOON", height: "h-44", pattern: "grid" },
+    {
+      id: "c4-1",
+      kind: "video",
+      src: "/memories/jam-night.mp4",
+      poster: "/memories/jam-night.jpg",
+      alt: "Live singing, guitar, and cajon session under string lights at GLITCH 1.0",
+      label: "UNPLUGGED",
+      sub: "AFTER HOURS",
+      height: "h-60 sm:h-68",
+      objectPos: "object-[50%_25%]",
+    },
+    {
+      id: "c4-2",
+      kind: "image",
+      src: "/memories/prize-stage-2.jpg",
+      alt: "Second winning team receiving their prize cheque on stage at the GLITCH 1.0 finale",
+      label: "PRIZE DAY",
+      sub: "GLITCH 1.0 FINALE",
+      height: "aspect-[16/10]",
+      objectPos: "object-center",
+    },
+    {
+      id: "c4-3",
+      kind: "video",
+      src: "/memories/bonfire-2998.mp4",
+      poster: "/memories/bonfire-2998.jpg",
+      alt: "Night pan from fairy-light canopy across bonfire circles in front of the CMRIT campus building",
+      label: "CAMPFIRE",
+      sub: "NIGHT PAN · 2998",
+      height: "h-56 sm:h-64",
+      objectPos: "object-[50%_68%]",
+    },
+    {
+      id: "c4-4",
+      kind: "image",
+      src: "/memories/booth-duo-2.jpg",
+      alt: "Two friends posing inside the GLITCH Hack Till Dawn frame under night lights",
+      label: "MEMORIES",
+      sub: "GLITCH 1.0",
+      height: "h-56 sm:h-64",
+      objectPos: "object-[50%_28%]",
+    },
   ],
 ];
 
 const MEMORIES_LETTERS = "Memories".split("");
 
 /**
- * Light Citrus Club Memories Wall:
+ * Citrus Club Memories Wall featuring real GLITCH 1.0 photos and looping muted video moments:
  * - 4-column staggered parallax scroll gallery on a Lime Ivory canvas
- * - Uses four-point star pattern accents instead of dots
+ * - Respects prefers-reduced-motion (shows video posters instead of autoplaying)
  * - Centered giant outlined Caprasimo "Memories" with per-letter reveal + 3D hover
  */
 export default function MemoriesWall() {
   const sectionRef = useRef<HTMLElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ["start end", "end start"],
@@ -65,60 +215,108 @@ export default function MemoriesWall() {
       aria-label="Memories from GLITCH 1.0"
       className="relative bg-lime-ivory border-y-[4px] border-ink overflow-hidden py-10 sm:py-14"
     >
-      {/* 4-Column Staggered Parallax Grid */}
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 opacity-90">
+      {/* 4-Column Staggered Parallax Gallery */}
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-5 grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
         {COLUMNS.map((tiles, colIdx) => (
           <motion.div
             key={colIdx}
             style={{ y: colIdx % 2 === 0 ? colShiftEven : colShiftOdd }}
             className="flex flex-col gap-3 sm:gap-4"
           >
-            {tiles.map((tile) => (
-              <div
-                key={tile.id}
-                className={`relative rounded-xl overflow-hidden border-2 p-4 sm:p-5 flex flex-col justify-between ${tile.height} ${tile.bg} ${tile.border} ${
-                  tile.pattern === "checker" ? "bg-poster-checker" : ""
-                }`}
-              >
-                {tile.pattern === "grid" && (
+            {tiles.map((tile) => {
+              if (tile.kind === "callout") {
+                return (
                   <div
-                    className="absolute inset-0 opacity-15 bg-[linear-gradient(to_right,currentColor_1px,transparent_1px),linear-gradient(to_bottom,currentColor_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none"
-                    aria-hidden="true"
-                  />
-                )}
-                {tile.pattern === "stars" && (
-                  <div
-                    className="absolute inset-0 opacity-25 pointer-events-none"
-                    style={{
-                      backgroundImage:
-                        "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 6C14.6 10.6 17.4 13.4 22 14C17.4 14.6 14.6 17.4 14 22C13.4 17.4 10.6 14.6 6 14C10.6 13.4 13.4 10.6 14 6Z' fill='%23202020' fill-opacity='0.38'/%3E%3C/svg%3E\")",
-                      backgroundSize: "28px 28px",
-                    }}
-                    aria-hidden="true"
-                  />
-                )}
-                <span className={`relative z-10 font-mono text-[10px] font-bold uppercase tracking-[0.2em] opacity-80 ${tile.text}`}>
-                  GLITCH
-                </span>
-                <div className="relative z-10">
-                  <div
-                    className={`font-display text-2xl sm:text-3xl uppercase leading-none ${tile.text}`}
+                    key={tile.id}
+                    className={`relative rounded-xl overflow-hidden border-[3px] border-ink p-4 sm:p-5 flex flex-col justify-between brutal-shadow-sm ${tile.height} ${tile.accent ?? "bg-citrus-green text-ink"}`}
                   >
-                    {tile.label}
+                    <div
+                      className="absolute inset-0 opacity-20 pointer-events-none"
+                      style={{
+                        backgroundImage:
+                          "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='28' height='28' viewBox='0 0 28 28'%3E%3Cpath d='M14 6C14.6 10.6 17.4 13.4 22 14C17.4 14.6 14.6 17.4 14 22C13.4 17.4 10.6 14.6 6 14C10.6 13.4 13.4 10.6 14 6Z' fill='%23202020' fill-opacity='0.45'/%3E%3C/svg%3E\")",
+                        backgroundSize: "28px 28px",
+                      }}
+                      aria-hidden="true"
+                    />
+                    <span className="relative z-10 font-mono text-[10px] font-bold uppercase tracking-[0.2em]">
+                      GLITCH
+                    </span>
+                    <div className="relative z-10">
+                      <div className="font-display text-3xl sm:text-4xl uppercase leading-none">
+                        {tile.label}
+                      </div>
+                      <div className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] mt-1.5 opacity-85">
+                        {tile.sub}
+                      </div>
+                    </div>
                   </div>
-                  <div className={`font-mono text-[10px] font-bold uppercase tracking-[0.14em] mt-1.5 opacity-85 ${tile.text}`}>
-                    {tile.sub}
+                );
+              }
+
+              return (
+                <div
+                  key={tile.id}
+                  className={`relative rounded-xl overflow-hidden border-[3px] border-ink bg-ink brutal-shadow-sm group ${tile.height}`}
+                >
+                  {tile.kind === "video" && !prefersReducedMotion ? (
+                    <video
+                      src={tile.src}
+                      poster={tile.poster}
+                      autoPlay
+                      loop
+                      muted
+                      playsInline
+                      preload="metadata"
+                      aria-label={tile.alt}
+                      className={`w-full h-full object-cover ${tile.objectPos ?? "object-center"} transition-transform duration-500 group-hover:scale-105`}
+                    />
+                  ) : (
+                    <img
+                      src={tile.kind === "video" ? tile.poster : tile.src}
+                      alt={tile.alt}
+                      loading="lazy"
+                      decoding="async"
+                      className={`w-full h-full object-cover ${tile.objectPos ?? "object-center"} transition-transform duration-500 group-hover:scale-105`}
+                    />
+                  )}
+
+                  {/* Top-left badge for looping video moments */}
+                  {tile.kind === "video" && (
+                    <span className="absolute top-2.5 left-2.5 z-10 inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-ink/85 border border-citrus-green font-mono text-[9.5px] font-bold uppercase tracking-[0.16em] text-citrus-green">
+                      <span
+                        className="w-1.5 h-1.5 rounded-full bg-tangerine animate-pulse"
+                        aria-hidden="true"
+                      />
+                      VIDEO
+                    </span>
+                  )}
+
+                  {/* Compact crisp caption chip */}
+                  <div className="absolute bottom-2.5 left-2.5 right-2.5 z-10 flex items-end justify-between pointer-events-none">
+                    <span className="inline-flex flex-col px-2.5 py-1 rounded-lg bg-soft-white/95 border-2 border-ink leading-tight">
+                      <span className="font-display text-xs sm:text-sm uppercase text-ink tracking-wide">
+                        {tile.label}
+                      </span>
+                      <span className="font-mono text-[8.5px] font-bold uppercase tracking-[0.14em] text-deep-purple">
+                        {tile.sub}
+                      </span>
+                    </span>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </motion.div>
         ))}
       </div>
 
-      {/* Subtle Soft White center veil so giant "Memories" pops cleanly */}
+      {/* Gentle central focus veil so "Memories" pops while surrounding shots stay vibrant */}
       <div
-        className="pointer-events-none absolute inset-0 bg-lime-ivory/40"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse at center, rgba(241,240,213,0.52) 0%, rgba(241,240,213,0.16) 46%, rgba(241,240,213,0) 75%)",
+        }}
         aria-hidden="true"
       />
 
