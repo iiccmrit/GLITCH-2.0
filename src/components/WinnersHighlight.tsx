@@ -21,7 +21,7 @@ export default function WinnersHighlight() {
             title="GLITCH 1.0 LEGACY"
             barColor="purple"
             textColor="ink"
-            subtitle="Celebrating the spirit of our debut 24-hour edition — The Final 24 Hours are coming soon."
+            subtitle="Celebrating the spirit of our debut 24-hour edition — GLITCH 2.0 finals return 19–20 Feb 2027."
             subtitleClassName="text-ink/75"
           />
 

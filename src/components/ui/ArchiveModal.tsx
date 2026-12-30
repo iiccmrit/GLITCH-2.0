@@ -66,7 +66,7 @@ export default function ArchiveModal({ open, onClose }: ArchiveModalProps) {
       `Prize Pool (1.0): ${EDITION_1_ARCHIVE.prizeHighlight}`,
       `Past Sponsors: ${EDITION_1_ARCHIVE.pastSponsors.join(", ")}`,
       "",
-      "Registrations open in the first week of January 2027. Final Round — date reveal coming soon.",
+      "Registrations open in the first week of January 2027. Offline finals: 19–20 February 2027 at CMRIT Hyderabad.",
     ].join("\n");
 
     const blob = new Blob([text], { type: "text/plain;charset=utf-8" });
@@ -107,7 +107,7 @@ export default function ArchiveModal({ open, onClose }: ArchiveModalProps) {
                   EDITION 1.0 &amp; BRIEF
                 </h3>
                 <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-citrus-green mt-1">
-                  Regs: First Week of Jan 2027 · Final Round Date Reveal Soon
+                  Regs: First Week of Jan 2027 · Offline Finals: 19–20 Feb 2027
                 </p>
               </div>
 
@@ -206,7 +206,7 @@ export default function ArchiveModal({ open, onClose }: ArchiveModalProps) {
               </div>
 
               <p className="text-xs text-ink/75 font-medium">
-                Registrations open in the first week of January 2027. Round 01 (PPT idea submission) is free; shortlisted participants pay ₹650 per participant for Round 02. Final Round — date reveal coming soon.
+                Registrations open in the first week of January 2027. Round 01 (PPT idea submission) is free; shortlisted participants pay ₹650 per participant for Round 02 on 19–20 February 2027.
               </p>
             </div>
           </motion.div>

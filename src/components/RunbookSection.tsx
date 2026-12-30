@@ -40,7 +40,7 @@ const PLAYBOOK_SLIDES = [
   },
   {
     id: "finals",
-    tag: "DATE REVEAL SOON",
+    tag: "19–20 FEB 2027",
     title: "The Final 24 Hours",
     desc: "Earn your place. Build your solution. Hack Till Dawn. Out-of-state accommodation available — price announcement coming soon.",
     bg: "bg-tangerine",

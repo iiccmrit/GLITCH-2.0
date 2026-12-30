@@ -351,7 +351,7 @@ export default function MemoriesWall() {
           transition={{ duration: 0.5, delay: 0.5 }}
           className="mt-4 px-4 py-1.5 rounded-full bg-ink text-citrus-green font-mono text-[11px] font-bold uppercase tracking-[0.2em] border-2 border-soft-white brutal-shadow-purple"
         >
-          Throwback to GLITCH 1.0 · Final Round — Date Reveal Coming Soon
+          Throwback to GLITCH 1.0 · Next Finals: 19–20 Feb 2027
         </motion.span>
       </div>
     </section>

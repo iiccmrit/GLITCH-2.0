@@ -110,6 +110,10 @@ function buildStructuredData() {
         "@id": eventId,
         name: EVENT_CONFIG.name,
         description: SITE_CONFIG.shortDescription,
+        startDate: EVENT_CONFIG.dates.startIso ?? undefined,
+        endDate: EVENT_CONFIG.dates.endIso ?? undefined,
+        eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode",
+        eventStatus: "https://schema.org/EventScheduled",
         organizer: { "@id": organizationId },
         url: absoluteUrl("/"),
         location: {
@@ -142,7 +146,9 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-sans bg-lime-ivory text-ink selection:bg-deep-purple selection:text-soft-white">
         <script
           type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c"),
+          }}
         />
         <MotionProvider>{children}</MotionProvider>
       </body>

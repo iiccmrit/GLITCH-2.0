@@ -476,7 +476,11 @@ export default function RailwayTimeline() {
   const handleNext = () => scrollToStation(activeIndex + 1);
 
   const handleCalendarDownload = (station: TimelineStation) => {
-    setToast(`${station.platform} (${station.title}) — Final Round — Date Reveal Coming Soon.`);
+    setToast(
+      station.isoDate
+        ? `${station.platform} (${station.title}) — ${station.day} ${station.month} ${station.year} at CMRIT Hyderabad.`
+        : `${station.platform} (${station.title}) — Exact milestone date announcing soon.`
+    );
     window.setTimeout(() => setToast(null), 2600);
   };
 
@@ -533,7 +537,7 @@ export default function RailwayTimeline() {
             title="TIMELINE"
             barColor="purple"
             textColor="ink"
-            subtitle="Scroll through both rounds — registrations open in the first week of January 2027. Final Round — date reveal coming soon."
+            subtitle="Scroll through both rounds — registrations open in the first week of January 2027. Offline finals: 19–20 February 2027."
             subtitleClassName="text-ink/80"
           />
 

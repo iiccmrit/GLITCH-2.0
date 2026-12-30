@@ -8,7 +8,7 @@ import { motion } from "framer-motion";
  * - Soft White / Lime Ivory warped checkerboard frame with Deep Purple offset backing
  * - Bunting pennant flags across top-left
  * - Stacked Ink Black GL / IT / CH panels with Lime Ivory lettering & Deep Purple/Citrus Green offsets
- * - Edition 02 Tangerine sticker pill & DATE TBA starburst badge
+ * - Edition 02 Tangerine sticker pill & 19–20 FEB starburst badge
  * - Stick-figure coders, miniature clock, sparkles, comic "!!!", CMRIT venue badge
  * - Functional, keyboard-accessible "HACK TILL DAWN" plate button scrolling to #about
  */
@@ -81,7 +81,7 @@ export default function PosterHeroArt({ className = "" }: { className?: string }
           <polygon points="133,69 152,61 147,87" fill="#FF754B" stroke="#202020" strokeWidth="2" />
         </motion.g>
 
-        {/* Citrus Green DATE TBA / 24 HRS / Edition 02 Badge */}
+        {/* Citrus Green 19–20 FEB / 24 HRS / Edition 02 Badge */}
         <motion.g
           initial={{ rotate: 10 }}
           animate={{ rotate: [10, 14, 10], scale: [1, 1.04, 1] }}
@@ -100,7 +100,7 @@ export default function PosterHeroArt({ className = "" }: { className?: string }
             fontWeight="900"
             fontFamily="var(--font-outfit), sans-serif"
           >
-            DATE TBA
+            19–20 FEB
           </text>
           <text
             x="442"

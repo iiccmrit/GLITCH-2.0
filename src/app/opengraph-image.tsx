@@ -128,7 +128,7 @@ export default function OpenGraphImage() {
               borderRadius: 999,
             }}
           >
-            REGS: FIRST WEEK OF JAN 2027 · DATES TBA
+            FINALS: 19–20 FEB 2027 · REGS JAN W1
           </span>
         </div>
       </div>

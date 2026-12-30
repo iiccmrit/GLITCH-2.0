@@ -4,7 +4,8 @@
  * Last year's poster facts (GLITCH 1.0, Feb 20–21 2026) are kept clearly separated in
  * `EDITION_1_ARCHIVE` so unconfirmed GLITCH 2.0 details stay honestly labeled.
  *
- * Confidential date policy: exact final-round dates are NOT stored or exposed here.
+ * GLITCH 2.0 finalized schedule: registrations open first week of January 2027,
+ * offline 24-hour final round takes place 19–20 February 2027 at CMRIT Hyderabad.
  */
 
 export const UNCONFIRMED_LABEL = "Coming Soon";
@@ -84,7 +85,7 @@ export const EVENT_CONFIG = {
   editionCode: "2.0",
   subtitlePixel: "HACK TILL DAWN",
   formatLabel: "24-HOUR OFFLINE HACKATHON",
-  tentativeDateBanner: "FINAL ROUND — DATE REVEAL COMING SOON.",
+  tentativeDateBanner: "OFFLINE FINALS: 19–20 FEB 2027",
   registrationStatus: "REGISTRATIONS OPENING SOON",
   registrationWindow: "Registrations open in the first week of January 2027.",
   eligibilityBadge: "TEAM SIZE: 2–4 MEMBERS · ROUND 01 FREE",
@@ -109,9 +110,9 @@ export const EVENT_CONFIG = {
       "https://maps.google.com/maps?q=CMR%20Institute%20of%20Technology%20Kandlakoya%20Hyderabad&t=&z=14&ie=UTF8&iwloc=&output=embed",
   },
   dates: {
-    displayLabel: "Final Round — Date Reveal Coming Soon.",
-    startIso: null as string | null,
-    endIso: null as string | null,
+    displayLabel: "19–20 February 2027",
+    startIso: "2027-02-19" as string | null,
+    endIso: "2027-02-20" as string | null,
   },
   venue: {
     name: "CMR Institute of Technology, Hyderabad",
@@ -145,7 +146,7 @@ export const EVENT_CONFIG = {
     "ROUND 01: FREE PPT IDEA SUBMISSION",
     "ROUND 02: 24-HOUR OFFLINE FINALS · ₹650 PER PARTICIPANT",
     "TEAM SIZE: 2–4 MEMBERS",
-    "FINAL ROUND — DATE REVEAL COMING SOON",
+    "OFFLINE FINALS: 19–20 FEB 2027",
     "CMRIT HYDERABAD — IIC PRESENTS",
     "HACK TILL DAWN",
   ],
@@ -189,7 +190,7 @@ export const EDITION_1_ARCHIVE = {
     { code: "G1-05", title: "Western Wings", meta: "Edition 1.0 event sponsor", tag: "SPONSOR" },
     { code: "G1-06", title: "Ivy Overseas", meta: "Edition 1.0 study visa partner", tag: "SPONSOR" },
     { code: "G1-07", title: "IIC CMRIT", meta: "Institute Innovation Council, CMRIT Hyderabad", tag: "ORGANIZER" },
-    { code: "G2-00", title: "GLITCH 2.0 Registrations", meta: "First week of January 2027 · Final round date reveal coming soon", tag: "UPCOMING" },
+    { code: "G2-00", title: "GLITCH 2.0 Registrations", meta: "First week of January 2027 · Offline finals: 19–20 Feb 2027", tag: "UPCOMING" },
   ],
 } as const;
 
@@ -427,27 +428,29 @@ export const TIMELINE_STATIONS: TimelineStation[] = [
     id: "round-2-finals",
     platform: "PLATFORM 07",
     accent: "purple",
-    shortBadge: "24 HRS",
-    day: "--",
-    month: "TBA",
-    year: "TBA",
+    shortBadge: "19–20 FEB",
+    day: "19–20",
+    month: "FEB",
+    year: "2027",
     title: "Round 02 — Final 24 Hours",
     description:
       "24-hour offline hackathon at CMR Institute of Technology, Hyderabad. Earn your place. Build your solution. Hack Till Dawn.",
-    status: "DATE REVEAL COMING SOON",
+    status: "19–20 FEB 2027",
+    isoDate: "2027-02-19",
   },
   {
     id: "final-results",
     platform: "PLATFORM 08",
     accent: "green",
     shortBadge: "FINALE",
-    day: "--",
-    month: "TBA",
-    year: "TBA",
+    day: "20",
+    month: "FEB",
+    year: "2027",
     title: "Demos & Closing",
     description:
       "Live demos at CMRIT Hyderabad. Out-of-state accommodation available — pricing announcement coming soon.",
-    status: "STAY TUNED",
+    status: "20 FEB 2027",
+    isoDate: "2027-02-20",
   },
 ];
 
@@ -555,7 +558,7 @@ export const RUNBOOK_STEPS: RunbookStep[] = [
     number: "08",
     title: "Round 02 — The Final 24 Hours",
     description:
-      "Earn your place. Build your solution. Hack Till Dawn at CMRIT Hyderabad. Final Round — date reveal coming soon.",
+      "Earn your place. Build your solution. Hack Till Dawn at CMRIT Hyderabad on 19–20 February 2027.",
   },
 ];
 
@@ -618,7 +621,7 @@ export const FAQ_ITEMS: FAQEntry[] = [
     number: "10",
     question: "When is the final round?",
     answer:
-      "The exact dates will be revealed after registrations open.",
+      "The 24-hour offline final round takes place on 19–20 February 2027 at CMR Institute of Technology, Hyderabad.",
   },
   {
     number: "11",

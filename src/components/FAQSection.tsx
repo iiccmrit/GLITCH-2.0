@@ -25,7 +25,7 @@ export default function FAQSection() {
           title="FAQ"
           barColor="ink"
           textColor="ink"
-          subtitle="Registrations open in the first week of January 2027 · Final Round — date reveal coming soon."
+          subtitle="Registrations open in the first week of January 2027 · Offline finals: 19–20 February 2027."
           subtitleClassName="text-ink/80"
         />
 

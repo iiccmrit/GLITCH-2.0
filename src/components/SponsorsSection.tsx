@@ -35,7 +35,7 @@ export default function SponsorsSection() {
             title="SPONSORS"
             barColor="purple"
             textColor="ink"
-            subtitle="Partner with CMRIT's flagship two-round, 24-hour offline hackathon — Final Round date reveal coming soon."
+            subtitle="Partner with CMRIT's flagship two-round, 24-hour offline hackathon — 19–20 February 2027."
             subtitleClassName="text-ink/75"
           />
 

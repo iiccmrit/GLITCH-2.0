@@ -76,6 +76,7 @@ export default function Footer() {
                 src={EVENT_CONFIG.organizer.mapEmbedUrl}
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
+                sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
                 className="w-full h-full border-0 grayscale contrast-110"
               />
             </div>
@@ -99,7 +100,7 @@ export default function Footer() {
               </address>
               <div className="mt-2 inline-flex items-center gap-1.5 font-mono text-[11px] uppercase tracking-[0.16em] text-tangerine font-bold">
                 <MapPin className="w-3.5 h-3.5" aria-hidden="true" />
-                <span>FINAL ROUND — DATE REVEAL COMING SOON.</span>
+                <span>OFFLINE FINALS: 19–20 FEB 2027</span>
               </div>
             </div>
 

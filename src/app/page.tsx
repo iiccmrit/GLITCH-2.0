@@ -27,13 +27,13 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <MemoriesWall />
-        <WinnersHighlight />
         <ThemesSection />
         <PrizesSection />
         <RailwayTimeline />
         <SponsorsSection />
         <TeamSection />
         <RunbookSection />
+        <WinnersHighlight />
         <FAQSection />
       </main>
 
