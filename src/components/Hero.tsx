@@ -215,7 +215,7 @@ export default function Hero() {
                     aria-hidden="true"
                   />
                   <div className="mt-3 inline-block px-2.5 py-0.5 rounded-full bg-tangerine border-[1.5px] border-ink font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
-                    ₹650 PER PARTICIPANT
+                    ₹550 PER PARTICIPANT
                   </div>
                   <h2 className="font-display text-lg sm:text-xl uppercase text-ink mt-2">
                     Round 02 — The Final 24 Hours
@@ -224,7 +224,7 @@ export default function Hero() {
                     &ldquo;Earn your place. Build your solution. Hack Till Dawn.&rdquo;
                   </p>
                   <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink/90 font-medium">
-                    24-hour offline hackathon at CMR Institute of Technology, Hyderabad for shortlisted participants only. Fee is ₹650 per individual participant (not per team). Offline finals: 19–20 February 2027.
+                    24-hour offline hackathon at CMR Institute of Technology, Hyderabad for shortlisted participants only. Fee is ₹550 per individual participant (not per team). Offline finals: 19–20 February 2027.
                   </p>
                 </motion.div>
               </motion.div>

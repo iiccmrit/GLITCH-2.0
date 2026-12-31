@@ -126,8 +126,8 @@ export const EVENT_CONFIG = {
     teamSizeLabel: "2–4 Members",
     teamSizeNote: "Have a larger group? We encourage you to participate by forming two separate teams.",
     round1FeeLabel: "FREE ENTRY",
-    round2FeeLabel: "₹650 PER PARTICIPANT",
-    feeLabel: "Round 01 Free · Round 02 ₹650 per participant",
+    round2FeeLabel: "₹550 PER PARTICIPANT",
+    feeLabel: "Round 01 Free · Round 02 ₹550 per participant",
   },
   accommodation: {
     headline: "TRAVELLING FROM ANOTHER STATE? WE'VE GOT YOU COVERED.",
@@ -145,7 +145,7 @@ export const EVENT_CONFIG = {
     "₹45,000 PRIZE POOL (T&C APPLIES)",
     "OPEN INNOVATION · BRING YOUR OWN IDEA",
     "ROUND 01: FREE PPT IDEA SUBMISSION",
-    "ROUND 02: 24-HOUR OFFLINE FINALS · ₹650 PER PARTICIPANT",
+    "ROUND 02: 24-HOUR OFFLINE FINALS · ₹550 PER PARTICIPANT",
     "TEAM SIZE: 2–4 MEMBERS",
     "OFFLINE FINALS: 19–20 FEB 2027",
     "CMRIT HYDERABAD — IIC PRESENTS",
@@ -179,8 +179,8 @@ export const EDITION_1_ARCHIVE = {
     },
     {
       label: "Round 01 / 02",
-      value: "Free → ₹650 / Person",
-      note: "₹650 applies only to shortlisted finalists",
+      value: "Free → ₹550 / Person",
+      note: "₹550 applies only to shortlisted finalists",
     },
   ],
   archiveRecords: [
@@ -396,14 +396,14 @@ export const TIMELINE_STATIONS: TimelineStation[] = [
     id: "final-confirmation",
     platform: "PLATFORM 06",
     accent: "tangerine",
-    shortBadge: "₹650",
+    shortBadge: "₹550",
     day: "--",
     month: "TBA",
     year: "TBA",
     title: "Confirm Final Round Spot",
     description:
-      "Only shortlisted participants confirm their spot and pay ₹650 per participant (not per team) for the finals.",
-    status: "₹650 PER PARTICIPANT",
+      "Only shortlisted participants confirm their spot and pay ₹550 per participant (not per team) for the finals.",
+    status: "₹550 PER PARTICIPANT",
   },
   {
     id: "round-2-finals",
@@ -525,15 +525,15 @@ export const RUNBOOK_STEPS: RunbookStep[] = [
   },
   {
     number: "06",
-    title: "Confirm & Pay ₹650 Per Participant",
+    title: "Confirm & Pay ₹550 Per Participant",
     description:
-      "Shortlisted participants confirm their participation and pay ₹650 per individual participant (not per team) to lock in their final-round seat.",
+      "Shortlisted participants confirm their participation and pay ₹550 per individual participant (not per team) to lock in their final-round seat.",
   },
   {
     number: "07",
     title: "Out-of-State Accommodation",
     description:
-      "Travelling from another state? Accommodation facilities will be available. Pricing and booking details will be disclosed soon (not included in ₹650).",
+      "Travelling from another state? Accommodation facilities will be available. Pricing and booking details will be disclosed soon (not included in ₹550).",
   },
   {
     number: "08",
@@ -554,7 +554,7 @@ export const FAQ_ITEMS: FAQEntry[] = [
     number: "02",
     question: "Is there a registration fee?",
     answer:
-      "The initial idea submission round is free. Shortlisted participants advancing to the final round pay ₹650 per participant.",
+      "The initial idea submission round is free. Shortlisted participants advancing to the final round pay ₹550 per participant.",
   },
   {
     number: "03",
@@ -596,7 +596,7 @@ export const FAQ_ITEMS: FAQEntry[] = [
     number: "09",
     question: "What is the final-round fee?",
     answer:
-      "₹650 per participant, applicable only to shortlisted participants participating in the final round.",
+      "₹550 per participant, applicable only to shortlisted participants participating in the final round.",
   },
   {
     number: "10",

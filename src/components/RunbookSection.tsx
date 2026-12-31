@@ -30,9 +30,9 @@ const PLAYBOOK_SLIDES = [
   },
   {
     id: "round2",
-    tag: "ROUND 02 · ₹650",
-    title: "₹650 Per Participant",
-    desc: "Shortlisted participants confirm participation and pay ₹650 per individual participant (not per team) for the offline 24-hour finals at CMRIT Hyderabad.",
+    tag: "ROUND 02 · ₹550",
+    title: "₹550 Per Participant",
+    desc: "Shortlisted participants confirm participation and pay ₹550 per individual participant (not per team) for the offline 24-hour finals at CMRIT Hyderabad.",
     bg: "bg-ink",
     accent: "text-citrus-green",
     isDark: true,

@@ -207,7 +207,7 @@ export default function ArchiveModal({ open, onClose }: ArchiveModalProps) {
               </div>
 
               <p className="text-xs text-ink/75 font-medium">
-                Registrations open in the first week of January 2027. Round 01 (PPT idea submission) is free; shortlisted participants pay ₹650 per participant for Round 02 on 19–20 February 2027.
+                Registrations open in the first week of January 2027. Round 01 (PPT idea submission) is free; shortlisted participants pay ₹550 per participant for Round 02 on 19–20 February 2027.
               </p>
             </div>
           </motion.div>
