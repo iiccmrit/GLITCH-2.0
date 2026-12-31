@@ -304,16 +304,6 @@ export const REWARD_CARDS: RewardFlipCard[] = [
     accent: "tangerine",
   },
   {
-    id: "cloud-credits",
-    brand: "Partner Perks",
-    valueLabel: "SOON",
-    detailHeading: "SPONSOR DETAILS",
-    description:
-      "Sponsor-backed credits, tooling licenses, and developer goodies are currently being finalized with Edition 2.0 partners.",
-    badgeText: "OPEN FOR SPONSORS",
-    accent: "purple",
-  },
-  {
     id: "certificates",
     brand: "Certificates",
     valueLabel: "ALL",
@@ -332,16 +322,6 @@ export const REWARD_CARDS: RewardFlipCard[] = [
       "Round-the-clock mentor check-ins across the offline 24-hour Hack Till Dawn final round at CMRIT Hyderabad.",
     badgeText: "ON CAMPUS",
     accent: "tangerine",
-  },
-  {
-    id: "swag-kits",
-    brand: "Event Swag",
-    valueLabel: "TBA",
-    detailHeading: "SWAG DETAILS",
-    description:
-      "Stickers, badges, and GLITCH 2.0 edition collectibles — final kit contents announced with the official brochure.",
-    badgeText: "EDITION 02",
-    accent: "purple",
   },
 ];
 

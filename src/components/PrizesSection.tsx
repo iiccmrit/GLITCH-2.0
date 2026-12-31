@@ -125,8 +125,8 @@ function FlipRewardCard({ card }: { card: RewardFlipCard }) {
 }
 
 /**
- * Secondary Citrus Green sheet for Prizes & Sponsor Rewards:
- * - Preserves 4-tier trophy pedestals + 5-column 3D Polaroid flip cards
+ * Secondary Citrus Green sheet for Prizes & Rewards:
+ * - Preserves 4-tier trophy pedestals + centered 3-column 3D Polaroid flip cards
  * - Uses flat Citrus Club solid surfaces & Tangerine sparingly for prize highlight
  */
 export default function PrizesSection() {
@@ -175,17 +175,17 @@ export default function PrizesSection() {
             aria-hidden="true"
           />
 
-          {/* Sponsor Reward 3D Polaroid Flip Cards */}
+          {/* Rewards 3D Polaroid Flip Cards */}
           <SectionHeading
-            title="SPONSOR REWARDS"
+            title="REWARDS"
             barColor="purple"
             textColor="ink"
             onGreen
-            subtitle="Click any Polaroid card to flip it for perk details"
+            subtitle="Click any Polaroid card to flip it for reward details"
             subtitleClassName="text-ink/85"
           />
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-5">
+          <div className="mt-12 grid grid-cols-1 sm:grid-cols-3 gap-6 max-w-3xl mx-auto">
             {REWARD_CARDS.map((card, idx) => (
               <motion.div
                 key={card.id}
