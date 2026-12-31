@@ -143,6 +143,7 @@ export const EVENT_CONFIG = {
     "REGISTRATIONS OPEN IN THE FIRST WEEK OF JANUARY 2027",
     "REGISTRATIONS OPENING SOON",
     "₹45,000 PRIZE POOL (T&C APPLIES)",
+    "OPEN INNOVATION · BRING YOUR OWN IDEA",
     "ROUND 01: FREE PPT IDEA SUBMISSION",
     "ROUND 02: 24-HOUR OFFLINE FINALS · ₹650 PER PARTICIPANT",
     "TEAM SIZE: 2–4 MEMBERS",
@@ -209,47 +210,47 @@ export const THEMES_LIST: ThemeCardItem[] = [
   {
     id: "ai-ml",
     title: "AI / ML",
-    subtitle: "Challenge statement releasing in phased drop.",
+    subtitle: "Bring your own AI/ML idea — or contact us for a problem statement.",
     accent: "purple",
     iconKey: "ai",
-    status: "COMING SOON",
+    status: "DOMAIN 01",
   },
   {
     id: "agentic-ai",
     title: "AGENTIC AI",
-    subtitle: "Challenge statement releasing in phased drop.",
+    subtitle: "Bring your own autonomous agent idea — or contact us for a problem statement.",
     accent: "green",
     iconKey: "agents",
-    status: "COMING SOON",
+    status: "DOMAIN 02",
   },
   {
     id: "iot-sustainability",
     title: "IOT & GREEN TECH",
-    subtitle: "Challenge statement releasing in phased drop.",
+    subtitle: "Bring your own IoT or sustainability idea — or contact us for a problem statement.",
     accent: "tangerine",
     iconKey: "iot",
-    status: "COMING SOON",
+    status: "DOMAIN 03",
   },
   {
     id: "healthcare",
     title: "HEALTHCARE",
-    subtitle: "Challenge statement releasing in phased drop.",
+    subtitle: "Bring your own healthtech idea — or contact us for a problem statement.",
     accent: "green",
     iconKey: "health",
-    status: "COMING SOON",
+    status: "DOMAIN 04",
   },
   {
     id: "fintech-web3",
     title: "FINTECH & WEB3",
-    subtitle: "Challenge statement releasing in phased drop.",
+    subtitle: "Bring your own fintech or Web3 idea — or contact us for a problem statement.",
     accent: "purple",
     iconKey: "fintech",
-    status: "COMING SOON",
+    status: "DOMAIN 05",
   },
   {
     id: "open-innovation",
     title: "OPEN INNOVATION",
-    subtitle: "Propose and submit your own innovative idea via PPT.",
+    subtitle: "Bring your own original idea and submit using our PPT template.",
     accent: "tangerine",
     iconKey: "open",
     status: "BRING YOUR IDEA",
@@ -362,14 +363,14 @@ export const TIMELINE_STATIONS: TimelineStation[] = [
     id: "problem-drop",
     platform: "PLATFORM 02",
     accent: "green",
-    shortBadge: "DROP",
+    shortBadge: "PPT",
     day: "--",
     month: "TBA",
     year: "TBA",
-    title: "Glitch Problem Drop",
+    title: "Open Innovation & PPT Template",
     description:
-      "Not all challenges are revealed at once. Organizer problem statements release in phases during registration — or bring your own idea.",
-    status: "COMING SOON",
+      "Open Innovation only — bring your own idea using our PPT template. Need a problem statement from our side? Contact us anytime.",
+    status: "BRING YOUR IDEA",
   },
   {
     id: "round-1-submission",
@@ -381,7 +382,7 @@ export const TIMELINE_STATIONS: TimelineStation[] = [
     year: "TBA",
     title: "Round 01 — Idea Submission",
     description:
-      "Free entry. Submit your own innovative idea or a released problem statement via a PowerPoint presentation (PPT).",
+      "Free entry. Submit your own innovative idea using our provided PowerPoint presentation (PPT) template.",
     status: "FREE ENTRY",
   },
   {
@@ -520,15 +521,15 @@ export const RUNBOOK_STEPS: RunbookStep[] = [
   },
   {
     number: "02",
-    title: "Choose Idea or Problem Drop",
+    title: "Bring Your Own Idea",
     description:
-      "Option A: Bring your own innovative idea. Option B: Choose from organizer-provided problem statements released in phases during registration.",
+      "GLITCH 2.0 is Open Innovation across AI / ML, Agentic AI, IoT & Green Tech, Healthcare, FinTech & Web3, or any original idea. Need a problem statement from our side? Contact us!",
   },
   {
     number: "03",
     title: "Prepare & Submit Your PPT",
     description:
-      "Round 01 — Idea Submission is completely free. Bring your idea, present your innovation via a PowerPoint presentation, and get shortlisted for the finals.",
+      "Round 01 — Idea Submission is completely free. We will provide the official PPT template for you to present your innovation and get shortlisted for the finals.",
   },
   {
     number: "04",
@@ -585,19 +586,19 @@ export const FAQ_ITEMS: FAQEntry[] = [
     number: "04",
     question: "What is the first round?",
     answer:
-      "Participants submit their innovative ideas through a PowerPoint presentation for evaluation and shortlisting.",
+      "Participants submit their own innovative ideas using our provided PowerPoint (PPT) template for evaluation and shortlisting.",
   },
   {
     number: "05",
     question: "Can we bring our own idea?",
     answer:
-      "Yes. Participants can propose their own innovative ideas.",
+      "Yes — GLITCH 2.0 is Open Innovation, so every team is encouraged to bring their own original idea.",
   },
   {
     number: "06",
     question: "Will GLITCH provide problem statements?",
     answer:
-      "Yes. Organizers will release problem statements in phases during the registration period.",
+      "We keep GLITCH 2.0 as Open Innovation where you bring your own idea. If your team needs a problem statement from our side, contact us at iiccmrit@cmritonline.ac.in or DM @iic_cmrithyd and we will share one along with the PPT template to submit.",
   },
   {
     number: "07",

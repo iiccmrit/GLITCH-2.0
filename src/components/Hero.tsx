@@ -184,7 +184,7 @@ export default function Hero() {
                     &ldquo;Bring your idea. Present your innovation. Get shortlisted for the finals.&rdquo;
                   </p>
                   <p className="mt-2 text-xs sm:text-sm leading-relaxed text-ink/80 font-medium">
-                    Completely free entry. Build your team with 2–4 members (larger groups are encouraged to form two separate teams) and submit your own idea or a phased problem statement via PowerPoint (PPT).
+                    Completely free entry. Open Innovation only — build your team with 2–4 members (larger groups are encouraged to form two separate teams) and bring your own idea using our PPT template. Need a problem statement? Reach out to us!
                   </p>
                 </motion.div>
 

@@ -20,9 +20,9 @@ const PLAYBOOK_SLIDES = [
   },
   {
     id: "eval",
-    tag: "EVALUATION",
+    tag: "PPT TEMPLATE",
     title: "Review & Shortlisting",
-    desc: "Submit your own idea or a phased Glitch Problem Drop challenge via PPT. Registration alone does not guarantee final-round entry.",
+    desc: "Bring your own idea using our official PPT template (contact us if you need a problem statement from our side). Registration alone does not guarantee final-round entry.",
     bg: "bg-citrus-green",
     accent: "text-ink",
     isDark: false,

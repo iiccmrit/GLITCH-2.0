@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { THEMES_LIST, type StationAccent } from "@/config/event";
+import { EVENT_CONFIG, THEMES_LIST, type StationAccent } from "@/config/event";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Starfield from "@/components/ui/Starfield";
 import { ThemeIcon } from "@/components/illustrations/ThemeIcons";
@@ -41,36 +41,52 @@ export default function ThemesSection() {
 
       <div className="relative z-10 max-w-6xl mx-auto">
         <SectionHeading
-          title="THEMES"
+          title="DOMAINS"
           barColor="ink"
           textColor="ink"
-          subtitle="Not all challenges are revealed at once. Stay tuned as GLITCH 2.0 releases problem statements in phases. Explore the challenges, discover opportunities and choose the problem you want to solve."
+          subtitle="Open Innovation only — bring your own idea! Build in any of the 5 focus domains below (or pitch something totally original). Need a problem statement from our side? Contact us and we'll share the PPT template to submit."
           subtitleClassName="text-ink/80"
         />
 
-        {/* Two Ways to Enter Round 01 (Option A / Option B) */}
+        {/* Open Innovation Callout + Contact for Problem Statement & PPT Template */}
         <div className="mt-10 grid grid-cols-1 md:grid-cols-2 gap-5">
           <div className="rounded-2xl bg-soft-white border-[3px] border-ink brutal-shadow-sm p-5 sm:p-6">
             <span className="inline-block px-2.5 py-0.5 rounded-full bg-tangerine border-[1.5px] border-ink font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-ink">
-              OPTION A
+              OPEN INNOVATION ONLY
             </span>
             <h3 className="mt-2.5 font-display text-xl sm:text-2xl uppercase text-ink">
               Bring Your Own Idea
             </h3>
             <p className="mt-1.5 text-sm text-ink/80 font-medium leading-relaxed">
-              Propose and submit your own innovative idea via a PowerPoint presentation in Round 01 (free entry).
+              Dream it, scope it, and submit your own innovative idea via our official PPT template in Round 01 (free entry).
             </p>
           </div>
 
           <div className="rounded-2xl bg-citrus-green border-[3px] border-ink brutal-shadow-sm p-5 sm:p-6">
             <span className="inline-block px-2.5 py-0.5 rounded-full bg-deep-purple border-[1.5px] border-ink font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-soft-white">
-              OPTION B · COMING SOON
+              PPT TEMPLATE PROVIDED
             </span>
             <h3 className="mt-2.5 font-display text-xl sm:text-2xl uppercase text-ink">
-              Glitch Problem Drop
+              Need a Problem Statement?
             </h3>
             <p className="mt-1.5 text-sm text-ink/90 font-medium leading-relaxed">
-              Organizers will provide problem statements released progressively in phases during the registration period.
+              If your team needs a problem statement from our side, contact us at{" "}
+              <a
+                href={`mailto:${EVENT_CONFIG.contact.generalEmail}`}
+                className="font-bold underline decoration-deep-purple decoration-2 underline-offset-2 hover:text-deep-purple transition-colors break-all"
+              >
+                {EVENT_CONFIG.contact.generalEmail}
+              </a>{" "}
+              or DM{" "}
+              <a
+                href={EVENT_CONFIG.organizer.instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-bold underline decoration-deep-purple decoration-2 underline-offset-2 hover:text-deep-purple transition-colors"
+              >
+                {EVENT_CONFIG.organizer.handle}
+              </a>{" "}
+              — we&apos;ll share the PPT template for you to submit.
             </p>
           </div>
         </div>
