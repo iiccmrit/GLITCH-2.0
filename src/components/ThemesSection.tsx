@@ -2,6 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
+import { Download } from "lucide-react";
 import { EVENT_CONFIG, THEMES_LIST, type StationAccent } from "@/config/event";
 import SectionHeading from "@/components/ui/SectionHeading";
 import Starfield from "@/components/ui/Starfield";
@@ -88,6 +89,14 @@ export default function ThemesSection() {
               </a>{" "}
               — we&apos;ll share the PPT template for you to submit.
             </p>
+            <a
+              href="/GLITCH-2.0-Idea-Submission-Template.pptx"
+              download="GLITCH-2.0-Idea-Submission-Template.pptx"
+              className="mt-4 inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-deep-purple text-soft-white border-2 border-ink brutal-shadow-sm font-mono text-xs font-bold uppercase tracking-[0.12em] hover:bg-ink hover:text-citrus-green transition-colors"
+            >
+              <Download className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+              <span>Download PPT Template</span>
+            </a>
           </div>
         </div>
 

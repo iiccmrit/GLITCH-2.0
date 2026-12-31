@@ -2,7 +2,7 @@
 
 import React from "react";
 import { motion } from "framer-motion";
-import { Handshake, Mail } from "lucide-react";
+import { Download, Handshake, Mail } from "lucide-react";
 import { InstagramIcon } from "@/components/ui/SocialIcons";
 import { EDITION_1_ARCHIVE, EVENT_CONFIG } from "@/config/event";
 import SectionHeading from "@/components/ui/SectionHeading";
@@ -57,6 +57,14 @@ export default function SponsorsSection() {
               CMRIT via email or Instagram for our official brochure.
             </p>
             <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="/GLITCH-2.0-Sponsorship-Pitch-Deck.pdf"
+                download="GLITCH-2.0-Sponsorship-Pitch-Deck.pdf"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-citrus-green text-ink border-2 border-ink brutal-shadow-sm font-mono text-xs font-bold uppercase tracking-[0.12em] hover:bg-tangerine transition-colors"
+              >
+                <Download className="w-4 h-4 shrink-0" aria-hidden="true" />
+                <span>Download Pitch Deck (PDF)</span>
+              </a>
               <a
                 href={`mailto:${EVENT_CONFIG.contact.sponsorEmail}`}
                 className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-deep-purple text-soft-white border-2 border-ink brutal-shadow-sm font-mono text-xs font-bold uppercase tracking-[0.12em] hover:bg-citrus-green hover:text-ink transition-colors"
